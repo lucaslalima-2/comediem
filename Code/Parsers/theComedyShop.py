@@ -62,12 +62,10 @@ def parse():
 		hour, mins = event["startDate"].split("T")[1].split(":")[0:2]
 		
 		# Find time
-		time, ampm = None, None
-		if int(hour)>12: ampm = "PM"
-		else: ampm = "AM"
+		ampm = "".join(["PM" if int(hour)>12 else "AM"])
 		hour = int(hour)%12
-		time = "{}:{}{}".format(hour, mins, ampm)
-		
+		time = f"{hour}:{mins}{ampm}"
+
 		# Find datetime
 		format_date = "%m-%d-%Y-%I:%M%p"
 		datetime_ = datetime.strptime(f"{date}-{time}", format_date)

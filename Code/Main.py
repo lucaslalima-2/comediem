@@ -20,17 +20,14 @@ def main(args):
 	# Gathers shows
 	###
 	shows = list()
-	# shows += theStandNYC.parse()
-	# shows += theNewYorkComedyClub.parse()
-	# shows += Carolines.parse()	
-	# shows += theTinyCupboard.parse()
-	# shows += theComedyCellar.parse(args.date)
+	shows += theStandNYC.parse()
+	shows += theNewYorkComedyClub.parse()
+	shows += Carolines.parse()	
+	shows += theTinyCupboard.parse()
+	shows += theComedyCellar.parse(args.date)
 	shows += theComedyShop.parse()
 
-	print(shows)
-	exit()
-
-	#
+	# Need to add datetime_
 	shows += dontTellComedy.parse() # Complete
 	shows += brooklynComedyClub.parse() # Complete
 	shows += broadwayComedyClub.parse() # Complete
@@ -59,16 +56,10 @@ def main(args):
 	sheet_shows  = addSheetShows.add(args.date, result)
 
 	###
-	# Combine
+	# Combine & sort by datetime_
 	###
 	today_shows += sheet_shows
-
-	###
-	# Sort show by time
-	###
-	# Want to achieve this
-	# Need to add new field to Show() class; time_ , something to compare times
-
+	
 	###
 	# Filters for target date
 	###
@@ -76,7 +67,7 @@ def main(args):
 	if args.email or args.txt: f = open(path, "w+")
 	if args.email or args.txt or args.v:
 		for show in today_shows:
-			if args.email or args.text:
+			if args.email or args.txt:
 				f.write(str(show)) # Output .txt file
 			if args.v:
 				print(show) # Verbose Output
