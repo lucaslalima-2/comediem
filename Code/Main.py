@@ -58,7 +58,6 @@ def main(args):
 	###
 	today_shows += sheet_shows
 	sorted_shows = sorted(today_shows, key=operator.attrgetter('datetime_'))
-	for i in sorted_shows:
 	
 	###
 	# Filters for target date
