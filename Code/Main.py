@@ -5,12 +5,12 @@ all events for the input dates.
 : Lucas LaLima
 Last modified: 08/09/2022
 """
-import argparse
+import argparse, operator
 from datetime import *
 from Parsers import theStandNYC, theNewYorkComedyClub, Carolines, theTinyCupboard, theComedyCellar
 from Parsers import	theComedyShop, dontTellComedy, brooklynComedyClub, broadwayComedyClub
 from Parsers import eastvilleComedyClub
-from Functions import sendSTMP, quickstart, addSheetShows
+from Functions import sendSTMP, quickstart, getGoogleSheetShows
 
 ###
 # Main Function
@@ -26,12 +26,10 @@ def main(args):
 	shows += theTinyCupboard.parse()
 	shows += theComedyCellar.parse(args.date)
 	shows += theComedyShop.parse()
-
-	# Need to add datetime_
-	shows += dontTellComedy.parse() # Complete
-	shows += brooklynComedyClub.parse() # Complete
-	shows += broadwayComedyClub.parse() # Complete
-	shows += eastvilleComedyClub.parse() # Complete
+	shows += dontTellComedy.parse()
+	shows += brooklynComedyClub.parse()
+	shows += broadwayComedyClub.parse()
+	shows += eastvilleComedyClub.parse()
 
 	### Candidates for more scraping
 	# St. Marks Comedy Club - https://www.stmarkscomedyclub.com/upcoming-shows/ --- Not posted
@@ -53,12 +51,14 @@ def main(args):
 	# Gathers Google Sheets
 	###
 	result = quickstart.retrieve()
-	sheet_shows  = addSheetShows.add(args.date, result)
+	sheet_shows  = getGoogleSheetShows.add(args.date, result)
 
 	###
 	# Combine & sort by datetime_
 	###
 	today_shows += sheet_shows
+	sorted_shows = sorted(today_shows, key=operator.attrgetter('datetime_'))
+	for i in sorted_shows:
 	
 	###
 	# Filters for target date

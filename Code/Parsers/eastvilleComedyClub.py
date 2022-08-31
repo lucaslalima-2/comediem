@@ -60,22 +60,26 @@ def parse():
 	shows = list()
 
 	for event in events:
-		# time, date
+		# Find time & date
 		details = event.find("li", class_="scheduled").text
 		fields = details.strip().split()
 		dow, month, num, time = fields[:]
-		date = "{}-{}-{}".format(calendar[month], num.zfill(2), yr)
+		number = "".join([x for x in num if x.isnumeric()])
+		date = "{}-{}-{}".format(calendar[month], number.zfill(2), yr)
+		
+		# Find datetime
+		format_date = '%m-%d-%Y-%I:%M%p'
+		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
 
-		# Find name, price, lineup
+		# Find name
 		d2 = event.find("li", class_="scheduled-name")
 		name = d2.text
-		
+
 		# Find price
 		tag = d2.find("a", href=True)["href"]
 		forward_link = "https://www.eastvillecomedy.com"+tag
 		page2 = requests.get(forward_link)
 		soup2 = BeautifulSoup(page2.content, "html.parser")
-		
 		ticket = soup2.find("div", class_="ticket-info-container")
 		words = ["General", "Audience"]
 		price = None
@@ -84,7 +88,7 @@ def parse():
 		else:
 			price = "N/A"
 
-		# Find lineup features
+		# Find lineup
 		lineup = list()
 		comedian_containers = soup2.find_all("div", class_="col-sm-2 col-xs-6 text-center comedian-image-container")
 		if comedian_containers:
@@ -96,8 +100,9 @@ def parse():
 		show = Show(
 				name=name,
 				date=date,
-				price=price,
 				time=time,
+				datetime_=datetime_,
+				price=price,
 				venue="Eastville Comedy Club",
 				twodrinkmin=False,
 				lineup=lineup
