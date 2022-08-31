@@ -70,10 +70,6 @@ def parse():
 		phrase = "Tonight's guests include" 
 
 		lineup=list()
-		# for d in range(len(desc)):
-		# 	if phrase in desc[d]:
-		# 		x = re.split(",|Tonight's guests include", desc[d])
-		# 		lineup = x[1:]
 		comedians = soup2.find_all("p", class_="comedian-name")
 		if comedians:
 			for c in comedians:
@@ -89,22 +85,28 @@ def parse():
 		# Find name
 		name = soup2.find("h1" ,class_="header set-border-bottom event-page-title").text
 
-		# Find name, date, time
+		# Find date, time
 		fields = event.find("li", class_="scheduled").text.split()
 		num = fields[2]
 		for i in reversed(range(len(fields[2]))):
 			if not num[i].isdigit():
 				num = num[:-1]
-
-		date = "{}-{}-{}".format(fields[1], num.zfill(2), yr)
+		date = "{}-{}-{}".format(calendar[fields[1]], num.zfill(2), yr)
 		time = fields[3]
+
+		# Find datetime
+		format_date = '%m-%d-%Y-%I:%M%p'
+		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
+		
+		# Find room
 		room = " ".join(fields[-2:])
 
 		show = Show(
 			name=name,
 			date=date,
-			price=price,
 			time=time,
+			datetime_=datetime_,
+			price=price,
 			venue="Broadway Comedy Club - " + room,
 			twodrinkmin=True,
 			lineup=lineup

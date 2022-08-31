@@ -72,16 +72,25 @@ def parse():
 	# container = soup.find_all("section", class_="shows-container row")
 	events = soup.find_all("div", class_="col-12 col-lg-6 col-xl-4 my-3")
 	for event in events:
+		# Find venue
 		venue = event.find("div", class_="venue-information--name text-white mb-2 lh-regular").text
+		
+		# Find time
 		time = event.find("div", class_="venue-information--time text-white").text
+		
+		# Find date
 		d = event.find("div", class_="venue-information--day text-brand-primary mb-4").text
 		date = "{}-{}-{}".format(calendar[d.split()[1]].zfill(2), d.split()[-1].zfill(2), yr)
+
+		# Find datetime
+		format_date = '%m-%d-%Y-%I:%M %p'
+		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
 
 		show = Show(
 			name="Don't Tell Comedy",
 			date=date,
-			price="25.00",
 			time=time,
+			price="25.00",
 			venue=venue,
 		)
 		shows.append(show)

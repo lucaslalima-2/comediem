@@ -56,10 +56,10 @@ def parse():
 			date = d[0].split("/")[0] + "-" + d[0].split("/")[1] + "-" + str(yr)
 			# show.update(date=date)
 		if t:
-			time = t[0]
-			format_date = "%m-%d-%Y-%I:%M%p"
-			datetime_ = datetime.strptime(f"{date}-{time}", format_date)
-			# show.update(time=time)
+			time = t[0] #Error is 10pm
+			# format_date = "%m-%d-%Y-%I:%M%p"
+			# datetime_ = datetime.strptime(f"{date}-{time}", format_date)
+			datetime_=None
 		if p: 
 			# price=None
 			if "$2.5" in p[0]: price="$2.5"
