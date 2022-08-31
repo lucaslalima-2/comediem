@@ -56,10 +56,14 @@ def parse():
 			date = d[0].split("/")[0] + "-" + d[0].split("/")[1] + "-" + str(yr)
 			# show.update(date=date)
 		if t:
-			time = t[0] #Error is 10pm
-			# format_date = "%m-%d-%Y-%I:%M%p"
-			# datetime_ = datetime.strptime(f"{date}-{time}", format_date)
-			datetime_=None
+			time = t[0]
+			format_date_types = ["%m-%d-%Y-%I:%M%p", "%m-%d-%Y-%I%p"]
+			for f in format_date_types:
+				try:
+					datetime_ = datetime.strptime(f"{date}-{time}", f)
+				except:
+					pass
+					# print(f"(E): Unaccounted for format_date type: {date}-{time}")
 		if p: 
 			# price=None
 			if "$2.5" in p[0]: price="$2.5"
