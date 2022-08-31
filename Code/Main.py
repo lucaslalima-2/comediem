@@ -72,7 +72,7 @@ def main(args):
 	f, path = None, "./Daily_Outputs/"+args.date+".txt"
 	if args.email or args.txt: f = open(path, "w+")
 	if args.email or args.txt or args.v:
-		for show in today_shows:
+		for show in sorted_shows:
 			if args.email or args.txt:
 				f.write(str(show)) # Output .txt file
 			if args.v:
