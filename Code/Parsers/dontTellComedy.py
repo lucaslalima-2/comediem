@@ -90,6 +90,7 @@ def parse():
 			name="Don't Tell Comedy",
 			date=date,
 			time=time,
+			datetime_=datetime_,
 			price="25.00",
 			venue=venue,
 		)

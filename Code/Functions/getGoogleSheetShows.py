@@ -9,6 +9,7 @@ https://docs.google.com/spreadsheets/d/1Lg7YGPL62DHKNojYAGBx-687x-_0T7e2078M1dzu
 
 import pandas as pd
 from Classes.Show import Show
+from datetime import datetime
 
 def add(input_date, result):
 	# Rearrange date as column header
@@ -45,13 +46,19 @@ def add(input_date, result):
 	# Make Show Objects from filtered_df rows
 	shows = list()
 	for i, r in filtered_df.iterrows():
-		# new_date = r["Date"].replace("/","-")
-		# new_date = "0"+new_date
+		# Get date & time
+		date = r["Date"]
+		time = r["Time"]
+
+		# Build datetime
+		format_date = '%m/%d/%Y-%I:%M:%S %p'
+		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
 
 		show = Show(
 		name = r["Show Name"],
-		date = r["Date"],
-		time = r["Time"],
+		date = date,
+		time = time,
+		datetime_ = datetime_,
 		venue = r["Venue"],
 		lineup = r["Lineup"],
 		price = r["Price"],

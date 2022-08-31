@@ -33,10 +33,10 @@ def main(args):
 
 	### Candidates for more scraping
 	# St. Marks Comedy Club - https://www.stmarkscomedyclub.com/upcoming-shows/ --- Not posted
-	# West Side Comedy Club - https://www.westsidecomedyclub.com/calendar --- Calendar View, not much detail ostensibly
+	# West Side Comedy Club - https://www.westsidecomedyclub.com/calendar --- Calendar View
 	# Drule Comedy --- Instagram,  https://www.instagram.com/drulecomedy/?hl=en
-	# Stand UP UWS --- Calendar View, not much detail ostensibly
-	# Gothem Comedy Club --- Calendar View
+	# Stand UP UWS --- Calendar View
+	# Gothem Comedy Club --- Calendar View, https://www.gothamcomedyclub.com/ <-- DO NEXT!!! 
 	###
 
 	###
@@ -58,6 +58,13 @@ def main(args):
 	###
 	today_shows += sheet_shows
 	sorted_shows = sorted(today_shows, key=operator.attrgetter('datetime_'))
+
+	# try:
+	# 	sorted_shows = sorted(today_shows, key=operator.attrgetter('datetime_'))
+	# except:
+	# 	for show in shows:
+	# 		if show.datetime_==None:
+	# 			print(show)
 	
 	###
 	# Filters for target date
@@ -70,13 +77,16 @@ def main(args):
 				f.write(str(show)) # Output .txt file
 			if args.v:
 				print(show) # Verbose Output
-	if args.email or args.txt: f.close() # Imperative after opening file
+	if args.email or args.txt: 
+		f.close() # Imperative after opening file
+		print("Success. Daily output txt file created.")
 
-	# ###
-	# # Sends Email with target date's shows as attachment
-	# ###
+	###
+	# Sends Email with target date's shows as attachment
+	###
 	if args.email:
 		sendSTMP.send(path)
+		print("Success. Email sent.")
 
 ###
 # Anchor
