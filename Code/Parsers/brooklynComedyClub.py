@@ -9,7 +9,7 @@ Show Objects
 
 Last worked on: 08/13/2022
 """
-import requests, re
+import requests, re, json
 from bs4 import BeautifulSoup
 from datetime import datetime
 from Classes.Show import Show
@@ -81,12 +81,14 @@ def parse():
 		format_date = '%m-%d-%Y-%I:%M %p'
 		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
 
-		# Find lineup & price
+		# Find lineup
 		paragraphs = event.find_all("p") # ps: paragraphs
 		lineup, price, twodrinkmin = list(), None, False
 		for p in paragraphs:
 			if "(@" in p.text:
-				comedian = " ".join(p.text.lstrip("Host: ").split()[0:2])
+				data = p.text.lstrip("Host: ").split()
+				index = [i for i, s in enumerate(data) if "(" in s][0]
+				comedian = " ".join(data[0:index])
 				lineup.append(comedian)
 			elif "$" in p.text.upper() and price==None:
 				price = p.text.split()[0]
@@ -95,6 +97,18 @@ def parse():
 			else:
 				pass
 
+		# Find price
+		prices = set()
+		tickets = event.find_all("div", class_="sqs-block-content")[-1] # Button is last block-content, this is an assumption
+		link = tickets.find("a", href=True)
+		eventbrite = requests.get(link["href"])
+		soup2 = BeautifulSoup(eventbrite.content, "html.parser")
+		script = soup2.find("script", type="application/ld+json")
+		json_object = json.loads(script.contents[0])
+		for k,v in json_object["offers"][0].items():
+			if "PRICE" in k.upper() and k != "priceCurrency":
+				prices.add(json_object["offers"][0][k])
+
 		show = Show(
 			name=name,
 			date=date,
@@ -102,7 +116,7 @@ def parse():
 			datetime_=datetime_,
 			venue="Brooklyn Comedy Club",
 			twodrinkmin=twodrinkmin,
-			price="Lookup",
+			price=prices,
 			lineup=list(filter(None, lineup)) # Removes empty ("") entries from list
 		)
 		shows.append(show)
