@@ -40,7 +40,7 @@ def analyze(events):
 		
 		# Find date
 		d = event.find_all("span", class_="show_date")[0].text
-		date = f"{calendar[d.split()[0]]}-{d.split()[1]}-{yr}"
+		date = f"{calendar[d.split()[0]]}-{d.split()[1].zfill(2)}-{yr}"
 
 		# Find time
 		time = "".join(event.find_all("span", class_="show_date")[1].text.split()[0:2])

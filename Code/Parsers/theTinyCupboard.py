@@ -19,14 +19,10 @@ from bs4 import BeautifulSoup
 from Classes.Show import Show
 from datetime import datetime
 
-###
 # Global variables
-###
 yr = 2022
 
-###
 # Function
-###
 def parse():
 	url = "https://thetinycupboard.com/events/"
 
@@ -47,39 +43,53 @@ def parse():
 	# Return object
 	shows = list()
 
+	# Need to retain some variables across loops
+	date = None
+
+	# Parsing HTML
 	for entry in text:
-		d = re.findall("[0-9][0-9]/[0-9][0-9]|[0-9]/[0-9][0-9]", entry)
-		t = re.findall("[0-9]:[0-9][0-9][AP][M]|[0-9][0-9]:[0-9][0-9][AP][M]|[0-9][0-9][ap][m]", entry)
-		p = re.findall("[$][0-9][.][0-9]|[$][0-9][0-9]|[$][0-9]", entry)
-		n = re.findall(":|\),", entry)
-		if d: 
-			date = d[0].split("/")[0] + "-" + d[0].split("/")[1] + "-" + str(yr)
-			# show.update(date=date)
-		if t:
-			time = t[0]
-			format_date_types = ["%m-%d-%Y-%I:%M%p", "%m-%d-%Y-%I%p"]
-			for f in format_date_types:
-				try:
-					datetime_ = datetime.strptime(f"{date}-{time}", f)
-				except:
-					pass
-					# print(f"(E): Unaccounted for format_date type: {date}-{time}")
-		if p: 
-			# price=None
-			if "$2.5" in p[0]: price="$2.5"
-			elif "$2" in p[0]: price="$2" # Accounts for $2 special
-			else: price="/".join(p)
-			# show.update(price=price)
-		if n:
-			name = re.split(":|\),|!\)", entry)[-1].lstrip()
-			show = Show(
-				name=name,
-				date=date,
-				time=time,
-				datetime_=datetime_,
-				price=price,
-				lineup=None,
-				twodrinkmin=False,
-				venue="The Tiny Cupboard")
-			shows.append(show) # "name" is final field
+		if re.findall("/", entry): # date
+			date = "".join([x for x in entry.split() if "/" in x])
+			month, day = date.split("/")
+			date = f"{month.zfill(2)}-{day.zfill(2)}-{yr}"
+			headline = True
+		else:
+			headline = False
+
+		if headline: continue
+
+		# Find time
+		if re.findall("[AP][M]", entry):
+			time = "".join([x for x in entry.upper().split() if re.findall(":..[AP][M]", x)])
+			time = time.rstrip(":") # Quick fix for web designer sloppy input
+
+		# Find price
+		if re.findall("\$", entry):
+			price = [x.rstrip(":") for x in entry.split() if re.findall("\$", x)]
+
+		# Find name
+		if re.findall(": ", entry):
+			name = entry.split(": ")[-1].lstrip()
+		else:
+			name = re.split("[AP][M]", entry.upper())[-1].lstrip()
+
+		# Price Correction; all open mics are FREE at Tiny Cupboard
+		if "OPEN MIC" in name.upper():
+			price = "FREE"
+
+		# Find datetime_
+		format_date = '%m-%d-%Y-%I:%M%p'
+		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
+
+		# Build show
+		show = Show(
+			name=name,
+			date=date,
+			time=time,
+			datetime_=datetime_,
+			price=price,
+			lineup=None,
+			twodrinkmin=False,
+			venue="The Tiny Cupboard")
+		shows.append(show)
 	return shows

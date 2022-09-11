@@ -105,9 +105,13 @@ def parse():
 		soup2 = BeautifulSoup(eventbrite.content, "html.parser")
 		script = soup2.find("script", type="application/ld+json")
 		json_object = json.loads(script.contents[0])
-		for k,v in json_object["offers"][0].items():
-			if "PRICE" in k.upper() and k != "priceCurrency":
-				prices.add(json_object["offers"][0][k])
+
+		if "offers" in json_object:
+			for k,v in json_object["offers"][0].items():
+				if "PRICE" in k.upper() and k != "priceCurrency":
+					prices.add(json_object["offers"][0][k])
+		else:
+			price = "Lookup"
 
 		show = Show(
 			name=name,

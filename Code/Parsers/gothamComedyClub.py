@@ -1,0 +1,92 @@
+"""
+The following function parses https://newyorkcomedyclub.com/calendar
+Returns a list of show objects
+Show Objects
+	-date mm-dd-yyyy
+	-name x
+	-time xx:xx$$
+	-venue
+
+Last worked on: 08/13/2022
+"""
+import requests, re, json, pytz, os
+from bs4 import BeautifulSoup
+from datetime import datetime, timezone, timedelta
+from Classes.Show import Show
+import easyocr
+
+yr = 2022
+
+###
+# Function
+###
+def parse():
+	# url = "https://www.gothamcomedyclub.com/calendar"
+	# page = requests.get(url)
+	# soup = BeautifulSoup(page.content, "html.parser")
+	
+	# Return list
+	shows = list()
+
+	# Parse for events
+	# events = soup.find_all("div", class_="eventlist-column-info")
+	# events = soup.find_all("script")
+	# aws_script = events[-1]
+	r = requests.get("https://gothameventsbucket.s3.amazonaws.com/events.json" ) # Stole JSON from BS4 script at bottom
+	parsed = json.dumps(r.json())
+	j = json.loads(parsed)
+
+	# Storing timezone
+	timezone = pytz.timezone("America/New_York")
+
+	# Build ocr reader
+	reader = easyocr.Reader(lang_list=["en"])
+
+	# Bad words
+	exemptions = ["GOTHAM", "COMEDY", "CLUB"]
+
+	# Parses json
+	for event in j:
+		# Find name
+		name = event["name"]
+
+		# Find date, time, datetime
+		t = event["event-starts"]
+		obj = datetime.fromisoformat(t[:-1]).astimezone(timezone) - timedelta(hours=4) # Adjustment for UTC
+		time = obj.time().strftime("%-I:%M %p")
+		date = obj.date().strftime("%m-%d-%Y")
+		datetime_ = datetime.strptime(f"{date}-{time}", '%m-%d-%Y-%I:%M %p')
+
+		# Find price
+		price = event["ticket-price-2"]
+
+		# Find lineup via most popular image
+		if "image" in event:
+			img_link = event["image"]["url"]
+			img_data = requests.get(img_link).content
+			# Saves img as "./temp/temp.jpg"
+			with open('./temp/temp.jpg', 'wb') as handler:
+				handler.write(img_data)
+			img_txt = reader.readtext("./temp/temp.jpg", detail=0)
+			lineup = [x for x in img_txt if x.isupper() and not re.search("\d", x)]
+			lineup = [x for x in lineup if not any(word in x.upper() for word in exemptions)]
+			os.remove("./temp/temp.jpg")
+		else:
+			lineup = None
+
+		# Find two drink minimum
+		xx = ["2 drink minimum", "2 beverage minimum", "2 item minimum"]
+		twodrinkmin = True if any(x in event["show-bio"] for x in xx) else False
+
+		show = Show(
+			name = name,
+			date = date,
+			time = time,
+			datetime_ = datetime_,
+			lineup=lineup,
+			price = price,
+			venue = "Gotham Comedy Club",
+			twodrinkmin = twodrinkmin
+		)
+		shows.append(show)
+	return shows

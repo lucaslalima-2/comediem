@@ -95,7 +95,7 @@ def parse(input_date):
 	for d in days:
 		raw = d.text.split()
 		num = raw[2].rstrip(",")
-		x = f"{calendar[raw[1]]}-{num}-{raw[3]}"
+		x = f"{calendar[raw[1]]}-{num.zfill(2)}-{raw[3]}"
 		forwarding_dict[x] = d["value"].strip()
 
 	# Open forwarding link attached to input_date
