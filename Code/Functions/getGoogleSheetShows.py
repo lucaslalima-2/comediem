@@ -29,7 +29,6 @@ def add(input_date, result):
 	"Two Drink Minimum"]
 
 	df = pd.DataFrame(columns = cols)
-	# print(df)
 
 	# Append sheet to df
 	rows = result["values"][1:]
@@ -37,22 +36,28 @@ def add(input_date, result):
 		df.loc[len(df)] = r
 
 	# Parse df for input_date
-	target_date = input_date.replace("-", "/")
+	sheet_date_format = "/".join([x.lstrip("0") for x in input_date.split("-")])
+
 	df0 = df.loc[df["Date"] == input_date]
-	df1 = df.loc[df["Date"] == target_date.lstrip("0")]
-	df2 = df.loc[df["Date"] == target_date]
-	filtered_df = pd.concat([df0, df1, df2])
+	df1 = df.loc[df["Date"] == sheet_date_format]
+	filtered_df = pd.concat([df0, df1])
 
 	# Make Show Objects from filtered_df rows
 	shows = list()
 	for i, r in filtered_df.iterrows():
 		# Get date & time
-		date = r["Date"]
+		d = r["Date"]
+
+		try:
+			date = f"{d.split()[0].zfill(2)}-{d.split()[1].zfill(2)-{d.split()[2]}}"
+		except:
+			date = f"{d.split('/')[0].zfill(2)}-{d.split('/')[1].zfill(2)}-{d.split('/')[2]}"
+
 		time = r["Time"]
 
 		# Build datetime
 		format_date = '%m/%d/%Y-%I:%M:%S %p'
-		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
+		datetime_ = datetime.strptime(f"{d}-{time}", format_date)
 
 		show = Show(
 		name = r["Show Name"],
