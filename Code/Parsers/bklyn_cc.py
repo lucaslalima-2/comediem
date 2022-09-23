@@ -1,22 +1,16 @@
 """
 The following function parses https://newyorkcomedyclub.com/calendar
-Returns a list of show objects
-Show Objects
-	-date mm-dd-yyyy
-	-name x
-	-time xx:xx$$
-	-venue
-
-Last worked on: 08/13/2022
+Returns a list of show objects.
+Last worked on: 09/16/2022
 """
-import requests, re, json
+
+# Imported libraries
+import requests, json, math
 from bs4 import BeautifulSoup
 from datetime import datetime
 from Classes.Show import Show
 
-###
 # Global Variables
-###
 calendar = {
 	"Jan":"01",
 	"January":"01",
@@ -44,12 +38,24 @@ calendar = {
 	"December":"12"
 }
 
-yr = 2022
+month_map = {
+	"01":"Jan.",
+	"02":"Feb.",
+	"03":"Mar.",
+	"04":"Apr.",
+	"05":"May",
+	"06":"Jun.",
+	"07":"Jul.",
+	"08":"Aug.",
+	"09":"Sept.",
+	"10":"Oct.",
+	"11":"Nov.",
+	"12":"Dec."
+}
 
-###
 # Function
-###
 def parse():
+	print("Entering bklyn_cc.py")
 	url = "https://www.oldmanhustle.com/bkcomedyclub"
 	page = requests.get(url)
 	soup = BeautifulSoup(page.content, "html.parser")
@@ -66,13 +72,21 @@ def parse():
 	# Parse for events
 	# events = soup.find_all("div", class_="eventlist-column-info")
 	events = soup.find_all("article", class_="eventlist-event eventlist-event--upcoming eventlist-event--hasimg eventlist-hasimg")
+
+	# At most 10 events per day
+	events = events[:10]
+
 	for event in events:
 		# Find name
 		name = event.find("h1", class_="eventlist-title").text
-
+		# Truncate name
+		if "FUNNY PEOPLE" in name.upper():
+			name = "FUNNY PEOPLE"
+			
 		# Find date
 		d = event.find("time", class_="event-date")
-		date = "{}-{}-{}".format(calendar[d.text.split()[1]], d.text.split()[2].rstrip(","), d.text.split()[3])
+		month, day, year = calendar[d.text.split()[1]], d.text.split()[2].rstrip(","), d.text.split()[3]
+		date = f"{month}-{day}-{year}"
 
 		# Find time
 		time = event.find("span", class_="event-time-12hr").text
@@ -81,24 +95,37 @@ def parse():
 		format_date = '%m-%d-%Y-%I:%M %p'
 		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
 
-		# Find lineup
-		paragraphs = event.find_all("p") # ps: paragraphs
+		# Find month_day
+		month_abr = month_map[month]
+		tag = day[-1]
+		if tag == "1" and day != "11": tag = "st"
+		elif tag == "2" and day != "12": tag = "nd"
+		elif tag == "3" and day != "13": tag = "rd"
+		else: tag = "th"
+		month_day = f"{month_abr} {day}{tag}"
+
+		# Find DOW
+		day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
+
+		# Find lineup, twodrinkmin
+		paragraphs = event.find_all("p") # p->paragraphs
 		lineup, price, twodrinkmin = list(), None, False
 		for p in paragraphs:
-			if "(@" in p.text:
+			if "(@" in p.text or "(" in p.text:
 				data = p.text.lstrip("Host: ").split()
-				index = [i for i, s in enumerate(data) if "(" in s][0]
+				index = [i for i, s in enumerate(data) if "(" in s][0] # Finds first "("
 				comedian = " ".join(data[0:index])
 				lineup.append(comedian)
-			elif "$" in p.text.upper() and price==None:
-				price = p.text.split()[0]
+			# elif "$" in p.text.upper() and price==None:
+			# 	price = p.text.split()[0]
 			elif "2 Drink Minimum" in p.text:
 				twodrinkmin = True
 			else:
 				pass
 
 		# Find price
-		prices = set()
+		# price = set()
+		prices = list()
 		tickets = event.find_all("div", class_="sqs-block-content")[-1] # Button is last block-content, this is an assumption
 		link = tickets.find("a", href=True)
 		eventbrite = requests.get(link["href"])
@@ -109,19 +136,24 @@ def parse():
 		if "offers" in json_object:
 			for k,v in json_object["offers"][0].items():
 				if "PRICE" in k.upper() and k != "priceCurrency":
-					prices.add(json_object["offers"][0][k])
+					# prices.add(json_object["offers"][0][k])
+					prices.append(json_object["offers"][0][k])
 		else:
-			price = "Lookup"
+			prices.append("Lookup")
+		if prices[0] != "Lookup": price = math.ceil(float(prices[0]))
 
+		# Build show obj
 		show = Show(
-			name=name,
 			date=date,
-			time=time,
 			datetime_=datetime_,
-			venue="Brooklyn Comedy Club",
-			twodrinkmin=twodrinkmin,
-			price=prices,
-			lineup=list(filter(None, lineup)) # Removes empty ("") entries from list
+			day_of_week=day_of_week,
+			lineup=list(filter(None, lineup)), # Removes empty ("") entries from list
+			month_day=month_day,
+			name=name,
+			venue="BKLYN Comedy Club",
+			two_drink_min=twodrinkmin,
+			time=time,
+			price=price,
 		)
 		shows.append(show)
 	return shows

@@ -1,26 +1,38 @@
 """
 The following function parses https://newyorkcomedyclub.com/calendar
-Returns a list of show objects
-Show Objects
-	-date mm-dd-yyyy
-	-name x
-	-time xx:xx$$
-	-venue
+Returns a list of show objects.
+Last worked on: 09/18/2022
 
-Last worked on: 08/13/2022
+Lineups are missing. Dependent on flyer image provided.
 """
-import requests, re, json, pytz, os
-from bs4 import BeautifulSoup
-from datetime import datetime, timezone, timedelta
+
+# Imported libaries
+from asyncio import exceptions
+import requests, re, json, pytz, os, easyocr
+from datetime import datetime, timedelta
 from Classes.Show import Show
-import easyocr
+
+# Global variables
+month_map = {
+	"01":"Jan.",
+	"02":"Feb.",
+	"03":"Mar.",
+	"04":"Apr.",
+	"05":"May",
+	"06":"Jun.",
+	"07":"Jul.",
+	"08":"Aug.",
+	"09":"Sept.",
+	"10":"Oct.",
+	"11":"Nov.",
+	"12":"Dec."
+}
 
 yr = 2022
 
-###
-# Function
-###
+# Parse function
 def parse():
+	print("Entering gotham_cc.py")
 	# url = "https://www.gothamcomedyclub.com/calendar"
 	# page = requests.get(url)
 	# soup = BeautifulSoup(page.content, "html.parser")
@@ -43,9 +55,10 @@ def parse():
 	reader = easyocr.Reader(lang_list=["en"])
 
 	# Bad words
-	exemptions = ["GOTHAM", "COMEDY", "CLUB"]
+	exemptions = ["GOTHAM", "COMEDY", "CLUB", "SHOWCASE", "LINEUP"]
 
 	# Parses json
+	j = j[:60] # Only take first 10 shows, most in a single day
 	for event in j:
 		# Find name
 		name = event["name"]
@@ -57,8 +70,22 @@ def parse():
 		date = obj.date().strftime("%m-%d-%Y")
 		datetime_ = datetime.strptime(f"{date}-{time}", '%m-%d-%Y-%I:%M %p')
 
+		# Find DOW
+		day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
+
+		# Find month_day
+		month, day, yr = date.split("-")[:]
+		month_abr = month_map[month]
+		tag = day[-1]
+		if tag == "1" and day != "11": tag = "st"
+		elif tag == "2" and day != "12": tag = "nd"
+		elif tag == "3" and day != "13": tag = "rd"
+		else: tag = "th"
+		month_day = f"{month_abr} {day}{tag}"
+
 		# Find price
 		price = event["ticket-price-2"]
+		price = price.lstrip("$").split(".")[0]
 
 		# Find lineup via most popular image
 		if "image" in event:
@@ -72,21 +99,31 @@ def parse():
 			lineup = [x for x in lineup if not any(word in x.upper() for word in exemptions)]
 			os.remove("./temp/temp.jpg")
 		else:
-			lineup = None
+			lineup = list()
 
+		# Helps remove unwanted lineup entries
+		if lineup:
+			# for l in lineup:
+			# 	if l.upper() in name.upper():
+			# 		lineup.remove(l)
+			lineup = [l for l in lineup if l.upper() not in name.upper() and l.upper() not in exemptions]
+	
 		# Find two drink minimum
-		xx = ["2 drink minimum", "2 beverage minimum", "2 item minimum"]
-		twodrinkmin = True if any(x in event["show-bio"] for x in xx) else False
+		phrases = ["2 drink minimum", "2 beverage minimum", "2 item minimum", "2 beverages minimum", "1 item minimum"]
+		tdm = True if any(phrase in event["show-bio"] for phrase in phrases) else False
 
+		# Build show obj
 		show = Show(
-			name = name,
 			date = date,
-			time = time,
-			datetime_ = datetime_,
+			datetime_=datetime_,
+			day_of_week=day_of_week,
 			lineup=lineup,
+			month_day=month_day,
+			name=name,
 			price = price,
+			time=time,
+			two_drink_min=tdm,
 			venue = "Gotham Comedy Club",
-			twodrinkmin = twodrinkmin
 		)
 		shows.append(show)
 	return shows

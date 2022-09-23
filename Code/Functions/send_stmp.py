@@ -9,34 +9,24 @@ Notes:
 	https://tonyteaches.tech/send-email-from-python/
 """
 
-###
-# Libraries
-###
-# from email.message import EmailMessage
-# # from django.core.mail import EmailMessage
+# Imported libraries
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.mime.application import MIMEApplication
 from os.path import basename
-# from envelope import Envelope
-# from pathlib import Path
 import smtplib, ssl
-from email import message
 
-
-###
 # Global Variables
-###
 TO = "comediemnyc@gmail.com"
 FROM = "comediemnyc@gmail.com"
 SUBJECT = "Today's Comedy Shows in NYC!"
 PORT = 465
 
 def send(
-	path,
-	TO=TO,
-	FROM=FROM,
-	SUBJECT=SUBJECT
+		path,
+		TO=TO,
+		FROM=FROM,
+		SUBJECT=SUBJECT
 	):
 
 	# password = input("Type your gmail password and press enter:")
@@ -66,7 +56,6 @@ def send(
 	s = smtplib.SMTP_SSL("smtp.gmail.com", PORT) # need to use SMTP_SSL
 	s.ehlo()
 	s.login(FROM, PASSWORD)
-	# s.sendmail(FROM, TO, body)
 	s.send_message(msg, from_addr=FROM, to_addrs=[TO])
 	s.quit()
 	print("Success. Email(s) sent.")

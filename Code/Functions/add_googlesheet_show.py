@@ -6,19 +6,13 @@ YT: https://www.youtube.com/watch?v=OZDGVTmQ45Q&t=9s
 Share link: https://docs.google.com/spreadsheets/d/e/2PACX-1vQY_pHJ14Ept-5lAwyxa2Cjto0HZXewXFqwv2gX8zpJB_rtWQvhCJ_6ZZPk4jtrH3jAJswAXMiJs6A-/pubhtml
 """
 
-###
 # Imported Libraries
-###
-import pandas as pd
-import argparse, json
+import argparse, re
 from datetime import datetime
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 
-
-###
 # Main
-###
 def main(args):
 	SERVICE_ACCOUNT_FILE = './Functions/keys.json'
 	# If modifying these scopes, delete the file keys.json.
@@ -43,15 +37,21 @@ def main(args):
 	
 	# Proven approach
 	# data = [[now, "Test", "08-30-2022", "8:30 PM", "HERE", "N/A", "N/A", "25.00", "No"]]
-
 	# print(", ".join([x.lstrip() for x in " ".join(args.lineup).split(",")]))
 	# exit()
 
-	if args.address: address = " ".join(args.address)
-	else: address = None
-	
-	if args.lineup: lineup = " ".join(args.lineup)
-	else: lineup = None
+	# Stores address
+	if args.address:
+		address = " ".join(args.address)
+	else:
+		address = None
+
+	# Stores lineup
+	if args.lineup: 
+		lineup = " ".join(args.lineup) # Need to pass string in Google API
+	else: 
+		lineup = None
+
 	# Testing
 	data = [[
 		now,
@@ -62,9 +62,8 @@ def main(args):
 		address,
 		lineup,
 		args.price,
-		args.twodrinkmin
+		args.two_drink_min
 	]]	
-
 
 	# Append request
 	request = service.spreadsheets().values().append(
@@ -75,9 +74,7 @@ def main(args):
 		body={"values":data})
 	request.execute()
 
-###
 # Anchor
-###
 if __name__ == "__main__":
 	parser = argparse.ArgumentParser()
 	parser.add_argument("-name", help="Name of show", required=True, nargs="+")
@@ -87,6 +84,6 @@ if __name__ == "__main__":
 	parser.add_argument("-address", help="Address of show", default=None, required=False, nargs="+")
 	parser.add_argument("-lineup", help="Lineup for show, separated by spaces", default=None, required=False, nargs="+")
 	parser.add_argument("-price", help="Price for show", required=True)
-	parser.add_argument("-twodrinkmin", help="Two Drink Minimum", required=False, default=False, action="store_true")
+	parser.add_argument("-two_drink_min", help="Two Drink Minimum", required=False, default=False, action="store_true")
 	args = parser.parse_args()
 	main(args)

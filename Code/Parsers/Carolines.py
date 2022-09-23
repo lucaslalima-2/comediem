@@ -1,13 +1,7 @@
 """
 The following function parses https://www.carolines.com/shows/
 Returns a list of show objects
-Show Objects
-	-date mm-dd-yyyy
-	-name x
-	-time xx:xx$$
-	-venue
-
-Last worked on: 08/10/2022
+Last worked on: 09/11/2022
 
 Notes:
 	Carolines uses ticketWeb Service to deliver tickets. I struggled trying to
@@ -16,15 +10,13 @@ Notes:
 	by the site. I do not want to parse descriptions for names. Too much guessing involved.
 """
 
-import requests, re, urllib
+# Imported libraries
 from urllib.request import Request, urlopen
 from bs4 import BeautifulSoup
 from Classes.Show import Show
 from datetime import datetime
 
-###
-# Global Variables
-###
+# Global variables
 calendar = {
 	"January":"01",
 	"February":"02",
@@ -40,12 +32,26 @@ calendar = {
 	"December":"12"
 }
 
+month_map = {
+	"January":"Jan.",
+	"February":"Feb.",
+	"March":"Mar.",
+	"April":"Apr.",
+	"May":"May",
+	"June":"Jun.",
+	"July":"Jul.",
+	"August":"Aug.",
+	"September":"Sept.",
+	"October":"Oct.",
+	"November":"Nov.",
+	"December":"Dec."
+}
+
 yr = 2022
 
-###
-# Function
-###
+# Parse function
 def parse():
+	print("Entering carolines.py")
 	url = "https://www.carolines.com/shows/"
 	header = {'User-Agent': "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.135 Safari/537.36 Edge/12.246"}
 	req = Request(url, headers=header)
@@ -60,9 +66,21 @@ def parse():
 		month, num, time = fields[1], fields[2], fields[4]
 		date = f"{calendar[month]}-{num}-{yr}"
 
+		# Find month_day
+		month_abr = month_map[month]
+		tag = num[-1]
+		if tag == "1" and num != "11": tag = "st"
+		elif tag == "2" and num != "12": tag = "nd"
+		elif tag == "3" and num != "13": tag = "rd"
+		else: tag = "th"
+		month_day = f"{month_abr} {num}{tag}"
+
 		# Find datetime
 		format_date = '%m-%d-%Y-%I:%M%p'
 		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
+
+		# Find DOW
+		day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
 
 		# Find name
 		name = event.find("h2").text
@@ -94,14 +112,17 @@ def parse():
 		# 	# 	continue
 		###################### 	
 
+		# Build Show() obj
 		show = Show(
-			name=name,
-			time=time,
 			date=date,
 			datetime_=datetime_,
-			twodrinkmin=True,
-			venue="Carolines On Broadway",
-			lineup=[],
-			price=None)
+			day_of_week=day_of_week,
+			month_day=month_day,
+			name=name,
+			price=None,
+			time=time,
+			two_drink_min=True,
+			venue="Carolines On Broadway"
+		)
 		shows.append(show)
 	return shows
