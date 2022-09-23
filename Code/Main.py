@@ -1,92 +1,71 @@
 """
 Main.py for parsing target websites and sending email list
 all events for the input dates.
-
-: Lucas LaLima
-Last modified: 08/09/2022
+Last modified: 09/15/2022
 """
+
 import argparse, operator
 from datetime import *
-from Parsers import theStandNYC, theNewYorkComedyClub, Carolines, theTinyCupboard, theComedyCellar
-from Parsers import	theComedyShop, dontTellComedy, brooklynComedyClub, broadwayComedyClub
-from Parsers import eastvilleComedyClub, gothamComedyClub, standUpNYC, westsideComedyClub
-from Functions import sendSTMP, quickstart, getGoogleSheetShows
+from Functions import quickstart
+from Functions import pick_shows
+from Functions import send_stmp
+from Functions import output_list_to_txt
+from Functions import output_list_to_json
+from Functions import load_json
+from Functions import get_googlesheet_shows
+from Functions import parse_websites
+from Classes.Show import *
 
-# Main Function
+# Constants
+JSON_DIR_PATH = "/Users/luke/Desktop/Comediem/Code/Daily Outputs/Json/"
+TXT_DIR_PATH = "/Users/luke/Desktop/Comediem/Code/Daily Outputs/Txt/"
+
+# Main function
 def main(args):
-	# Gathers shows
-	shows = list()
-	shows += theStandNYC.parse()
-	print("1")
-	shows += theNewYorkComedyClub.parse()
-	print("2")
-	shows += Carolines.parse()	
-	print("3")
-	shows += theTinyCupboard.parse()
-	print("4")
-	shows += theComedyCellar.parse(args.date)
-	print("5")
-	shows += theComedyShop.parse()
-	print("6")
-	shows += dontTellComedy.parse()
-	print("7")
-	shows += brooklynComedyClub.parse()
-	print("8")
-	shows += broadwayComedyClub.parse()
-	print("9")
-	shows += eastvilleComedyClub.parse()
-	print("10")
-	shows += gothamComedyClub.parse()
-	print("11")
-	shows += standUpNYC.parse()
-	print("12")
-	# shows += westsideComedyClub.parse() # in progress
-	# print("13")
+	# If no json available
+	if not args.load_json:
+		# Parse all websites
+		shows = parse_websites.parse(args.date)
+		shows = [show for show in shows if show.date == args.date]
 
-	### Candidates for more scraping
-	# St. Marks Comedy Club - https://www.stmarkscomedyclub.com/upcoming-shows/ --- Not posted
-	# Grisly Pear --- https://www.grislypearstandup.com/calendar --- next
-	# Drule Comedy --- Instagram,  https://www.instagram.com/drulecomedy/?hl=en
-	###
+		# Gathers Google Sheets
+		result = quickstart.retrieve()
+		sheet_shows  = get_googlesheet_shows.get(args.date, result)
 
-	# Filters shows
-	today_shows = list()
-	for show in shows:
-		if show.date == args.date:
-			today_shows.append(show)
+		# Combine & sort by datetime_
+		shows += sheet_shows
+		sorted_shows = sorted(shows, key=operator.attrgetter('datetime_'))
 
-	# Gathers Google Sheets
-	result = quickstart.retrieve()
-	sheet_shows  = getGoogleSheetShows.add(args.date, result)
+		# Export all parsed to .*/Daily Outputs/All/*.json
+		if args.json:
+			j_all_path = JSON_DIR_PATH + "All/" + args.date + ".json"
+			output_list_to_json.write(list_=sorted_shows, path=j_all_path)
 
-	# Combine & sort by datetime_
-	today_shows += sheet_shows
-	sorted_shows = sorted(today_shows, key=operator.attrgetter('datetime_'))
+	# If json available
+	if args.load_json:
+		path = JSON_DIR_PATH + "All/" + args.date + ".json"
+		sorted_shows = load_json.load(path=path)
 
-	# Filters for target date
-	f, path = None, "./Daily Outputs/Txt/"+args.date+".txt"
-	if args.email or args.txt: f = open(path, "w+")
-	if args.email or args.txt or args.v:
-		for show in sorted_shows:
-			if args.email or args.txt:
-				f.write(str(show)) # Output .txt file
-			if args.v:
-				print(show) # Verbose Output
-	if args.email or args.txt: 
-		f.close() # Imperative after opening file
-		print("Success. Daily output txt file created.")
+	# Export parsed sorted_shows to txt
+	if args.txt:
+		txt_output_path = TXT_DIR_PATH + args.date + ".txt"
+		output_list_to_txt.write(list_=sorted_shows, path=txt_output_path)
+		if args.email: # Sends Email with target date's shows as attachment
+			send_stmp.send(txt_output_path)
 
-	# Sends Email with target date's shows as attachment
-	if args.email:
-		sendSTMP.send(path)
-		print("Success. Email sent.")
+	# Export picks to json
+	if args.json or args.load_json:
+		picks = pick_shows.pick(sorted_shows) # Picks shows to promote with user input
+		json_output_path = JSON_DIR_PATH + "Picks/" + args.date + ".json"
+		output_list_to_json.write(list_ = picks, path = json_output_path)
 
 # Anchor
 if __name__ == "__main__":
 	parser = argparse.ArgumentParser()
 	parser.add_argument("-date", help="Target Date in form: {mm}-{dd}-{yyyy}", required=True)
-	parser.add_argument("-email", help="Sends email", action="store_true")
-	parser.add_argument("-txt", help="Generates <date>.txt", action="store_true")
-	parser.add_argument("-v", help="Verbose output to console", action="store_true")
+	parser.add_argument("-email", help="Sends email with all parsed shows.", action="store_true")
+	parser.add_argument("-txt", help="Generates <date>.txt with all parsed shows.", action="store_true")
+	parser.add_argument("-json", help="Generates <date>.json & begins pick process.", action="store_true")
+	parser.add_argument("-load_json", help="Skips parsing & loads json file for input_date.json", action="store_true")
 	args = parser.parse_args()
 	main(args)

@@ -1,48 +1,39 @@
 """
 The following function parses https://www.lanterncomedy.com/#shows
-Returns a list of show objects
-Show Objects
-	-date mm-dd-yyyy
-	-name x
-	-time xx:xx$$
-	-venue
-
-Last worked on: 08/15/2022
+Returns a list of show objects.
+Last worked on: 09/16/2022
 """
-import requests, re, json
-from urllib.request import Request, urlopen
+
+# Imported libraries
+import requests, json
 from bs4 import BeautifulSoup
 from Classes.Show import Show
 from datetime import datetime
 
-# # Global Variables
-# calendar = {
-# 	"January":"01",
-# 	"February":"02",
-# 	"March":"03",
-# 	"April":"04",
-# 	"May":"05",
-# 	"June":"06",
-# 	"July":"07",
-# 	"August":"08",
-# 	"September":"09",
-# 	"October":"10",
-# 	"November":"11",
-# 	"December":"12"
-# }
+# Global variables
+month_map = {
+	"01":"Jan.",
+	"02":"Feb.",
+	"03":"Mar.",
+	"04":"Apr.",
+	"05":"May",
+	"06":"Jun.",
+	"07":"Jul.",
+	"08":"Aug.",
+	"09":"Sept.",
+	"10":"Oct.",
+	"11":"Nov.",
+	"12":"Dec."
+}
 
 yr = 2022
 
-###
 # Function
-###
 def parse():
+	print("Entering comedy_shop.py")
 	# url = "https://www.lanterncomedy.com/"
 	url = "https://tockify.com/thecomedyshop/agenda" # Found this with INSPECT on url: "https://www.lanterncomedy.com/"
 	page = requests.get(url)
-	# header = {'User-Agent': "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.135 Safari/537.36 Edge/12.246"}
-	# req = Request(url, headers=header)
-	# page = urlopen(req)
 	soup = BeautifulSoup(page.content, "html.parser")
 
 	# Return list
@@ -55,7 +46,7 @@ def parse():
 	for event in json_object:
 		# Finds name
 		name = event["name"]
-		
+				
 		# Find date
 		d = event["startDate"].split("T")[0].split("-")
 		date = "{}-{}-{}".format(d[1], d[2], d[0])
@@ -70,14 +61,29 @@ def parse():
 		format_date = "%m-%d-%Y-%I:%M%p"
 		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
 
+		# Find DOW
+		day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
+
+		# Find month_day
+		month_abr = month_map[d[1]]
+		tag = d[2]
+		if tag == "1" and day != "11": tag = "st"
+		elif tag == "2" and day != "12": tag = "nd"
+		elif tag == "3" and day != "13": tag = "rd"
+		else: tag = "th"
+		month_day = f"{month_abr} {d[2]}{tag}"
+
 		# Build show obj
-		show = Show(name=name,
+		show = Show(
 			date=date,
-			time=time,
 			datetime_=datetime_,
-			venue="The Comedy Shop (Greenwich Village)",
-			lineup=None,
+			day_of_week=day_of_week,
+			month_day=month_day,
+			name=name,
 			price="Lookup",
-			twodrinkmin=True)
+			time=time,
+			two_drink_min=True,
+			venue="The Comedy Shop (Greenwich Village)"
+		)
 		shows.append(show)
 	return shows

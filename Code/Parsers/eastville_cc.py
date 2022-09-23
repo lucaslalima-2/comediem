@@ -1,26 +1,16 @@
 """
 The following function parses https://www.broadwaycomedyclub.com/calendar
-Returns a list of show objects
-Show Objects
-	-date mm-dd-yyyy
-	-name x
-	-time xx:xx$$
-	-venue
-
-Last worked on: 08/21/2022
+Returns a list of show objects.
+Last worked on: 09/16/2022
 """
 
-import requests, re
+# Imported libraries
+import requests
 from datetime import datetime
-from datetime import date
 from bs4 import BeautifulSoup
 from Classes.Show import Show
 
-###
-# Global Variables
-###
-yr = 2022
-
+# Global variables
 calendar = {
 	"Jan":"01",
 	"January":"01",
@@ -47,10 +37,26 @@ calendar = {
 	"December":"12"
 }
 
-###
-# Function
-###
+month_map = {
+	"01":"Jan.",
+	"02":"Feb.",
+	"03":"Mar.",
+	"04":"Apr.",
+	"05":"May",
+	"06":"Jun.",
+	"07":"Jul.",
+	"08":"Aug.",
+	"09":"Sept.",
+	"10":"Oct.",
+	"11":"Nov.",
+	"12":"Dec."
+}
+
+yr = 2022
+
+# Parse function
 def parse():
+	print("Entering eastville_cc.py")
 	url = "https://www.eastvillecomedy.com/calendar"
 	page = requests.get(url)
 	soup = BeautifulSoup(page.content, "html.parser")
@@ -71,6 +77,13 @@ def parse():
 		format_date = '%m-%d-%Y-%I:%M%p'
 		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
 
+		# Find DOW
+		day_of_week = dow
+
+		# Find month_day
+		month_abr = month_map[calendar[month]]
+		month_day = f"{month_abr} {num}"
+
 		# Find name
 		d2 = event.find("li", class_="scheduled-name")
 		name = d2.text
@@ -84,9 +97,9 @@ def parse():
 		words = ["General", "Audience"]
 		price = None
 		if ticket and any(word in words for word in ticket.text.split()):
-			price = ticket.text.split()[-1].lstrip("$")
+			price = ticket.text.split()[-1].lstrip("$").split(".")[0]
 		else:
-			price = "N/A"
+			price = None
 
 		# Find lineup
 		lineup = list()
@@ -98,14 +111,16 @@ def parse():
 
 		# Build show object
 		show = Show(
-				name=name,
 				date=date,
-				time=time,
 				datetime_=datetime_,
+				day_of_week=day_of_week,
+				lineup=lineup,
+				month_day=month_day,
+				name=name,
 				price=price,
 				venue="Eastville Comedy Club",
-				twodrinkmin=False,
-				lineup=lineup
-			)
+				time=time,
+				two_drink_min=False,
+		)
 		shows.append(show)
 	return(shows)

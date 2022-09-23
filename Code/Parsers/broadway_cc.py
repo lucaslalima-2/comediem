@@ -1,26 +1,17 @@
 """
 The following function parses https://www.broadwaycomedyclub.com/calendar
-Returns a list of show objects
-Show Objects
-	-date mm-dd-yyyy
-	-name x
-	-time xx:xx$$
-	-venue
-
-Last worked on: 08/21/2022
+Returns a list of show objects.
+Last worked on: 09/16/2022
 """
 
-import requests, re, json
+# Imported libraries
+from calendar import monthcalendar
+import requests, json
 from datetime import datetime
-from datetime import date
 from bs4 import BeautifulSoup
 from Classes.Show import Show
 
-###
-# Global Variables
-###
-yr = 2022
-
+# Global variables
 calendar = {
 	"Jan":"01",
 	"January":"01",
@@ -47,10 +38,32 @@ calendar = {
 	"December":"12"
 }
 
-###
-# Function
-###
+month_map = {
+	"01":"Jan.",
+	"02":"Feb.",
+	"03":"Mar.",
+	"04":"Apr.",
+	"05":"May",
+	"06":"Jun.",
+	"07":"Jul.",
+	"08":"Aug.",
+	"09":"Sept.",
+	"10":"Oct.",
+	"11":"Nov.",
+	"12":"Dec."
+}
+
+yr = 2022
+
+# Groom function
+def groom(name):
+	name_ = name.upper()
+	if "SIGNATURE SHOW" in name_: name = "Signature Show"
+	return name
+
+# Parse function
 def parse():
+	print("Entering broadway_cc.py")
 	url = "https://www.broadwaycomedyclub.com/calendar"
 	page = requests.get(url)
 	soup = BeautifulSoup(page.content, "html.parser")
@@ -66,8 +79,8 @@ def parse():
 		forward_link = "https://www.broadwaycomedyclub.com/"+forward_tag
 		page2 = requests.get(forward_link)
 		soup2 = BeautifulSoup(page2.content, "html.parser")
-		desc = soup2.find("div", class_="description event-page-description").text.strip().split(".")
-		phrase = "Tonight's guests include" 
+		# desc = soup2.find("div", class_="description event-page-description").text.strip().split(".")
+		# phrase = "Tonight's guests include" 
 
 		lineup=list()
 		comedians = soup2.find_all("p", class_="comedian-name")
@@ -84,32 +97,43 @@ def parse():
 
 		# Find name
 		name = soup2.find("h1" ,class_="header set-border-bottom event-page-title").text
+		name = groom(name)
 
 		# Find date, time
 		fields = event.find("li", class_="scheduled").text.split()
-		num = fields[2]
-		for i in reversed(range(len(fields[2]))):
+		dow, month, num, time = fields[:4]
+		for i in reversed(range(len(num))):
 			if not num[i].isdigit():
 				num = num[:-1]
-		date = "{}-{}-{}".format(calendar[fields[1]], num.zfill(2), yr)
-		time = fields[3]
+		# date = "{}-{}-{}".format(calendar[fields[1]], num.zfill(2), yr)
+		date = f"{calendar[month]}-{num.zfill(2)}-{yr}"
 
 		# Find datetime
 		format_date = '%m-%d-%Y-%I:%M%p'
 		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
+		time = datetime_.strftime("%-I:%M %p")
+
+		# Find month_day
+		month_abr = month_map[calendar[month]]
+		month_day = f"{month_abr} {num}"
+
+		# Find DOW
+		day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
 		
 		# Find room
 		room = " ".join(fields[-2:])
 
 		show = Show(
-			name=name,
 			date=date,
-			time=time,
 			datetime_=datetime_,
+			day_of_week=day_of_week,
+			lineup=lineup,
+			month_day=month_day,
+			name=name,
 			price=price,
 			venue="Broadway Comedy Club - " + room,
-			twodrinkmin=True,
-			lineup=lineup
+			time=time,
+			two_drink_min=True,
 		)
 		shows.append(show)
 	return(shows)

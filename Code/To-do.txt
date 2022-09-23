@@ -1,0 +1,73 @@
+Comediem To do:
+===================
+Automate Photoshop sessions:
+- Need to find scale/map that defines as length of string
+Gets over a certain limit, the size of the text decreases
+- two_drink_min is not working, changed name might be having negative effect in ps session
+- Need to fill out lines to 5 long on generate_posts*
+- Need to store name rejects into separate array,
+Then try them out each time it’s time to add a new name to the lineup. If it’s less than the max line length—> add
+Else, reject more onto the next… fill up rejects… once lineup is done.. go through rejects and repeat the process 
+Update Show to have secret_lineup input
+
+Gotham:
+Missing lineups
+Price needs to be integer
+Two drink minimum —> click-through have “ 1 item minimum” or “2 beverage minimum”
+Change list to empty list if == None
+Need to remove “SHOWCASE” from lineup lists
+
+Eastville:
+Price needs to be integer
+- Update time value
+- Remove Comedians from name
+
+NYCC:
+Venue needs to be smarter —>> click-through page to get venue after string “Note:…”
+Names need to rstrip()”at Midtown” or “at East Village”
+Time needs space between time + AM/PM
+Time needs -I or -H … remove leading zero
+Name needs to remove comedians in name
+
+Comedy Cellar:
+Time needs space between time + AM/PM
+
+Carolines:
+- Price needs to be updated
+
+Broadway:
+Time needs space between time + AM/PM
+Change “… Signature Show” to “Signature Show”
+
+Comedy Shop:
+Prices need to be looked into
+
+Stand Up NY:
+- Need to parse ArtHouse Flyer
+Time needs revisiting
+
+The Stand NY:
+Time needs space between time + AM/PM
+
+get_googlesheet_shows:
+Times need to remove the last :00
+- Inputs for two_drink_min are usually “No”, need to adapt for that
+
+BKLYN:
+Truncate price to integer
+
+Misc:
+Change all “Free” shows to show 0 integer for price
+Add DOW to excel sheet
+Add Month_Day to excel sheet
+
+
+Things to parse:
+==============
+Parse grisly pear
+Greenwich Village Comedy Club
+The Comic Strip NY
+
+Things to look into:
+===============
+Planoly — look into
