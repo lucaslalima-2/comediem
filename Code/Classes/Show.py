@@ -20,6 +20,7 @@ class Show(object):
 		name=None,
 		price=None,
 		roast_battle=False,
+		secret_lineup=False,
 		time=None,
 		two_drink_min=False,
 		venue=None,
@@ -36,6 +37,7 @@ class Show(object):
 		self.name = name
 		self.price = price
 		self.roast_battle = roast_battle
+		self.secret_lineup = secret_lineup
 		self.time = time
 		self.two_drink_min = two_drink_min
 		self.venue = venue
@@ -63,6 +65,7 @@ class Show(object):
 		if parm=="roast_battle": self.roast_battle = val
 		if parm=="time": self.time = val
 		if parm=="two_drink_min" or parm=="two_drink_minimum": self.two_drink_min = val
+		if parm=="secret_lineup": self.secret_lineup = val
 		if parm=="venue": self.venue = val
 		return
 
@@ -77,7 +80,8 @@ class Show(object):
 			\n\tTWO DRINK MIN: {self.two_drink_min}\
 			\n\tROAST BATTLE: {self.roast_battle}\
 			\n\tFAVORITE SHOW: {self.favorite_show}\
-			\n\tHEADLINER:{self.headliner}\
+			\n\tHEADLINER: {self.headliner}\
+			\n\tSECRET_LINEUP: {self.secret_lineup}\
 			\n\n")
 
 	def __repr__(self): return(f"{self.name}")

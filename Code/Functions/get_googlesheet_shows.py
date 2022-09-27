@@ -98,6 +98,7 @@ def get(input_date, result):
 		# Format two_drink_minium
 		two_drink_min = r["Two Drink Minimum"]
 		if two_drink_min == "FALSE": two_drink_min = False
+		if two_drink_min.upper() == "NO": two_drink_min = False
 		if two_drink_min == "TRUE": two_drink_min = True
 
 		# Build show object

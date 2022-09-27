@@ -45,6 +45,7 @@ def main(args):
 	if args.load_json:
 		path = JSON_DIR_PATH + "All/" + args.date + ".json"
 		sorted_shows = load_json.load(path=path)
+		sorted_shows = sorted(sorted_shows, key=operator.attrgetter('datetime_'))
 
 	# Export parsed sorted_shows to txt
 	if args.txt:
