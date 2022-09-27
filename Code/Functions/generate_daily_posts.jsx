@@ -24,6 +24,8 @@ https://www.youtube.com/watch?v=LxxqxEVYfVc&t=411s
 // Imported files
 #include json2.js;
 
+// Global variables
+// Used to generate file names
 var num_to_alpha ={
     0:"A",
     1:"B",
@@ -36,6 +38,23 @@ var num_to_alpha ={
     8:"I",
     9:"J"
 }
+
+// Used to format name in posts; queries length of name str
+var len_to_font_size = {
+    13:26,
+    14:25,
+    15:24,
+    16:23,
+    17:22,
+    18:21,
+    19:20,
+    20:19
+}
+var big_font_char_lb = 13; // left bound of len_to_font_size map
+var big_font_char_rb = 20; // right bound 
+
+var one_line_name_coords = [92, 297]; // For centering names
+var two_line_name_coords = [92, 272];
 
 // Read-in Json function
 function loadJSON(relPath) {
@@ -83,26 +102,36 @@ function generatePick(pick) {
     }
     headliner_group.visible = false;
 
-    if(pick.headliner==false && pick.album_recording==false){
+    if(pick.headliner==false && pick.album_recording==false && pick.secret_lineup==false){
         // If ensemble show, update title
-        var big_font_char_limit = 14;
-        if(pick.name.length <= big_font_char_limit){
-            var title_layer = ensemble_group.layers.getByName("Limit-14-Size-26");
-            title_layer.visible = true;
+        var title_layer = ensemble_group.layers.getByName("Name");
+        title_layer.visible = true;
+        if(pick.name.length <= big_font_char_lb){
             title_layer.textItem.contents = pick.name;
+            title_layer.textItem.leading = len_to_font_size[big_font_char_lb]; // Spacing between lines
+            title_layer.textItem.size = len_to_font_size[big_font_char_lb];
+            title_layer.textItem.position = one_line_name_coords;
         } else {
-            var title_layer = ensemble_group.layers.getByName("Limit-30-Size-16");
-            title_layer.visible = true;
-            var title_str = "";
-            // Builds multiple line title
-            for(var i = 0; i < pick.name.split(" ").length; i++){
-                if (title_str.length + pick.name.split(" ")[i].length + 1 <= 15){
-                    title_str += pick.name.split(" ")[i] + " ";
-                } else {
-                    title_str += "\r" + pick.name.split(" ")[i];
-                }//if else
-            } // for
-            title_layer.textItem.contents = title_str;
+            if(pick.name.length <= big_font_char_rb){
+                title_layer.textItem.contents = pick.name;
+                title_layer.textItem.leading = len_to_font_size[pick.name.length]; // Spacing between lines
+                title_layer.textItem.size = len_to_font_size[pick.name.length];
+                title_layer.textItem.position = one_line_name_coords;
+            } else {
+                // Need to build two line name
+                var title_str = "";
+                for(var i=0; i<pick.name.split(" ").length; i++){
+                    if(title_str.length + pick.name.split(" ")[i].length + 1 <= 15){
+                        title_str += pick.name.split(" ")[i] + " ";
+                    } else{
+                        title_str += "\r" + pick.name.split(" ")[i];
+                    }// if-else
+                } // for
+                title_layer.textItem.contents = title_str; 
+                title_layer.textItem.leading = len_to_font_size[big_font_char_rb]; // Spacing between lines
+                title_layer.textItem.size = len_to_font_size[big_font_char_rb];
+                title_layer.textItem.position = two_line_name_coords;
+            } // if-else
         } // if else
         ensemble_group.visible = true;
     } else if(pick.album_recording){
@@ -112,6 +141,15 @@ function generatePick(pick) {
         headliner_body.visible = true;
         var headliner_title = headliner_group.layers.getByName("Title");
         headliner_title.textItem.contents = pick.lineup[0];
+        headliner_title.visible = true;
+        headliner_group.visible = true;
+    } else if(pick.secret_lineup){
+        // If secret_lineup
+        var headliner_body = headliner_group.layers.getByName("Body");
+        headliner_body.textItem.contents = "Secret Lineup"
+        headliner_body.visible = true;
+        var headliner_title = headliner_group.layers.getByName("Title");
+        headliner_title.textItem.contents = pick.name;
         headliner_title.visible = true;
         headliner_group.visible = true;
     } else {
@@ -167,7 +205,14 @@ function generatePick(pick) {
                 lineup_str += current_line;
             } //if
         } // for
-    } // if else
+        // Checks that all lines max space in lineup is used
+        if(number_of_lines < 5){
+            while(number_of_lines != 4){
+                lineup_str = lineup_str.replace(spacer, "\r");
+                number_of_lines += 1
+            } // while
+        } // if
+    } // if-else
     lineup_layer.textItem.contents = lineup_str;
     lineup_layer.visible = true;
 
@@ -238,7 +283,9 @@ function savePNG(date, serial){
 (function main() {
     // Load Daily Picks JSON generated by Main.py
     // Relative to executable file
-    var daily_picks = loadJSON("../Daily\ Outputs/Json/Picks/09-23-2022.json");
+    var input_date = prompt("Target date json:", "<date>");
+    var target_path = "../Daily\ Outputs/Json/Picks/"+input_date+".json";
+    var daily_picks = loadJSON(target_path);
 
     // Generates PS PNGs
     for (var i = 0; i < daily_picks.length; i++){
