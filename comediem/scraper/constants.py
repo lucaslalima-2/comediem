@@ -1,0 +1,9 @@
+API_TOKEN = "AIzaSyBN0Wpuv9-UB13yw0sDjPaX0UIbn74nlnI"
+JSON_DIR_PATH = "/Users/luke/Desktop/Comediem/daily_outputs/json/"
+TXT_DIR_PATH = "/Users/luke/Desktop/Comediem/daily_outputs/txt/"
+SERVICE_ACCOUNT_FILE = "/Users/luke/Desktop/Comediem/comediem/scraper/keys.json"
+SHEET_ID = "1403472043" # Form Response 1, dedicated to manual updates
+SPREADSHEET_ID = "121ZJwNmZAxFMXhZWNBZ1WwsTL_Gt6vFMYnS4i9dIXtM"
+WEEKLY_SHOWS_PATH = "/Users/luke/Desktop/Comediem/comediem/scraper/weekly_shows.json"
+INSTAGRAM_USERNAME = "comediemnyc"
+INSTAGRAM_PASSWORD = "Flaminghotcheetos1!"

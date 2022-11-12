@@ -1,0 +1,46 @@
+Next:
+======
+- Make reel for Ope comedy
+- Code make_headliner_post.jsx
+- Fix CYSK parse
+- Make ROST BATTLE tempalte
+- Finish parsing Grenwich Comedy Club, West Side CC
+- Update CONSTANTS in all parsers (ie. YEAR)
+- Parse website in ronnie lordi's bio - barbershopcomedyshow - greateshowever.com
+
+Carolines:
+- Price needs to be updated
+
+Broadway
+- Name groom
+
+Eastville:
+-name groom
+
+Comediem To do:
+===================
+
+NYCC:
+- Name groom not working
+
+Comedy Shop:
+Prices need to be looked into
+
+Stand Up NY:
+- Need to parse ArtHouse Flyer
+- Need to parse Donat Prod Flyer
+- Need to look into Showcase flyer
+- Prices needs to be truncated
+
+Misc:
+- Make Roast Battle template
+
+Things to parse:
+==============
+Greenwich Village Comedy Club
+Westside comedy club - in progress
+
+Things to look into:
+===============
+- Planoly — look into
+- Clipping magic
