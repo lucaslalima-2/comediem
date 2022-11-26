@@ -1,5 +1,7 @@
-Code/Daily_Outputs/*
-Code/Functions/__pycache__/*
 **/__pycache__/*
-Code/Soups/*
 *.DS_Store
+**daily_outputs/*
+**library/*
+out*.html
+comediem/scraper/.DS_Store*
+config/*

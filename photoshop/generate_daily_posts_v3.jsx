@@ -184,7 +184,7 @@ function generate_post(doc, pick, pick_num) {
     var hosted_by_group = doc.layerSets.getByName("Hosted-By");
     var secret_lineup_group = doc.layerSets.getByName("Secret-Lineup");
     var ensemble_group = doc.layerSets.getByName("Ensemble");
-    var and_more_group = doc.layerSets.getByName("And-More");
+    // var and_more_group = doc.layerSets.getByName("And-More");
     var month_day_group = doc.layerSets.getByName("Month-Day");
     var dow_group = doc.layerSets.getByName("Day-Of-The-Week");
     var favorite_show_group = doc.layerSets.getByName("Favorite-Show");
@@ -207,21 +207,24 @@ function generate_post(doc, pick, pick_num) {
     // Headliner
     if(pick.headliner || pick.album_recording){
         generate_headliner_post(doc, pick);
-    } // if 
+    }// if 
 
+    // Secret_lineup
     if(pick.secret_lineup){
         generate_secret_lineup_post(doc, pick);
-    } // if secret_lineup
+    }// if
 
+    // Hosted_by
     if(pick.hosted_by){
         generate_hosted_by_post(doc, pick);
-    }// if hosted_by
+    }// if
 
     // Ensemble
     if(pick.lineup.length > 1 && !pick.headliner &&! pick.roast_battle && !pick.album_recording && !pick.secret_lineup && !pick.hosted_by){
         generate_ensemble_post(doc, pick);
-    } // if 
+    }// if 
 
+    // Roast Battle
     if(pick.roast_battle){
         generate_roast_battle_post(doc, pick);
     }// if
