@@ -69,7 +69,7 @@ def parse():
 	page = requests.get(url)
 	soup = BeautifulSoup(page.content, "html.parser")
 	events = soup.find_all("div", class_="row upcoming-container-list")
-	events = events[:5] # Most shows in a day
+	events = events[:12] # Most shows in a day
 
 	# Return list
 	shows = list()
@@ -107,17 +107,20 @@ def parse():
 		forward_link = "https://www.eastvillecomedy.com"+tag
 		page2 = requests.get(forward_link)
 		soup2 = BeautifulSoup(page2.content, "html.parser")
-		ticket = soup2.find("div", class_="ticket-info-container")
+		# ticket = soup2.find("div", class_="ticket-info-container")
+		ticket = soup2.find("div", class_="ticket--item")
 		words = ["General", "Audience"]
 		price = None
 		if ticket and any(word in words for word in ticket.text.split()):
-			price = ticket.text.split()[-1].lstrip("$").split(".")[0]
+			price = int(float([x for x in ticket.text.split() if "$" in x][0].lstrip("$")))
 		else:
 			price = None
 
 		# Find lineup
 		lineup = list()
-		comedian_containers = soup2.find_all("div", class_="col-sm-2 col-xs-6 text-center comedian-image-container")
+		comedian_containers = list()
+		comedian_containers += soup2.find_all("div", class_="col-sm-2 col-xs-6 text-center comedian-image-container")
+		comedian_containers += soup2.find_all("div", class_="col-sm-2 col-xs-4 comedian-image-container")
 		if comedian_containers:
 			for entry in comedian_containers:
 				comedian = entry.find("p", class_="comedian-name").text

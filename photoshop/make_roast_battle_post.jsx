@@ -1,5 +1,5 @@
 /*
-Saves PNG after session is updated
+Makes Roast Battle Post
 */
 
 // Global variables
@@ -22,8 +22,8 @@ var nameplate_font_size_map ={
     6:{10:10, 11:9, 12:8, 13:7.5, 14:7.25, 15:7, 16:6.5, 17:6, 18:5.5}
 }
 
-nameplate_font_size_map_lb = 10;
-nameplate_font_size_map_ub = 18;
+var nameplate_font_size_map_lb = 10;
+var nameplate_font_size_map_ub = 18;
 
 // Finds nameplace location
 function move_nameplate_text(ensemble_length, index, name_length, two_line) {
@@ -190,4 +190,5 @@ function generate_roast_battle_post(doc, pick){
         comedian_name.textItem.leading = comedian_name.textItem.size
         comedian_name.textItem.position = move_nameplate_text(effective_lineup_length, i, pick.lineup[i].length, two_line);
     } // for, headshot locations
+    return;
 }; // function format_name

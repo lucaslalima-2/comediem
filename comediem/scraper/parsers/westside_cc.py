@@ -7,6 +7,7 @@ from datetime import datetime
 from datetime import date
 from bs4 import BeautifulSoup
 from comediem.classes.show import Show
+import pytz
 
 # Global Variables
 yr = 2022
@@ -37,24 +38,49 @@ calendar = {
 	"December":"12"
 }
 
-###
+abbrs = {
+	"January":"Jan.",
+	"February":"Feb.",
+	"March":"Mar.",
+	"April":"Apr.",
+	"May":"May",
+	"June":"Jun.",
+	"July":"Jul.",
+	"August":"Aug.",
+	"September":"Sept.",
+	"October":"Oct.",
+	"November":"Nov.",
+	"December":"Dec."
+}
+
+def groom(name, lineup):
+	name_elements = [x.strip().upper() for x in name.split(",")]
+	for l in lineup: # If name if made of only comedian names
+		if l.upper() in name_elements:
+			name_elements.remove(l.upper())
+	if not name_elements:
+		name = "Headliner Show"
+	else:
+		name = " ".join(name_elements).title()
+	return name
+
 # Function
-###
 def parse():
 	print("Entering westside_cc.py")
 	url = "https://www.westsidecomedyclub.com/"
 	url_cal = "https://www.westsidecomedyclub.com/calendar"
 	page = requests.get(url_cal)
 	soup = BeautifulSoup(page.content, "html.parser")
-	events = soup.find_all("div", class_="day event")
+	# events = soup.find_all("div", class_="day event") # wrong
+	events = soup.find_all("div", class_="event-item visible-md visible-lg")
 
 	# Return list
 	shows = list()
 
 	# Parsing
-	for event in events:
+	for entry in events:
 		# Find forward link
-		f_route = event.find("a")["href"]
+		f_route = entry.find("a")["href"]
 		f_link = url + f_route
 
 		# Find soup 2
@@ -62,73 +88,82 @@ def parse():
 		soup2 = BeautifulSoup(page2.content, "html.parser")
 		# j = soup2.find("script", type="application/ld+json").contents[0]
 		# json_object = json.loads(j)[0]
-		event_info = soup2.find("div", class_="col-sm-12 col-sm-offset-0 col-xs-12")
-		details = event_info.find("p", class_="event-page-date").text
-		dow, month, day, year, dash, time = details.split()[:]
-		date_ = f"{calendar[month]}-{day[:1]}-{year}"
+		# event_info = soup2.find("div", class_="col-sm-12 col-sm-offset-0 col-xs-12")
+		# print(event_info)
+		event_info = soup2.find("script", type="application/ld+json")
+		# print(event_info)
+		json_object = json.loads(event_info.contents[0])[0]
+		
+		# Finds two_drink_min
+		two_drink_min = True if any(x in json_object["description"].upper() for x in ["ONE ITEM MINIMUM", "TWO ITEM MINIMUM"]) else False
 
-		# Find datetime
-		format_date = '%m-%d-%Y-%I:%M%p'
-		datetime_ = datetime.strptime(f"{date_}-{time}", format_date)
+		# Finds name
+		name = json_object["name"]
+
+		# Finds lineup
+		lineup = list()
+		comedian_sections = soup2.find_all("div", class_="col-sm-2 col-xs-6 text-center comedian-image-container")
+		if comedian_sections:
+			for c in comedian_sections:
+				lineup.append(c.find("p", class_="comedian-name").text)
+		
+		# Finds datetime_
+		datetime_ = json_object["startDate"]
+
+		# Finds tickets_link
+		tickets_link = json_object["offers"]["url"]
+
+		# Finds price
+		price = int(float(json_object["offers"]["price"]))
+
+		# Finds sold_out
+		sold_out = False if json_object["offers"]["availability"] == "InStock" else True
+
+		# datetime_ = datetime.strptime(datetime_, '%Y-%m-%dT%H-%I')
+		datetime_ = datetime.fromisoformat(datetime_)
+		# datetime_ = pytz.utc.localize(datetime_)
+		# datetime_ = datetime_.replace(tzinfo=pytz.UTC)
+		datetime_ = datetime_.replace(tzinfo=None)
+
 
 		# Find DOW
 		day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
 
+		# Find date
+		date = datetime_.strftime("%m-%d-%Y")
+		
+		# Find month day
+		day = datetime_.strftime("%d")
+		tag = day[-1]
+		if tag == "1" and day != "11": tag = "st"
+		elif tag == "2" and day != "12": tag = "nd"
+		elif tag == "3" and day != "13": tag = "rd"
+		else: tag = "th"
+		month_day = f"{abbrs[datetime_.strftime('%B')]} {day.lstrip('0')}{tag}"
+
+		# Find time
+		time = f"{datetime_.strftime('%I').lstrip('0')}:{datetime_.strftime('%M')} {datetime_.strftime('%p')}"
+
 		# Find venue
 		venue = "West Side CC (UWS)"
 
-		# Find name
-		name = soup2.find("span", class_="title")
-		print(name)  # unsure if this is accurate, may have to assume it is and hope date filter works
-		exit()
-
-		# # Find time & date
-		# details = event.find("li", class_="scheduled").text
-		# fields = details.strip().split()
-		# dow, month, num, time = fields[:]
-		# number = "".join([x for x in num if x.isnumeric()])
-		# date = "{}-{}-{}".format(calendar[month], number.zfill(2), yr)
-		
-		# # Find datetime
-		# format_date = '%m-%d-%Y-%I:%M%p'
-		# datetime_ = datetime.strptime(f"{date}-{time}", format_date)
-
-		# # Find name
-		# d2 = event.find("li", class_="scheduled-name")
-		# name = d2.text
-
-		# # Find price
-		# tag = d2.find("a", href=True)["href"]
-		# forward_link = "https://www.eastvillecomedy.com"+tag
-		# page2 = requests.get(forward_link)
-		# soup2 = BeautifulSoup(page2.content, "html.parser")
-		# ticket = soup2.find("div", class_="ticket-info-container")
-		# words = ["General", "Audience"]
-		# price = None
-		# if ticket and any(word in words for word in ticket.text.split()):
-		# 	price = ticket.text.split()[-1].lstrip("$")
-		# else:
-		# 	price = "N/A"
-
-		# # Find lineup
-		# lineup = list()
-		# comedian_containers = soup2.find_all("div", class_="col-sm-2 col-xs-6 text-center comedian-image-container")
-		# if comedian_containers:
-		# 	for entry in comedian_containers:
-		# 		comedian = entry.find("p", class_="comedian-name").text
-		# 		lineup.append(comedian)
+		# Groom name
+		if lineup:
+			name = groom(name, lineup)
 
 		# Build show object
-		# show = Show(
-		# 		name=name,
-		# 		date=date,
-		# 		time=time,
-		# 		datetime_=datetime_,
-		# 		price=price,
-		# 		venue="Eastville Comedy Club",
-		# 		twodrinkmin=False,
-		# 		lineup=lineup
-		# 	)
-		# shows.append(show)
-	# return(shows)
-	exit()
+		show = Show(
+				date=date,
+				datetime_=datetime_,
+				day_of_week=day_of_week,
+				month_day=month_day,
+				lineup=lineup,
+				name=name,
+				price=price,
+				tickets_link=tickets_link,
+				time=time,
+				two_drink_min=True,
+				venue="West Side Comedy Club",
+		)
+		shows.append(show)
+	return shows

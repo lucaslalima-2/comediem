@@ -61,7 +61,7 @@ def groom(name, lineup):
 	if "WITH" in name_: name = name_.split(" WITH ")[0]
 	
 	# Removes comedian names from show name
-	name_ls = [x.lstrip() for x in name.split(",")]
+	name_ls = [x.strip() for x in name.split(",")]
 	new_name = " ".join([word for word in name_ls if word.title() not in lineup])
 	name = new_name.title()
 	return name
@@ -80,7 +80,9 @@ def analyze(events):
 	for event in events:
 		# Checks for sold out
 		if event.find("a", class_="btn btn-default").text == "SOLD OUT":
-			continue
+			sold_out = True
+		else:
+			sold_out = False
 
 		# Find name
 		name = event.find("li", class_="scheduled-name").text.strip()
@@ -134,7 +136,7 @@ def analyze(events):
 		
 		# Find lineup
 		featuring = event_soup.find_all("p", class_="comedian-name")
-		lineup = [c.text for c in featuring]
+		lineup = [c.text.title() for c in featuring]
 
 		# Sets album_recording
 		album_recording = True if "ALBUM RECORDING" in name.upper() else False
@@ -159,6 +161,7 @@ def analyze(events):
 			name=name,
 			price=price,
 			roast_battle=roast_battle,
+			sold_out=sold_out,
 			time=time,
 			tickets_link=tickets_link,
 			two_drink_min=True,

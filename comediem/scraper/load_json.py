@@ -32,6 +32,7 @@ def load(path:str):
             secret_lineup = s["secret_lineup"],
             time = s["time"], #time
             two_drink_min = s["two_drink_min"], #twodrinkmin
+            tickets_link = s["tickets_link"], #tickets_link
             venue = s["venue"] #venue
         )
         sorted_shows.append(json_show)

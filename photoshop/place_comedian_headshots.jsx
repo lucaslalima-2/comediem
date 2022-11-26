@@ -30,7 +30,6 @@ function place_headshots(doc, pick){
         } // if-else 
     } // if
 
-    // Stores nameplate locations
     // Selects headshot destination
     for(var i = 0; i < effective_lineup_length; i++){
         // Makes target comedian group visible
@@ -43,7 +42,6 @@ function place_headshots(doc, pick){
         headshot_group.visible = true;
         hs_background_group.visible = true;
         // Places headshot
-        // alert(pick.lineup[i]); // Prints target comedian's name
         try{
             var headshot_path = File(headshots_dir_path+pick.lineup[i].toUpperCase()+".png");
             place_file(headshot_path); // places headshot as artLayer

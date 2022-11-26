@@ -1,24 +1,20 @@
 Next:
 ======
-- Make reel for Ope comedy
-- Code make_headliner_post.jsx
-- Fix CYSK parse
-- Make ROST BATTLE tempalte
-- Finish parsing Grenwich Comedy Club, West Side CC
-- Update CONSTANTS in all parsers (ie. YEAR)
+- Eastville name groom
+- Set promo codes for STand up NY accordingly
 - Parse website in ronnie lordi's bio - barbershopcomedyshow - greateshowever.com
+- Update price on house showcase shows - stand up ny
+- Add barrier for selection, if show is sold_out, can't select
+- Make ROST BATTLE tempalte
+- Update CONSTANTS in all parsers (ie. YEAR)
+- Move month_day parsing to Show() class page, rather than finding it each time
+- More robust price for comedy cellar -- gotta go to reservations page and parse
 
 Carolines:
 - Price needs to be updated
 
 Broadway
 - Name groom
-
-Eastville:
--name groom
-
-Comediem To do:
-===================
 
 NYCC:
 - Name groom not working
@@ -31,14 +27,6 @@ Stand Up NY:
 - Need to parse Donat Prod Flyer
 - Need to look into Showcase flyer
 - Prices needs to be truncated
-
-Misc:
-- Make Roast Battle template
-
-Things to parse:
-==============
-Greenwich Village Comedy Club
-Westside comedy club - in progress
 
 Things to look into:
 ===============

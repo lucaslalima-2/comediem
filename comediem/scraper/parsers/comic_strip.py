@@ -72,9 +72,15 @@ def parse():
 		# Find datetime
 		format_date = '%m-%d-%Y-%I:%M %p'
 		datetime_ = datetime.strptime(f"{date_}-{time}", format_date)
-
+		
 		# Build month day
-		month_day = f"{month_abr[month]} {d[1]}"
+		day = d[1]
+		tag = day[-1]
+		if tag == "1" and day != "11": tag = "st"
+		elif tag == "2" and day != "12": tag = "nd"
+		elif tag == "3" and day != "13": tag = "rd"
+		else: tag = "th"
+		month_day = f"{month_abr[month]} {day}{tag}"
 
 		# Find DOW
 		day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.

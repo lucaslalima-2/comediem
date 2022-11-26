@@ -20,6 +20,7 @@ from comediem.scraper.parsers import tribeca_cc
 from comediem.scraper.parsers import grisly_pear
 from comediem.scraper.parsers import comic_strip
 from comediem.scraper.parsers import cysk
+from comediem.scraper.parsers import greenwich_village_cc
 
 # Parsed websites
 def parse(target_date):
@@ -33,12 +34,13 @@ def parse(target_date):
     shows += dont_tell.parse() 
     shows += bklyn_cc.parse() 
     shows += broadway_cc.parse()
-    shows += eastville_cc.parse() 
+    shows += eastville_cc.parse()
     shows += gotham_cc.parse() 
     shows += stand_up_ny.parse()
     shows += grisly_pear.parse()
     shows += comic_strip.parse()
+    shows += westside_cc.parse()
+    shows += cysk.parse()
+    shows += greenwich_village_cc.parse()
     # shows += tribeca_cc.parse() # website is down
-    # shows += westside_cc.parse() # in progress
-    # shows += cysk.parse()
     return shows

@@ -143,6 +143,7 @@
         "secret_lineup": false,
         "time": "7:00 PM",
         "two_drink_min": false,
+        "tickets_link": null,
         "venue": "19-24th Ave (Astoria Park)"
     },
     {
@@ -179,16 +180,16 @@
         "day_of_week": "Thursday",
         "favorite_show": false,
         "headliner": false,
-        "hosted_by": false,
+        "hosted_by": true,
         "lineup": [
-            ""
+            "Jamie Wolf"
         ],
         "month_day": null,
         "name": "Sesh Comedy",
         "price": "13",
         "promo": null,
         "roast_battle": false,
-        "secret_lineup": true,
+        "secret_lineup": false,
         "time": "8:30 PM",
         "two_drink_min": false,
         "tickets_link":"https://www.eventbrite.com/e/sesh-comedy-les-byob-comedy-club-tickets-157342322121",
@@ -203,16 +204,16 @@
         "day_of_week": "Friday",
         "favorite_show": false,
         "headliner": false,
-        "hosted_by": false,
+        "hosted_by": true,
         "lineup": [
-            ""
+            "Jamie Wolf"
         ],
         "month_day": null,
         "name": "Sesh Comedy",
         "price": "13",
         "promo": null,
         "roast_battle": false,
-        "secret_lineup": true,
+        "secret_lineup": false,
         "time": "8:45 PM",
         "two_drink_min": false,
         "tickets_link":"https://www.eventbrite.com/e/sesh-comedy-les-byob-comedy-club-tickets-157342322121",
@@ -227,16 +228,16 @@
         "day_of_week": "Saturday",
         "favorite_show": false,
         "headliner": false,
-        "hosted_by": false,
+        "hosted_by": true,
         "lineup": [
-            ""
+            "Jamie Wolf"
         ],
         "month_day": null,
         "name": "Sesh Comedy",
         "price": "13",
         "promo": null,
         "roast_battle": false,
-        "secret_lineup": true,
+        "secret_lineup": false,
         "time": "8:45 PM",
         "two_drink_min": false,
         "tickets_link":"https://www.eventbrite.com/e/sesh-comedy-les-byob-comedy-club-tickets-157342322121",
