@@ -63,8 +63,9 @@ def parse():
     events = soup.find_all("div", class_="sqs-block html-block sqs-block-html")
     
     # Print lineups
-    ls = list()
-    l = list()
+    lineups = list()
+    lineup = list()
+    cal_info = list()
 
     # Return list
     shows = list()
@@ -79,50 +80,71 @@ def parse():
 
         # Finds datetime, lineup
         data = event.find_all("p", style="white-space:pre-wrap;")
-        data = [d.text for d in data]
-        for d in data:
+        info = [d.text for d in data]
+        for d in info:
             if any(x in d for x in abbr.keys()):
                 # Append any existing lineups
-                if len(l) > 1:
-                    ls.append(l)
-                    l = list()
+                if len(lineup) > 1:
+                    lineups.append(lineup)
+                    lineup = list()
 
                 # Find datetime
                 dow, month, num_suffix = d.split()[:]
-                num = "".join([x for x in num_suffix if x.isnumeric()])
-                date = f"{calendar[month.title()]}-{num.zfill(2)}-{year}"
-                format_date = '%m-%d-%Y-%I:%M %p'
-                datetime_ = datetime.strptime(f"{date}-{time}", format_date)
+                cal_info.append((dow, month, num_suffix))
+                # num = "".join([x for x in num_suffix if x.isnumeric()])
+                # date = f"{calendar[month.title()]}-{num.zfill(2)}-{year}"
+                # format_date = '%m-%d-%Y-%I:%M %p'
+                # datetime_ = datetime.strptime(f"{date}-{time}", format_date)
                 
+                # datetimes_.append(datetime_)
+
                 # Find day_of_week
-                day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
+                #day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
 
                 # Find month_day
-                month_day = f"{abbr[month]} {num_suffix.lower()}"
+                #month_day = f"{abbr[month]} {num_suffix.lower()}"
 
             # Find lineup
             else:
                 if d != None and len(d)>0:
                     if "SUBJECT TO CHANGE" in d.upper(): continue
+                    if "SPECIAL EVENT" in d.upper(): continue
                     c0 = d.upper()
                     c1 = c0.split("(")[0].strip() if "(" in c0 else c0
                     c2 = c1.replace("AND ", "") if "AND " in c1 else c1
                     c3 = c2.replace("HOSTED BY: ", "") if "HOSTED BY: " in c2 else c2
                     c4 = c3.replace("HOSTED BY ", "") if "HOSTED BY " in c3 else c3
-                    l.append(c4) # need to skip "" entries
+                    c5 = c4.replace("FEAT. ","") if "FEAT. " in c4 else c4
+                    lineup.append(c5) # need to skip "" entries
     # end case
-    ls.append(l) # Need (!)
+    lineups.append(lineup) # Need (!)
 
     # Build show objs
-    for l in ls:
+    for l in range(0, len(lineups)):
+        target_lineup = lineups[l]
+        tup = cal_info[l][:]
+        dow, month, num_suffix = tup[0], tup[1], tup[2]
+
+        # day_of_week = target_datetime.strftime('%A') # Monday, Tuesday, etc.
+        num = "".join([x for x in num_suffix if x.isnumeric()])
+        date = f"{calendar[month.title()]}-{num.zfill(2)}-{year}"
+        format_date = '%m-%d-%Y-%I:%M %p'
+        datetime_ = datetime.strptime(f"{date}-{time}", format_date)
+        
+        # Find day_of_week
+        day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
+
+        # Find month_day
+        month_day = f"{abbr[month]} {num_suffix.lower()}"
+
         show = Show(
             date=date,
             datetime_=datetime_,
             day_of_week=day_of_week,
-            lineup=l,
+            lineup=target_lineup,
             month_day=month_day,
             name="CYSK",
-            price="8" if day_of_week=="Friday" else "13",
+            price="10" if day_of_week=="Saturday" else "5",
             tickets_link="https://www.cysknyc.com/tickets",
             time=time,
             two_drink_min=False,

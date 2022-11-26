@@ -95,7 +95,8 @@ def get(input_date, result):
 		month_day = f"{month_abr} {day}{tag}"
 
 		# Build lineups
-		lineup = [x.strip() for x in re.split(r'[`=~!@#$%^&*()_+\[\]{};\\:"|<,./<>?]', r["Lineup"])]
+		# lineup = [x.strip() for x in re.split(r'[`=~!@#$%^&*()_+\[\]{};\\:"|<,./<>?]', r["Lineup"])]
+		lineup = [x.strip() for x in re.split(r'[,]', r["Lineup"])]
 
 		# Format two_drink_minium
 		two_drink_min = r["Two Drink Minimum"]
@@ -108,6 +109,12 @@ def get(input_date, result):
 		else:
 			two_drink_min = False
 
+		# Format price
+		price = r["Price"].lstrip("$")
+
+		# Format promo
+		promo = r["Promo"].strip()
+
 		# Build show object
 		show = Show(
 		comment = r["Comment"],
@@ -117,8 +124,8 @@ def get(input_date, result):
 		lineup = lineup,
 		month_day = month_day,
 		name = r["Show Name"],
-		price = r["Price"],
-		promo = r["Promo"],
+		price = price,
+		promo = promo,
 		time = time,
 		two_drink_min = two_drink_min,
 		venue = r["Venue"],

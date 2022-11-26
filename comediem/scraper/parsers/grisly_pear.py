@@ -56,7 +56,7 @@ year = 2022
 # Parse function
 def parse():
 	print("Entering grisley_pear.py")
-	home = "https://www.grislypearstandup.com/"
+	home = "https://www.grislypearstandup.com"
 	url = "https://www.grislypearstandup.com/calendar"
 	page = requests.get(url)
 	soup = BeautifulSoup(page.content, "html.parser")
@@ -110,7 +110,7 @@ def parse():
 
 		# Find venue
 		venue = event.find("li", class_="featured-event-address").text.strip()
-		venue = "The Grisly Pear - Midtown" if "MIDTOWN" not in venue.upper() else "The Grisly Pear - Gren. Vil."
+		venue = "The Grisly Pear - Midtown" if "MIDTOWN" in venue.upper() else "The Grisly Pear - Gren. Vil."
 
 		# Lineup
 		# lineup = " ".join(all_text[2])
