@@ -35,7 +35,7 @@ def parse(target_date):
     shows += bklyn_cc.parse() 
     shows += broadway_cc.parse()
     shows += eastville_cc.parse()
-    shows += gotham_cc.parse() 
+    shows += gotham_cc.parse()
     shows += stand_up_ny.parse()
     shows += grisly_pear.parse()
     shows += comic_strip.parse()

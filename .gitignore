@@ -3,5 +3,5 @@
 **daily_outputs/*
 **library/*
 out*.html
-comediem/scraper/.DS_Store*
+.DS_Store
 config/*

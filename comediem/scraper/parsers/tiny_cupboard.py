@@ -107,6 +107,8 @@ def parse():
 		# Find datetime_
 		format_date = '%m-%d-%Y-%I:%M %p'
 
+		# Mistake date by website person
+		if date == "11-31-2022": date = "12-01-2022"
 		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
 
 		# Find DOW

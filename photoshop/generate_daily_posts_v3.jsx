@@ -193,16 +193,16 @@ function generate_post(doc, pick, pick_num) {
     var backgrounds_group = doc.layerSets.getByName("Backgrounds");
 
     // Hide all groups
-    headliner_group.visible = false;
-    hosted_by_group.visible = false;
-    secret_lineup_group.visible = false;
-    ensemble_group.visible = false;
-    month_day_group.visible = false;
-    dow_group.visible = false;
-    favorite_show_group.visible = false;
-    legend_group.visible = false;
-    promo_group.visible = false;
-    backgrounds_group.visible = false;
+    // headliner_group.visible = false;
+    // hosted_by_group.visible = false;
+    // secret_lineup_group.visible = false;
+    // ensemble_group.visible = false;
+    // month_day_group.visible = false;
+    // dow_group.visible = false;
+    // favorite_show_group.visible = false;
+    // legend_group.visible = false;
+    // promo_group.visible = false;
+    // backgrounds_group.visible = false;
 
     // Headliner
     if(pick.headliner || pick.album_recording){

@@ -83,7 +83,7 @@ function reset(doc, pick){
     var favorite_show_group = doc.layerSets.getByName("Favorite-Show");
     var legend_group = doc.layerSets.getByName("Legend");
     var backgrounds_group = doc.layerSets.getByName("Backgrounds");
-
+    
     if(pick){
         // Clear headliner
         if(pick.headliner){
@@ -125,16 +125,15 @@ function reset(doc, pick){
             hide_and_delete(and_more_group);
         }// if
         
-        if(pick.favoirte_show){
             // hide_all_layers(favorite_show_group);
-            hide_and_delete(favorite_show_group);
-        }// if
+        // }// if
 
         // Clear misc.
         // hide_all_layers(month_day_group);
         // hide_all_layers(dow_group);
         // hide_all_layers(legend_group);
         // hide_all_layers(backgrounds_group)
+        hide_and_delete(favorite_show_group); // feels redundant
         hide_and_delete(month_day_group);
         hide_and_delete(dow_group)
         hide_and_delete(legend_group);

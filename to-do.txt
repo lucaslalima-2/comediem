@@ -1,5 +1,7 @@
 Next:
 ======
+- Push reset and generate after cleaning up 
+- delete v2s
 - Eastville name groom
 - Set promo codes for STand up NY accordingly
 - Parse website in ronnie lordi's bio - barbershopcomedyshow - greateshowever.com
