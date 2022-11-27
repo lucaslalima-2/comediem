@@ -69,7 +69,12 @@ def parse():
 
 		# Find date, time, datetime
 		t = event["event-starts"]
-		obj = datetime.fromisoformat(t[:-1]).astimezone(timezone) - timedelta(hours=4) # Adjustment for UTC
+		# I have double-checked this delta
+		# If incorrect again, need to find a new, robust way of finding time of shows
+		# Saturday shows should be at 6, 8, 10:30pm
+		obj = datetime.strptime(t[:-1], '%Y-%m-%dT%H:%M:%S.%f').astimezone(pytz.timezone('US/Eastern')) - timedelta(hours=5)
+
+
 		time = obj.time().strftime("%-I:%M %p")
 		date = obj.date().strftime("%m-%d-%Y")
 		datetime_ = datetime.strptime(f"{date}-{time}", '%m-%d-%Y-%I:%M %p')
