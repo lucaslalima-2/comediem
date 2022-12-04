@@ -89,9 +89,12 @@ def parse():
 		name = "The Comic Strip"
 
 		# Find lineup
-		l: str = event.find("h3").text.split()
-		index = [idx for idx, string in enumerate(l) if any(letter.isdigit() for letter in string)]
-		lineup = [x.strip() for x in " ".join(l[index[-1]+1:]).split(",")]
+		##### Old
+		# l: str = event.find("h3").text.split()
+		# index = [idx for idx, string in enumerate(l) if any(letter.isdigit() for letter in string)]
+		# lineup = [x.strip() for x in " ".join(l[index[-1]+1:]).split(",")]
+		####
+		lineup = re.split(",|\),|\) ", event.find("h3").text)
 
 		# Find tickets_link
 		tickets_link = event.find("a")["href"]

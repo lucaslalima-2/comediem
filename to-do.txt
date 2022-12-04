@@ -1,19 +1,8 @@
 Next:
 ======
-- Push reset and generate after cleaning up 
-- delete v2s
-- Eastville name groom
-- Set promo codes for STand up NY accordingly
-- Parse website in ronnie lordi's bio - barbershopcomedyshow - greateshowever.com
-- Update price on house showcase shows - stand up ny
-- Add barrier for selection, if show is sold_out, can't select
-- Make ROST BATTLE tempalte
+- parse stand up new york - parse friday house showcase, donat flyer
 - Update CONSTANTS in all parsers (ie. YEAR)
 - Move month_day parsing to Show() class page, rather than finding it each time
-- More robust price for comedy cellar -- gotta go to reservations page and parse
-
-Carolines:
-- Price needs to be updated
 
 Broadway
 - Name groom
@@ -28,9 +17,13 @@ Stand Up NY:
 - Need to parse ArtHouse Flyer
 - Need to parse Donat Prod Flyer
 - Need to look into Showcase flyer
-- Prices needs to be truncated
 
 Things to look into:
 ===============
 - Planoly — look into
 - Clipping magic
+
+Things we've looked into but can't do:
+======================================
+- Comedy Cellar Pricing; they have a widget that cannot be parsed by BeautifulSoup
+- Carolines pricing; they use ticketweb that can't be parsed

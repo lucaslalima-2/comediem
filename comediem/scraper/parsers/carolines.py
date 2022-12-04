@@ -89,7 +89,11 @@ def parse():
 		name = event.find("h2").text
 
 		# Find tickets_link
-		tickets_link = event.find("a", class_="btn btn--normal btn--white")["href"]
+
+		if not event.find("a", class_="btn btn--normal btn--white"):
+			tickets_link = None # Sometmies htey have private events
+		else:
+			tickets_link = event.find("a", class_="btn btn--normal btn--white")["href"]
 
 		####################### ticketWeb blocks scraping
 		# Find price thru more_info -> showtime_buttons (blue)

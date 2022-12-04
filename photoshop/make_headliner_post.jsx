@@ -31,16 +31,20 @@ function generate_headliner_post(doc, pick){
     var doc_center_x = doc.width.as("px") / 2; // 540
     var doc_center_y = doc.height.as("px") / 2; // 540
     
-    // Sets active layer to Headliner, puts comedians on top in PS layer hierarchy
+    // Sets active layer to Headliner
     var headliner_group = doc.layerSets.getByName("Headliner");
     // doc.activeLayer = doc.layers.getByName("Headliner");
     headliner_group.visible = true;
+
+    var headshot_group = headliner_group.layerSets.getByName("Headshot");
+    headshot_group.visible = true;
     
     // Updates name
     // Comedians sometimes name show after something more artistic
     var name_layer = headliner_group.layers.getByName("Name");
     name_layer.textItem.contents = pick.name;
     name_layer.textItem.position = [x_center_px, headliner_name_y];
+    name_layer.visible = true;
     
     // Sets size of text
     if(name_layer.textItem.contents.length < showname_map_lb){
@@ -62,13 +66,14 @@ function generate_headliner_post(doc, pick){
     } // if
     body_layer.textItem.justification = Justification.CENTER;
     body_layer.textItem.position = [x_center_px, headliner_body_y];
+    body_layer.visible = true;
     
     // Place comedian headshot
     var headshot_path = File(headshots_dir_path+pick.lineup[0]+".png");
     place_file(headshot_path); // places headshot as artLayer
     headshot = doc.activeLayer;
-    headshot.move(headliner_group, ElementPlacement.INSIDE); // Moves heirarchy
     headshot.resize(headliner_scale_factor, headliner_scale_factor, AnchorPosition.MIDDLECENTER);
+    headshot.move(headshot_group, ElementPlacement.INSIDE); // Moves heirarchy
     
     // Centers headshot
     var delta_center_x = doc_center_x - (headshot.bounds[0] + (headshot.bounds[2] - headshot.bounds[0])/2);

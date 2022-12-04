@@ -70,6 +70,21 @@ month_map = {
 	"12":"Dec."
 }
 
+# Occasionally used as name of show, list is used to filter
+venues = {
+	"Macdougal Street": "MacDougal St",
+	"MacDougal St": "MacDougal St",
+	"Village Underground": "Village Underground",
+	"Fat Black Pussycat Lounge": "FBPC Lounge",
+	"Fat Black Pussycat Bar": "FBPC Bar",
+	"FBPC":"Fat Black Pussycat",
+	"Fat Black Pussycat":"Fat Black Pussycat"
+}
+
+lineup_pollution = [
+	"COMEDIANS FROM THE SETH MEYERS SHOW WITH RYAN REISS"
+]
+
 # Parse function
 def parse(input_date):
 	print("Entering comedy_cellar.py")
@@ -98,20 +113,11 @@ def parse(input_date):
 	target_soup = BeautifulSoup(target_page.content, "html.parser")
 	events = target_soup.find_all("div", class_="show")
 
-	# Occasionally used as name of show, list is used to filter
-	venues = {
-	"Macdougal Street": "MacDougal St",
-	"MacDougal St": "MacDougal St",
-	"Village Underground": "Village Underground",
-	"Fat Black Pussycat Lounge": "FBPC Lounge",
-	"Fat Black Pussycat Bar": "FBPC Bar",
-	"FBPC":"Fat Black Pussycat",
-	"Fat Black Pussycat":"Fat Black Pussycat"
-	}
-	
-	lineup_pollution = [
-		"COMEDIANS FROM THE SETH MEYERS SHOW WITH RYAN REISS"
-	]
+	##### Find prices - using reservations link
+	##### Not possible; using a widget you can't parse
+	# reservations_link = target_soup.find("a", class_="make-comedy-reservation-link")["href"]
+	# reservations_page = requests.get(reservations_link)
+	# reservations_soup = BeautifulSoup(reservations_page.content, "html.parser")
 
 	# Return list
 	shows = list()

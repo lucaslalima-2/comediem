@@ -100,7 +100,7 @@
     {
         "album_recording": false,
         "and_more": false,
-        "comment": "+ 9:00 PM",
+        "comment": null,
         "date": null,
         "datetime_": "2000-01-01T00:00:01",
         "day_of_week": "Thursday",
@@ -290,5 +290,30 @@
         "two_drink_min": false,
         "tickets_link":"https://www.eventbrite.com/e/scorpion-records-stand-up-comedy-night-tickets-273762520067",
         "venue": "Scorpion Records (Rwood.)"
+    },
+    {
+        "album_recording": false,
+        "and_more": true,
+        "comment": "One Drink Min.",
+        "date": null,
+        "datetime_": "2000-01-01T00:00:01",
+        "day_of_week": "Sunday",
+        "favorite_show": false,
+        "headliner": false,
+        "hosted_by": false,
+        "lineup": [
+            "Derek Gaines",
+            "Dave Temple"
+        ],
+        "month_day": null,
+        "name": "Black AF",
+        "price": "20",
+        "promo": null,
+        "roast_battle": false,
+        "secret_lineup": false,
+        "time": "9:00 PM",
+        "two_drink_min": false,
+        "tickets_link": "https://www.eventbrite.com/cc/doped-up-comedy-club-all-shows-713229",
+        "venue": "66 Greenpoint"
     }
 ]
