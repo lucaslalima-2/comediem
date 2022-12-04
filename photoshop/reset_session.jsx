@@ -45,7 +45,7 @@ function reset(doc, pick){
     
     if(pick){
         // Clear headliner
-        if(pick.headliner){
+        if(pick.headliner || pick.album_recording){
             hide_and_delete(headliner_group);
         }// if
 
