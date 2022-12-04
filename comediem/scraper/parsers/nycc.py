@@ -39,7 +39,8 @@ month_map = {
 	"Oct":"Oct.",
 	"November":"Nov.",
 	"Nov":"Nov.",
-	"December":"Dec."
+	"December":"Dec.",
+	"Dec":"Dec."
 }
 
 yr = 2022

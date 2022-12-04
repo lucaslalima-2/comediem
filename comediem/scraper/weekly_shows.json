@@ -100,7 +100,7 @@
     {
         "album_recording": false,
         "and_more": false,
-        "comment": "+ 9:00 PM",
+        "comment": null,
         "date": null,
         "datetime_": "2000-01-01T00:00:01",
         "day_of_week": "Thursday",

@@ -20,7 +20,7 @@ function generate_hosted_by_post(doc, pick){
     hosted_by_group.visible = true;
     for(var i = 0; i < hosted_by_group.layers.length; i++){
         hosted_by_group.layers[i].visible = true;
-    }
+    } // for
     
     // Change Name
     name_layer = hosted_by_group.layers.getByName("Name");

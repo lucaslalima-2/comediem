@@ -27,7 +27,7 @@ https://community.adobe.com/t5/photoshop-ecosystem-discussions/placing-layer-in-
 #include json2.js;
 #include load_json.jsx;
 #include artLayer_set_fill.jsx;
-#include reset_session_v3.jsx;
+#include reset_session.jsx;
 #include save_png.jsx;
 #include place_file.jsx;
 #include make_roast_battle_post.jsx;
@@ -124,12 +124,13 @@ function generate_post(doc, pick, pick_num) {
     var time_price_layer = legend_group.layers.getByName("Time-Price");
     var price_str = null;
     if(pick.price != null){
-        if(pick.price != "0") {
-            price_str = "$" + pick.price;
-        }
-        else{
+        if(pick.price == "0") {
             price_str = "FREE";
-        } // if-else
+        } else if(pick.price == "DONATION" || pick.price == "Donation") {
+            price_str = "DONATION";
+        } else {
+            price_str = "$"+pick.price;
+        } // if-if else-else
     } else {
         alert(pick.name + " : price not given.")
         return;
@@ -142,7 +143,6 @@ function generate_post(doc, pick, pick_num) {
     // Comment Section
     comment_layer = legend_group.layers.getByName("Comment");
     comment_str = "";
-
     // Comment field
     if(pick.comment && pick.comment.toUpperCase()!="NONE"){
         if(comment_str){comment_str += ", "}
@@ -220,7 +220,7 @@ function generate_post(doc, pick, pick_num) {
         generate_post(doc, pick, i);
 
         // Resets for next pick
-        if(input_date == "test"){
+        if(input_date.toLowerCase() == "test"){
             return;
         } else{
             reset(doc, pick);

@@ -59,6 +59,15 @@ class Show(object):
 		val,
 		):
 
+		if parm == "append":
+			if isinstance(val, str):
+				if len(val)==0 or val == "None":
+					self.lineup = list()
+				else:
+					new_lu = [x for x in val.split()]
+					self.lineup += new_lu
+			else:
+				self.lineup = val
 		if parm == "album_recording": self.album_recording = val
 		if parm == "and_more": self.and_more = val
 		if parm == "comment": self.comment = val
