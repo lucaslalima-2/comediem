@@ -143,8 +143,33 @@
         "secret_lineup": false,
         "time": "7:00 PM",
         "two_drink_min": false,
-        "tickets_link": null,
+        "tickets_link": "https://www.eventbrite.com/o/training-day-comedy-show-31829869263",
         "venue": "19-24th Ave (Astoria Park)"
+    },
+    {
+        "album_recording": false,
+        "and_more": true,
+        "comment": null,
+        "date": null,
+        "datetime_": "2000-01-01T00:00:01",
+        "day_of_week": "Wednesday",
+        "favorite_show": false,
+        "headliner": false,
+        "hosted_by": false,
+        "lineup": [
+            "Jared Waters",
+            "Farzin Moradi"
+        ],
+        "month_day": null,
+        "name": "Training Day",
+        "price": "0",
+        "promo": null,
+        "roast_battle": false,
+        "secret_lineup": false,
+        "time": "7:00 PM",
+        "two_drink_min": false,
+        "tickets_link": "https://www.eventbrite.com/o/training-day-comedy-show-31829869263",
+        "venue": "Katch Pub Astoria"
     },
     {
         "album_recording": false,

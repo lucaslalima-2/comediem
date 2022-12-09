@@ -93,6 +93,9 @@ function generate_roast_battle_post(doc, pick){
         and_more_group.visible = true
         roast_battle_and_more = and_more_group.layerSets.getByName("Roast-Battle");
         roast_battle_and_more.visible = true;
+        for(var j=0; j<roast_battle_and_more.layers.length; j++){
+            roast_battle_and_more.layers[j].visible = true;
+        }//for
     } // if
 
     // For 4+ Roast Battle lineup

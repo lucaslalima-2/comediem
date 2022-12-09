@@ -137,7 +137,6 @@ def parse(target_date):
 			n = event.find("h3", class_="tribe-events-calendar-month__calendar-event-title tribe-common-h8 tribe-common-h--alt")		
 			name = n.text.strip() if hasattr(n, "text") else None
 			if not name: continue
-			else: name = name_groom(name)
 
 			# Set promo
 			promo_shows = ["Arthouse Comedy", "House Showcase"]
@@ -146,6 +145,16 @@ def parse(target_date):
 				# print(f"PROMO CODE SET FOR: {namle}")
 			else:
 				promo = None
+
+			# Grooms name
+			if "Arthouse Comedy" in name:
+				name = "Stand Up NY Presents:"
+				venue = "Arthouse Hotel (UWS)"
+			elif "Times Square" in name:
+				name = "Stand Up NY Presents:"
+				venue = "Fairfield by Marriott"
+			else:
+				venue = "Stand Up NY (UWS)"
 
 			# Find time
 			time_data = event.find("div", class_="tribe-events-calendar-month__calendar-event-datetime")
@@ -176,29 +185,6 @@ def parse(target_date):
 			if lineup: lineup = groom(lineup) # Grooms lineup 
 			if lineup==None: lineup = []
 
-			##### Old
-			# Find tickets_link
-			#tickets_link = n.find("a")["href"]
-			#
-			# Find price
-			# p = event.find("span", class_="tribe-events-c-small-cta__price")
-			# if hasattr(p, "text"):
-			# 	price = [re.sub("\s", "", e) for e in p.text.split("–")]
-			# 	price = [x.lstrip("$") for x in price]
-			# else:
-			# 	price = None
-			# # price = p.text.strip().lstrip("$").split("–") if hasattr(p, "text") else None
-
-			# if price:
-			# 	if isinstance(price, list):
-			# 		if price[0] == "Free":
-			# 			price = "0"
-			# 		else:
-			# 			price = int(math.ceil(float(price[0])))
-			# if "MOB" in name:
-			# 	price = 0
-
-			##### New
 			# Find tickets_link
 			tickets_link = n.find("a")["href"]
 
@@ -211,7 +197,7 @@ def parse(target_date):
 			# Inactive ticket_link
 			if soup2.find("div", class_="tribe-tickets__tickets-item-content tribe-tickets__tickets-item-content--inactive"): continue
 
-			flags = ["$18 Drink Minimum", "2 Item Minimum"]
+			flags = ["$18 Drink Minimum", "2 Item Minimum", "2 Drink Minimum"]
 			# For subtext on show page, underneath "General Admission" -- ie. House Showcase
 			if soup2.find("div", class_="tribe-common-b2 tribe-common-b3--min-medium tribe-tickets__tickets-item-details-content"):
 				two_drink_min = True if any(x in soup2.find("div", class_="tribe-common-b2 tribe-common-b3--min-medium tribe-tickets__tickets-item-details-content").text.strip() for x in flags) else False
@@ -230,8 +216,21 @@ def parse(target_date):
 			else:
 				price = None
 
+			# Find address
+			if "Arthouse" in venue:
+				address = "2178 Broadway, New York, NY 10024"
+				neighborhood = "UWS"
+			elif "Fairfield" in venue:
+				address = "338 W 36th St., New York, NY 10018"
+				neighborhood = "Times Sq."
+			else:
+				address = "236 W 78th St, New York, NY 10024"
+				neighborhood = "UWS"
+
+
 			# Build show obj
 			show = Show(
+				address=address,
 				date=date,
 				datetime_=datetime_,
 				day_of_week=day_of_week,
@@ -243,7 +242,7 @@ def parse(target_date):
 				tickets_link=tickets_link,
 				time=time,
 				two_drink_min=two_drink_min,
-				venue="Stand Up NY (UWS)",
+				venue=venue
 			)
 			shows.append(show)
 	return shows

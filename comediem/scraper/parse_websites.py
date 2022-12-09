@@ -27,7 +27,7 @@ from comediem.scraper.parsers import barbershop
 def parse(target_date):
     shows = list()
     shows += stand_nyc.parse()
-    shows += nycc.parse() 
+    shows += nycc.parse()
     shows += carolines.parse()
     shows += tiny_cupboard.parse() 
     shows += comedy_cellar.parse(target_date)

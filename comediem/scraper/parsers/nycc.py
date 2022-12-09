@@ -50,20 +50,20 @@ home = "http://www.newyorkcomedyclub.com"
 
 # Groom's name
 def groom(name, lineup):
-	name_ = name.upper()
-	if " HEADLINER " in name_: name = re.split("WITH|AT", name_)[1]
-	if "NICE TRY" in name_: name = "Nice Try!"
-	if "ROAST BATTLE" in name_: name = "Roast Battle"
-	if "MATINEE WITH RY DADDY" in name_: name = "RYAN DACALOS' MATINEE"
-	if "AT MIDTOWN" or "AT EAST VILLAGE" in name_: name = name_.split(" AT ")[0]
-	if " PRESENTS " in name_: 
-		if len(name) >= 2: name = name_.split(" PRESENTS ")[1]
-		else: name = name_.split("PRESENTS")[0]
-	if "WITH" in name_: name = name_.split(" WITH ")[0]
-	
+	# name_ = name.upper()
+	# if " HEADLINER " in name_: name = re.split("WITH|AT", name_)[1]
+	# if "NICE TRY" in name_: name = "Nice Try!"
+	# if "ROAST BATTLE" in name_: name = "Roast Battle"
+	# if "MATINEE WITH RY DADDY" in name_: name = "RYAN DACALOS' MATINEE"
+	# if "AT MIDTOWN" or "AT EAST VILLAGE" in name_: name = name_.split(" AT ")[0]
+	# if " PRESENTS " in name_: 
+	# 	if len(name) >= 2: name = name_.split(" PRESENTS ")[1]
+	# 	else: name = name_.split("PRESENTS")[0]
+	# if "WITH" in name_: name = name_.split(" WITH ")[0]
+
 	# Removes comedian names from show name
-	name_ls = [x.strip() for x in name.split(",")]
-	new_name = " ".join([word for word in name_ls if word.title() not in lineup])
+	name_list = [x.strip() for x in re.split(" at |,", name)]
+	new_name = " ".join([word for word in name_list if word.title() not in lineup])
 	name = new_name.title()
 	return name
 
@@ -111,10 +111,15 @@ def analyze(events):
 		day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
 
 		# Find venue
+		venue = "NYCC"
 		if event.find("li", class_="scheduled-venue visible-xs midtown customs"):
-			venue = "NYCC "+ event.find("li", class_="scheduled-venue visible-xs midtown customs").text.rstrip()
+			# venue = "NYCC "+ event.find"li", class_="scheduled-venue visible-xs midtown customs").text.rstrip()
+			address = "241 E 24th St, New York, NY 10010"
+			neighborhood = "Midtown"
 		elif event.find("li", class_="scheduled-venue visible-xs east-village customs"):
-			venue = "NYCC "+ event.find("li", class_="scheduled-venue visible-xs east-village customs").text.rstrip()
+			# venue = "NYCC "+ event.find("li", class_="scheduled-venue visible-xs east-village customs").text.rstrip()
+			address = "85 E 4th St, New York, NY 10003"
+			neighborhood = "East Village"
 		else:
 			print("(E: theNewYorkComedyClub.parse()): Couldn't find venue name.")
 		# click_through_link = event.find("a")["href"] # Explored bc special event held at Midtown Penthouse
@@ -122,6 +127,7 @@ def analyze(events):
 		# ct_soup = BeautifulSoup(ct_page.content, "html.parser")
 		# print(ct_soup)
 		# exit()
+
 
 		# Find price
 		tickets_link = "https://newyorkcomedyclub.com" + event.find("a", href=True)["href"]
@@ -147,11 +153,12 @@ def analyze(events):
 
 		# Grooms name
 		name = groom(name, lineup) # Grooms name
-		if name == "": name = venue # Checks against empty string
+		if name == "" or name == neighborhood: name = f"{venue} {neighborhood}" # Checks against empty string
 		roast_battle = True if name == "Roast Battle" else False
 
 		# Build show obj
 		show = Show(
+			address=address,
 			album_recording=album_recording,
 			date=date,
 			datetime_=datetime_,
@@ -159,6 +166,7 @@ def analyze(events):
 			headliner=headliner,
 			lineup=lineup,
 			month_day=month_day,
+			neighborhood=neighborhood,
 			name=name,
 			price=price,
 			roast_battle=roast_battle,

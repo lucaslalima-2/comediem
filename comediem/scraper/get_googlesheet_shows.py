@@ -115,9 +115,14 @@ def get(input_date, result):
 		# Format promo
 		promo = r["Promo"].strip()
 
+		# Format comment
+		if r["Comment"]:
+			if "NONE" in r["Comment"].upper(): comment = None
+			else: comment = r["Comment"]
+
 		# Build show object
 		show = Show(
-		comment = r["Comment"],
+		comment = comment,
 		date = date,
 		datetime_ = datetime_,
 		day_of_week=dow,
