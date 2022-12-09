@@ -13,6 +13,7 @@ var headliner_body_y = 388; // 30 px below headliner name
 
 var showname_map_lb = 13; // lb of showname_map
 var showname_map_ub = 18; // ub of showname_map
+headliner_two_line_title_loc_map = [x_center_px, 200]
 // Font sizes for show name
 var showname_map = {
     13:30,
@@ -56,6 +57,29 @@ function generate_headliner_post(doc, pick){
     } // if
     name_layer.textItem.leading = name_layer.textItem.size;
     name_layer.textItem.justification = Justification.CENTER;
+
+    // Determines number of lines used for name
+    if(pick.name.length < showname_map_ub){
+        // use one line
+        name_layer.textItem.contents = pick.name;
+    } else {
+        name_str = "";
+        line_str = "";
+        for(var i=0; i<pick.name.split(" ").length; i++){
+            if(line_str.length + pick.name.split(" ")[i].length + 1 <= showname_map_ub){
+                if(line_str != ""){ line_str += " ";} // if
+                line_str += pick.name.split(" ")[i];
+            } else {
+                name_str += line_str + "\r";
+                line_str = pick.name.split(" ")[i]; // Reset line_str with return-key
+            }// if-else
+        }// for
+        name_str += line_str; // end-case
+        name_layer.textItem.contents = name_str; 
+        name_layer.textItem.leading = showname_map[showname_map_ub];
+        name_layer.textItem.size = showname_map[showname_map_ub];
+        name_layer.textItem.position = headliner_two_line_title_loc_map;
+    } // if-else
     
     // Updates body
     var body_layer = headliner_group.layers.getByName("Body");

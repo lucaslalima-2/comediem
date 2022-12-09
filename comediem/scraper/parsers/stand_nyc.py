@@ -108,7 +108,13 @@ def analyze(events):
 		tickets_link = event.find("h2", class_="showtitle").find("a")["href"]
 
 		# Find sold_out
-		sold_out = True if event.find("span", class_="btn btn-block btn-outline-danger the-ticket") else False
+		if event.find("span", class_="btn btn-outline-danger the-ticket"):
+			sold_out = True
+		elif event.find("span", class_="btn btn-block btn-outline-danger the-ticket"):
+			sold_out = True
+		else:
+			sold_out = False
+		#sold_out = True if event.find("span", class_="btn btn-block btn-outline-danger the-ticket") else False
 
 		# Create show object
 		show = Show(

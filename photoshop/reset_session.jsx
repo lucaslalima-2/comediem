@@ -60,7 +60,7 @@ function reset(doc, pick){
         }// if
 
         // Clear roast_battle
-        if(pick.roast_battle_group){
+        if(pick.roast_battle){
             hide_and_delete(roast_battle_group);
         }// if
 
