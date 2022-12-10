@@ -1,8 +1,10 @@
 Next:
 ======
 - Move month_day parsing to Show() class page, rather than finding it each time
+    - Can't for many reasons; the first being that the weekly_shows.json doesn't have correct datetimes to parse from
 - Fix barbershop; parsers/barbershop.py - Time not found for price
-- fix broadway_cc parser
+- Fix broadway_cc parser
+- Fix don't tell parser
 - parse stand up new york - parse friday house showcase, donat flyer
 - Update CONSTANTS in all parsers (ie. YEAR)
 
@@ -24,5 +26,7 @@ Things to look into:
 
 Things we've looked into but can't do:
 ======================================
-- Comedy Cellar Pricing; they have a widget that cannot be parsed by BeautifulSoup
-- Carolines pricing; they use ticketweb that can't be parsed
+- Comedy Cellar Pricing
+    - They have a widget that cannot be parsed by BeautifulSoup
+- Carolines pricing
+    - They use ticketweb that can't be parsed
