@@ -66,6 +66,9 @@ def parse():
 	page = requests.get(url)
 	soup = BeautifulSoup(page.content, "html.parser")
 
+	print(soup)
+	exit() # start here
+
 	# Return list
 	shows = list()
 
@@ -123,6 +126,7 @@ def parse():
 		room = " ".join(fields[-2:])
 
 		show = Show(
+			address="318 W 53rd St, New York, NY 10019",
 			date=date,
 			datetime_=datetime_,
 			day_of_week=day_of_week,

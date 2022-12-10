@@ -73,11 +73,13 @@ def parse():
 
 		# Build show obj
 		show = Show(
+			address="167 Bleecker St New York, NY 10012",
 			date=date,
 			datetime_=datetime_,
 			day_of_week=day_of_week,
 			month_day=month_day,
 			name=name,
+			neighborhood="Greenwich Village",
 			price="Lookup",
 			tickets_link="https://www.lanterncomedy.com/",
 			time=time,

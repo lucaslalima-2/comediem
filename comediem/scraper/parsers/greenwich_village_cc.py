@@ -120,17 +120,19 @@ def parse():
 
 		# Build show object
 		show = Show(
-				date=date,
-				datetime_=datetime_,
-				day_of_week=day_of_week,
-				lineup=lineup,
-				month_day=month_day,
-				name=name,
-				price=price,
-				time=time,
-				two_drink_min=False,
-				tickets_link=forward_link,
-				venue="Greenwich Village CC"
+			address="99 MacDougal St, New York, NY 10012",
+			date=date,
+			datetime_=datetime_,
+			day_of_week=day_of_week,
+			lineup=lineup,
+			month_day=month_day,
+			name=namme,
+			neighborhood="Greenwich Village",
+			price=price,
+			time=time,
+			two_drink_min=False,
+			tickets_link=forward_link,
+			venue="Greenwich Village CC"
 		)
 		shows.append(show)
 	return(shows)

@@ -1,27 +1,8 @@
 Next:
 ======
-- Fix selection method to ennumerated entire list and pick via csv (ie. 3, 7, 12)
-- add room, address, neighborhood to all parsers
-    - barbershop
-    - bklyn_cc
-    - broadway_cc
-    - Carolines
-    - comedy Cellar
-    - comedy Shop
-    - comic strip
-    - cysk
-    - dont tell
-    - eastville
-    - gotham
-    - greenwich
-    - grisly pear 
-    ! NYCC
-    - the stand 
-    ! stand up ny
-    - tiny cupboard
-    - tribeca 
-    - westside
 - Move month_day parsing to Show() class page, rather than finding it each time
+- Fix barbershop; parsers/barbershop.py - Time not found for price
+- fix broadway_cc parser
 - parse stand up new york - parse friday house showcase, donat flyer
 - Update CONSTANTS in all parsers (ie. YEAR)
 

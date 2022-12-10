@@ -33,8 +33,8 @@ def parse(target_date):
     shows += comedy_cellar.parse(target_date)
     shows += comedy_shop.parse() 
     shows += dont_tell.parse()
-    shows += bklyn_cc.parse() 
-    shows += broadway_cc.parse()
+    shows += bklyn_cc.parse()
+    # shows += broadway_cc.parse() # broken, new website design
     shows += eastville_cc.parse()
     shows += gotham_cc.parse()
     shows += stand_up_ny.parse(target_date)

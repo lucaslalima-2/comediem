@@ -153,17 +153,19 @@ def parse():
 
 		# Build show object
 		show = Show(
-				date=date,
-				datetime_=datetime_,
-				day_of_week=day_of_week,
-				month_day=month_day,
-				lineup=lineup,
-				name=name,
-				price=price,
-				tickets_link=tickets_link,
-				time=time,
-				two_drink_min=True,
-				venue="West Side Comedy Club",
+			address="201 West 75th Street New York, NY 10023",
+			date=date,
+			datetime_=datetime_,
+			day_of_week=day_of_week,
+			month_day=month_day,
+			lineup=lineup,
+			name=name,
+			neighborhood="Upper West Side",
+			price=price,
+			tickets_link=tickets_link,
+			time=time,
+			two_drink_min=True,
+			venue="West Side Comedy Club",
 		)
 		shows.append(show)
 	return shows

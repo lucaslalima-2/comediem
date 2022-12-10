@@ -127,12 +127,14 @@ def parse():
 
 		# Build show obj
 		show = Show(
+			address="208 W 23rd St, New York, NY 10011",
 			date = date,
 			datetime_=datetime_,
 			day_of_week=day_of_week,
 			lineup=lineup,
 			month_day=month_day,
 			name=name,
+			neighborhood="Chelsea",
 			price = price,
 			tickets_link=tickets_link,
 			time=time,

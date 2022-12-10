@@ -101,17 +101,19 @@ def parse():
 	
 		# Build show object
 		show = Show(
-				name=name,
-				date=date_,
-				datetime_=datetime_,
-				day_of_week=day_of_week,
-				lineup=lineup,
-				month_day=month_day,
-				time=time,
-				tickets_link=tickets_link,
-				two_drink_min=True,
-				price="23",
-				venue="The Comic Strip (UES)"
-			)
+			address="1568 2nd Ave, New York, NY 10028",
+			name=name,
+			date=date_,
+			datetime_=datetime_,
+			day_of_week=day_of_week,
+			lineup=lineup,
+			month_day=month_day,
+			neighborhood="Upper East Side",
+			time=time,
+			tickets_link=tickets_link,
+			two_drink_min=True,
+			price="23",
+			venue="The Comic Strip (UES)"
+		)
 		shows.append(show)
 	return shows

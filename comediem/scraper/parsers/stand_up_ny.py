@@ -207,25 +207,28 @@ def parse(target_date):
 				two_drink_min = False
 
 			# Find price
-			if "MOB" in name.upper():
-				price = 0
-			elif soup2.find("span", class_="tribe-amount"): # Price underneath "General Admission" -- ie. House Showcase
-				price = int(float(soup2.find("span", class_="tribe-amount").text))
-			elif soup2.find("div", class_="tribe-events-single-event-description tribe-events-content"):
-				price = [x for x in soup2.find("div", class_="tribe-events-single-event-description tribe-events-content").text.split() if "$" in x][0].lstrip("$")  # Donat show
-			else:
+			try:
+				if "MOB" in name.upper():
+					price = 0
+				elif soup2.find("span", class_="tribe-amount"): # Price underneath "General Admission" -- ie. House Showcase
+					price = int(float(soup2.find("span", class_="tribe-amount").text))
+				elif soup2.find("div", class_="tribe-events-single-event-description tribe-events-content"):
+					price = [x for x in soup2.find("div", class_="tribe-events-single-event-description tribe-events-content").text.split() if "$" in x][0].lstrip("$")  # Donat show
+				else:
+					price = None
+			except:
 				price = None
 
 			# Find address
 			if "Arthouse" in venue:
 				address = "2178 Broadway, New York, NY 10024"
-				neighborhood = "UWS"
+				neighborhood = "Upper West Side"
 			elif "Fairfield" in venue:
 				address = "338 W 36th St., New York, NY 10018"
-				neighborhood = "Times Sq."
+				neighborhood = "Times Square"
 			else:
 				address = "236 W 78th St, New York, NY 10024"
-				neighborhood = "UWS"
+				neighborhood = "Upper West Side"
 
 
 			# Build show obj

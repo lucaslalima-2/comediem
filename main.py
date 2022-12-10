@@ -65,7 +65,6 @@ def main(args):
 			send_stmp.send(txt_output_path)
 
 	if args.json or args.load_json: # Export picks to json
-		# picks = pick_shows.pick(sorted_shows) # Picks shows to promote with user input
 		picks = pick_shows.pick_enumerated(sorted_shows)
 		json_output_path = JSON_DIR_PATH + "picks/" + args.date + ".json"
 		output_list_to_json.write(list_ = picks, path = json_output_path)

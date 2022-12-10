@@ -26,7 +26,7 @@ Comedy Cellar 7:30, 9:30, 11:30 Village Underground 8pm and 10pm, Fat Black Puss
 """
 
 # Global Variables
-today = datetime.now().strftime("%m-%d-%Y") # Date is presumed for this website
+today = datetime.now().strftime("%m-%d-%Y") # Date is assumed for this website
 
 yr = 2022
 
@@ -79,6 +79,14 @@ venues = {
 	"Fat Black Pussycat Bar": "FBPC Bar",
 	"FBPC":"Fat Black Pussycat",
 	"Fat Black Pussycat":"Fat Black Pussycat"
+}
+
+addresses = {
+	"MacDougal St":"117 MacDougal St, New York, NY 10012",
+	"Village Underground":"130 W 3rd St, New York, NY 10012",
+	"FBPC Lounge":"130 W 3rd St, New York, NY 10012",
+	"FBPC Bar":"130 W 3rd St, New York, NY 10012",
+	"Fat Black Pussycat":"130 W 3rd St, New York, NY 10012"
 }
 
 lineup_pollution = [
@@ -157,17 +165,22 @@ def parse(input_date):
 		# Find name
 		name = l[1].lstrip().rstrip()
 		# Truncate name
-		if "NEW JOKE NIGHT" in name.upper(): name = "New Joke Night"
-		if "SETH MEYERS" in name.upper(): name = "Seth Meyers Comedians"
-		if " AT " in name.upper(): name = name.upper().split(" AT ")[0].title()	
-		if "AN HOUR WITH" == " ".join(name.split()[:3]).upper(): name = " ".join(name.split()[3:]).title()
-		if "COME TO PAPA LIVE" in name.upper(): name = "Come To Papa"
+		# if "NEW JOKE NIGHT" in name.upper(): name = "New Joke Night"
+		# if "SETH MEYERS" in name.upper(): name = "Seth Meyers Comedians"
+		# if " AT " in name.upper(): name = name.upper().split(" AT ")[0].title()	
+		# if "AN HOUR WITH" == " ".join(name.split()[:3]).upper(): name = " ".join(name.split()[3:]).title()
+		# if "COME TO PAPA LIVE" in name.upper(): name = "Come To Papa"
 
-		# Find venue
+		# Find address, room, & venue
+		address, room = None, None
 		for ven in venues: # New Joke Night FBPC, Late Night at the Village Underground, MacDougal Street
 			if ven.upper() == name.upper():
+				# Set address
+				address = addresses[venues[ven]]
 				name = venues[ven]
-				
+				room = name
+		if not address: address = "130 W 3rd St, New York, NY 10012"
+		if not room: room = "Unspecified"
 		venue = "The Comedy Cellar"
 			
 		# Find lineup 
@@ -187,13 +200,16 @@ def parse(input_date):
 
 		# Build show obj
 		show = Show(
+			address=address,
 			date=input_date,
 			datetime_=datetime_,
 			day_of_week=day_of_week,
 			lineup=lineup,
 			month_day=month_day,
 			name=name,
+			neighborhood="Greenwich Village",
 			price=price,
+			room=room,
 			tickets_link="www.comedycellar.com/line-up",
 			time=time,
 			two_drink_min=True,

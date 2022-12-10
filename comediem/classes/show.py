@@ -1,7 +1,6 @@
 """
 Show Class definition
 Stores all essential information pertaining to any show.
-Last Modified: 09/13/2022
 """
 
 from calendar import month
@@ -105,23 +104,6 @@ class Show(object):
 		if parm == "sold_out": self.sold_out = val
 		if parm == "venue": self.venue = val
 		return
-
-	#### Old
-	# def __str__(self):
-	# 	return(f"{self.name}\
-	# 		\n\tDATE: {self.date}\
-	# 		\n\tTIME: {self.time}\
-	# 		\n\tVENUE: {self.venue}\
-	# 		\n\tROOM: {self.room}\
-	# 		\n\tADDRESS: {self.address}\
-	# 		\n\tLINEUP: {self.lineup}\
-	# 		\n\tPRICE: {self.price}\
-	# 		\n\tTWO_DRINK_MIN: {self.two_drink_min}\
-	# 		\n\tCOMMENT: {self.comment}\
-	# 		\n\tPROMO CODE: {self.promo}\
-	# 		\n\tSOLD_OUT: {self.sold_out}\
-	# 		\n\tTICKETS_LINK: {self.tickets_link}\
-	# 		\n\n")
 
 	def __str__(self):
 		return(f"{self.name} {self.time} {self.venue} {self.room} {self.lineup} {self.sold_out}")

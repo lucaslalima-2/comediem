@@ -116,11 +116,13 @@ def parse():
 
 		# Build Show() obj
 		show = Show(
+			address="10 Cooper St, Brooklyn, NY 11207",
 			date=date,
 			datetime_=datetime_,
 			day_of_week=day_of_week,
 			month_day=month_day,
 			name=name,
+			neighborhood="Bushwick",
 			price=price,
 			tickets_link="https://thetinycupboard.com/events/",
 			time=time,

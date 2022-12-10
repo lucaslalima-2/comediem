@@ -138,12 +138,14 @@ def parse():
         month_day = f"{abbr[month]} {num_suffix.lower()}"
 
         show = Show(
+            address="200 N 14th St, Brooklyn, NY 11249",
             date=date,
             datetime_=datetime_,
             day_of_week=day_of_week,
             lineup=target_lineup,
             month_day=month_day,
             name="CYSK",
+            neighborhood="Williamsburg",
             price="10" if day_of_week=="Saturday" else "5",
             tickets_link="https://www.cysknyc.com/tickets",
             time=time,
