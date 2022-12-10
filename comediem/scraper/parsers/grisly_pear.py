@@ -109,8 +109,10 @@ def parse():
 		# venue = all_text[1]
 
 		# Find venue
-		venue = event.find("li", class_="featured-event-address").text.strip()
-		venue = "The Grisly Pear - Midtown" if "MIDTOWN" in venue.upper() else "The Grisly Pear - Gren. Vil."
+		#venue = event.find("li", class_="featured-event-address").text.strip()
+		#venue = "The Grisly Pear - Midtown" if "MIDTOWN" in venue.upper() else "The Grisly Pear - Gren. Vil."
+		neighborhood = "Midtown" if "Midtown" in venue else "Greenwich Village"
+		address = "243 W 54th St, New York, NY 10019" if neighborhood == "Midtown" else "107 MacDougal St, New York, NY 10012"
 
 		# Lineup
 		# lineup = " ".join(all_text[2])
@@ -144,17 +146,19 @@ def parse():
 
 		# Build show obj
 		show = Show(
+			address=address,
 			date=date,
 			datetime_=datetime_,
 			day_of_week=day_of_week,
 			lineup=lineup,
 			month_day=month_day,
 			name="Headliner Show",
+			neighborhood=neighborhood,
 			price=price,
 			tickets_link=forward_url,
 			time=time,
 			two_drink_min=True,
-			venue=venue
+			venue="The Grisly Pear"
 		)
 		shows.append(show)
 	return shows

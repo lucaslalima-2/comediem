@@ -95,14 +95,12 @@ def analyze(events):
 		price = event.find("div", class_="price").text
 		price = "".join(["0" if "FREE" in price.upper() else price.replace("$","")])
 
-		# Find venue
+		# Find room
 		room = event.find("span", class_="list-show-room").text
-		if "UPSTAIRS" in room.upper():
-			venue = "The Stand - Upstairs (Un. Sq.)"
-		elif "MAIN" in room.upper():
-			venue = "The Stand - Main Room (Un. Sq.)"
-		else:
-			venue = "The Stand (Un. Sq.)"
+		# if "UPSTAIRS" in room.upper():
+			# venue = "The Stand - Upstairs (Un. Sq.)"
+		# elif "MAIN" in room.upper():
+			# venue = "The Stand - Main Room (Un. Sq.)"
 
 		# Find tickets_link
 		tickets_link = event.find("h2", class_="showtitle").find("a")["href"]
@@ -118,18 +116,20 @@ def analyze(events):
 
 		# Create show object
 		show = Show(
+			address="116 E 16th St, New York, NY 10003",
 			date=date,
 			datetime_=datetime_,
 			day_of_week=day_of_week,
 			lineup=lineup,
 			month_day=month_day,
 			name=name,
+			neighborhood="Union Square",
 			price=price,
 			sold_out=sold_out,
 			time=time,
 			two_drink_min=False,
 			tickets_link=tickets_link,
-			venue=venue)
+			venue="The Stand")
 		shows.append(show)
 	return shows
 

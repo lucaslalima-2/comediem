@@ -80,6 +80,7 @@ def parse():
 
 			# Build show obj
 			show = Show(
+				address="174 E 2nd St, New York, NY 10009",
 				comment="BYOB",
 				date=date,
 				datetime_=datetime_,
@@ -88,6 +89,7 @@ def parse():
 				lineup=["Ronnie Lordi"],
 				month_day=month_day,
 				name="The Barbershop",
+				neighborhood="LES",
 				price=price,
 				time=time,
 				tickets_link=ticket_link,

@@ -159,12 +159,14 @@ def parse():
 
 		# Build show obj
 		show = Show(
+			address="308 Bedford Ave Rear, Brooklyn, NY 11249", 
 			date=date,
 			datetime_=datetime_,
 			day_of_week=day_of_week,
 			lineup=lineup, # Removes empty ("") entries from list
 			month_day=month_day,
 			name=name,
+			neighborhood="Williamsburg",
 			venue="BKLYN Comedy Club",
 			two_drink_min=twodrinkmin,
 			tickets_link=tickets_link,

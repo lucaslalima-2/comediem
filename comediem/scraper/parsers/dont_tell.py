@@ -59,7 +59,7 @@ def parse():
 	events = soup.find_all("div", class_="col-12 col-lg-6 col-xl-4 my-3")
 	for event in events:
 		# Find venue
-		venue = event.find("div", class_="venue-information--name text-white mb-2 lh-regular").text
+		neighborhood = event.find("div", class_="venue-information--name text-white mb-2 lh-regular").text.split()[0]
 		
 		# Find time
 		time = event.find("div", class_="venue-information--time text-white").text
@@ -116,12 +116,12 @@ def parse():
 			day_of_week=day_of_week,
 			month_day=month_day,
 			name="Don't Tell",
+			neighborhood=neighborhood,
 			price=price,
 			secret_lineup=True,
 			tickets_link=forward_url,
 			time=time,
-			venue=venue,
+			venue="Unspecified",
 		)
-
 		shows.append(show)
 	return(shows)
