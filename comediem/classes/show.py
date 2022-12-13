@@ -46,6 +46,7 @@ class Show(object):
 		self.hosted_by = hosted_by
 		self.lineup = lineup
 		self.month_day = month_day
+		self.neighborhood = neighborhood
 		self.name = name
 		self.price = price
 		self.promo = promo

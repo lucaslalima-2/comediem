@@ -32,7 +32,7 @@ def parse(target_date):
     shows += tiny_cupboard.parse() 
     shows += comedy_cellar.parse(target_date)
     shows += comedy_shop.parse() 
-    shows += dont_tell.parse()
+    # shows += dont_tell.parse() # broken, not working
     shows += bklyn_cc.parse()
     # shows += broadway_cc.parse() # broken, new website design
     shows += eastville_cc.parse()

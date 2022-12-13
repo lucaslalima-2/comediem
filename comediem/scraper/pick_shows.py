@@ -12,7 +12,7 @@ def pick_enumerated(sorted_shows: list()):
 
     # Print all options to console, enumerated
     for number, show in enumerate(sorted_shows, start=1):
-        print(f"[{number}] {show} \n")
+        print(f"[{number}] {show}")
 
     # Pick shows
     while len(picks) < 10:
@@ -24,19 +24,21 @@ def pick_enumerated(sorted_shows: list()):
                 continue
             picks.append(sorted_shows[n-1]) # Correct indexing
         
+    sorted_picks = sorted(picks, key=operator.attrgetter('datetime_'))
+
     # Checks for exactly 10 shows
-    while len(picks) > 10:
+    while len(sorted_picks) > 10:
         insurance_list = list()
-        for number, show in enumerate(picks, start=1):
-            print(number, show)
-        print(f"Warning: Too many shows selected. Please lose {len(picks)-10} shows.")
-        entry = input("Pick shows to lose via number (ie. 3 4 7 etc.): ")
+        for number, show in enumerate(sorted_picks, start=1):
+            print(f"[{number}] {show}")
+        print(f"Warning: Too many shows selected. Please lose {len(sorted_picks)-10} shows.")
+        entry = input("Pick shows to lose via number (ie. a3 4 7 etc.): ")
         nums = [int(x.strip()) for x in entry.split(",")]
-        for i in range(0, len(picks)):
+        for i in range(0, len(sorted_picks)):
             if i+1 in nums: continue
-            else: insurance_list.append(picks[i])
-        picks = insurance_list
+            else: insurance_list.append(sorted_picks[i])
+        sorted_picks = insurance_list
 
     # Resort before leaving to json
-    sorted_picks = sorted(picks, key=operator.attrgetter('datetime_'))
-    return sorted_picks
+    return_picks = sorted(sorted_picks, key=operator.attrgetter('datetime_'))
+    return return_picks

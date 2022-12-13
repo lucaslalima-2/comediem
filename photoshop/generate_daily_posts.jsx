@@ -35,6 +35,7 @@ https://community.adobe.com/t5/photoshop-ecosystem-discussions/placing-layer-in-
 #include make_secret_lineup_post.jsx;
 #include make_hosted_by_post.jsx;
 #include make_ensemble_post.jsx;
+#include build_venue_string.jsx;
 
 // Global variables
 var picks_dir_path = "~/Desktop/Comediem/daily_outputs/json/picks/"
@@ -115,9 +116,11 @@ function generate_post(doc, pick, pick_num) {
 
     // Legend
     legend_group.visible = true;
+
     // Venue
     var venue_layer = legend_group.layers.getByName("Venue"); // limit 20 char
-    venue_layer.textItem.contents = pick.venue;
+    var final_venue_str = build_venue_str(pick);
+    venue_layer.textItem.contents = final_venue_str;
     venue_layer.visible = true;
 
     // Time-Price 
