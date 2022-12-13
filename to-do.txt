@@ -2,7 +2,6 @@ Next:
 ======
 - Move month_day parsing to Show() class page, rather than finding it each time
     - Can't for many reasons; the first being that the weekly_shows.json doesn't have correct datetimes to parse from
-- Fix barbershop; parsers/barbershop.py - Time not found for price
 - Fix broadway_cc parser
 - Fix don't tell parser
 - parse stand up new york - parse friday house showcase, donat flyer

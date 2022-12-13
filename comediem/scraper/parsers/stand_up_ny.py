@@ -230,7 +230,6 @@ def parse(target_date):
 				address = "236 W 78th St, New York, NY 10024"
 				neighborhood = "Upper West Side"
 
-
 			# Build show obj
 			show = Show(
 				address=address,
@@ -240,6 +239,7 @@ def parse(target_date):
 				lineup=lineup, 
 				month_day=month_day,
 				name=name,
+				neighborhood=neighborhood,
 				price=price,
 				promo=promo,
 				tickets_link=tickets_link,
