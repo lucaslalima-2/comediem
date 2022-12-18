@@ -149,13 +149,14 @@ def parse(target_date):
 			# Grooms name
 			if "Arthouse Comedy" in name:
 				name = "Stand Up NY Presents:"
-				venue = "Arthouse Hotel (UWS)"
+				venue = "Arthouse Hotel"
 			elif "Times Square" in name:
 				name = "Stand Up NY Presents:"
 				venue = "Fairfield by Marriott"
 			else:
-				venue = "Stand Up NY (UWS)"
-
+				venue = "Stand Up NY"	
+			name = name_groom(name)
+			
 			# Find time
 			time_data = event.find("div", class_="tribe-events-calendar-month__calendar-event-datetime")
 			t0 = time_data.find("time")["datetime"]

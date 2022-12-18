@@ -1,0 +1,49 @@
+/*
+Loads picks' venue, room, and neighborhood and builds string to put on posts.
+*/
+
+// Global variables
+room_count = {
+    // "NYCC":1,
+    // "Broadway Comedy Club":1,
+    // "The Barbershop":1,
+    // "Carolines on Broadway":1,
+    // "BKLYN Comedy Club":1,
+    // "Comedy Cellar":1,
+    // "The Comedy Shop":1,
+    // "The Comic Strip":1,
+    // "Eastville":1,
+    // "Gotham Comedy Club":1,
+    // "Greenwich Village Comedy Club":1,
+    // "The Grisly Pear":1,
+    // "The Gutter":1,
+    // "Stand Up NY":1,
+    // "The Tiny Cupboard":1,
+    // "Tribeca Comedy Club":1,
+    // "Westside Comedy Club":1
+    "The Stand": 2
+};
+
+n_abbrs = {
+    "Bushwick":"Bshwk",
+    "Lower East Side":"LES",
+    "Union Square":"Union Sq.",
+    "Times Square":"Times Sq.",
+    "Williamsburg":"Wburg",
+    "East Williamsburg":"E. Wburg",
+    "East Village":"E. Vil.",
+    "Upper West Side":"UWS",
+    "Upper East Side":"UES",
+    "Williamsburg-Greenpoint":"Wburg-Greenpt.",
+    "Midtown":"Midtown",
+    "Greenwich Village":"Green. Vil."
+}
+
+// Read-in Json function
+function build_venue_str(pick) {
+    // Builds final_string
+    final_string = pick.venue;
+    if(room_count[pick.venue]!=null && room_count[pick.venue]>1){final_string += " - "+pick.room;}
+    if(n_abbrs[pick.neighborhood]!=null){final_string += " ("+n_abbrs[pick.neighborhood]+")";}
+    return final_string;
+};// function loadJSON

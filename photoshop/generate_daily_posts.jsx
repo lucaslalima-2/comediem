@@ -126,20 +126,13 @@ function generate_post(doc, pick, pick_num) {
     // Time-Price 
     var time_price_layer = legend_group.layers.getByName("Time-Price");
     var price_str = null;
-    if(pick.price != null){
-        if(pick.price == "0") {
-            price_str = "FREE";
-        } else if(pick.price == "DONATION" || pick.price == "Donation") {
-            price_str = "DONATION";
-        } else {
-            price_str = "$"+pick.price;
-        } // if-if else-else
-    } else {
-        alert(pick.name + " : price not given.")
-        return;
-        // var idquit = charIDToTypeID( "quit" );
-        // executeAction( idquit, undefined, DialogModes.ALL ); // quits App
-    } // if-else 
+    if(isNaN(parseInt(pick.price))){ // if pick.price is text like "Donation", etc.
+        price_str = pick.price;
+    }else if(pick.price=="0"){
+        price_str = "FREE";
+    }else{
+        price_str = "$" + pick.price;
+    }// if-else
     time_price_layer.textItem.contents = pick.time + "   " + price_str;
     time_price_layer.visible = true;
 
