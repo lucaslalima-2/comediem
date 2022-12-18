@@ -136,7 +136,7 @@ def analyze(events):
 		try:
 			price = event_soup.find_all("span", class_="ticket-price original")[0].text.split(".")[0]
 		except IndexError:
-			print("(W: theNewYorkComedyClub.parse(): IndexError - \"price\" exception clause.")
+			print("(W) nycc.parse(): IndexError - \"price\" exception clause.")
 			script = event_soup.find("script", type="application/ld+json")
 			json_object = json.loads(script.contents[0])[0]
 			price = json_object["offers"]["price"].split(".")[0]

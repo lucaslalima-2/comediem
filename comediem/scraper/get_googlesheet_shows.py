@@ -67,14 +67,8 @@ def get(input_date, result):
 	for i, r in filtered_df.iterrows():
 		# Get date & time
 		d = r["Date"]
-		try:
-			month, day, year = d.split()[0], d.split()[1], d.split()[2]
-			# date = f"{d.split()[0].zfill(2)}-{d.split()[1].zfill(2)-{d.split()[2]}}"
-			date = f"{month.zfill(2)}-{day.zfill(2)}-{year}"
-		except:
-			month, day, year = d.split("/")[0], d.split("/")[1], d.split("/")[2]
-			date = f"{month.zfill(2)}-{day.zfill(2)}-{year}"
-
+		month, day, year = re.split("/|-", d)[0], re.split("/|-", d)[1], re.split("/|-",d)[2]
+		date = f"{month.zfill(2)}-{day.zfill(2)}-{year}"
 		time = r["Time"]
 
 		# Build datetime

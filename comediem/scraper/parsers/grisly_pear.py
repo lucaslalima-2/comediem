@@ -55,7 +55,7 @@ year = 2022
 
 # Parse function
 def parse():
-	print("Entering grisley_pear.py")
+	print("Entering grisly_pear.py")
 	home = "https://www.grislypearstandup.com"
 	url = "https://www.grislypearstandup.com/calendar"
 	page = requests.get(url)
