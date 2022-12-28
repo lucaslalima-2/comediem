@@ -97,10 +97,10 @@ def analyze(events):
 
 		# Find room
 		room = event.find("span", class_="list-show-room").text
-		# if "UPSTAIRS" in room.upper():
-			# venue = "The Stand - Upstairs (Un. Sq.)"
-		# elif "MAIN" in room.upper():
-			# venue = "The Stand - Main Room (Un. Sq.)"
+		if "MAIN" in room.upper(): room = "Main"
+		elif "UPSTAIRS" in room.upper(): room = "Upstairs"
+		else:
+			print("(E): stand_nyc.py - ROOM NOT FOUND.")
 
 		# Find tickets_link
 		tickets_link = event.find("h2", class_="showtitle").find("a")["href"]
@@ -125,6 +125,7 @@ def analyze(events):
 			name=name,
 			neighborhood="Union Square",
 			price=price,
+			room=room,
 			sold_out=sold_out,
 			time=time,
 			two_drink_min=False,

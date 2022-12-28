@@ -32,8 +32,8 @@ def pick_enumerated(sorted_shows: list()):
         for number, show in enumerate(sorted_picks, start=1):
             print(f"[{number}] {show}")
         print(f"Warning: Too many shows selected. Please lose {len(sorted_picks)-10} shows.")
-        entry = input("Pick shows to lose via number (ie. a3 4 7 etc.): ")
-        nums = [int(x.strip()) for x in entry.split(",")]
+        entry = input("Pick shows to lose via number (ie. 3 4 7 etc.): ")
+        nums = [int(x.strip()) for x in entry.split()]
         for i in range(0, len(sorted_picks)):
             if i+1 in nums: continue
             else: insurance_list.append(sorted_picks[i])
