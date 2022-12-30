@@ -26,17 +26,21 @@ room_count = {
 
 n_abbrs = {
     "Bushwick":"Bshwk",
-    "Lower East Side":"LES",
-    "Union Square":"Union Sq.",
-    "Times Square":"Times Sq.",
-    "Williamsburg":"Wburg",
+    "Brooklyn Heights":"Bklyn Hts.",
+    "Dumbo":"Dumbo",
     "East Williamsburg":"E. Wburg",
     "East Village":"E. Vil.",
+    "Flatbush":"Fltbsh",
+    "Greenwich Village":"Green. Vil.",
+    "Lower East Side":"LES",
+    "Midtown":"Midtown",
+    "Park Slope": "Pk. Slp.",
+    "Times Square":"Times Sq.",
+    "Union Square":"Union Sq.",
+    "Williamsburg":"Wburg",
     "Upper West Side":"UWS",
     "Upper East Side":"UES",
-    "Williamsburg-Greenpoint":"Wburg-Greenpt.",
-    "Midtown":"Midtown",
-    "Greenwich Village":"Green. Vil."
+    "Williamsburg-Greenpoint":"Wburg-Grnpt."
 }
 
 // Read-in Json function

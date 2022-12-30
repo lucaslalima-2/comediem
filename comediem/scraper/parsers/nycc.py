@@ -27,6 +27,7 @@ calendar = {
 }
 
 month_map = {
+	"Jan":"Jan.",
 	"January":"Jan.",
 	"February":"Feb.",
 	"March":"Mar.",

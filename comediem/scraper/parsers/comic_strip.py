@@ -89,12 +89,12 @@ def parse():
 		name = "The Comic Strip"
 
 		# Find lineup
-		##### Old
-		# l: str = event.find("h3").text.split()
-		# index = [idx for idx, string in enumerate(l) if any(letter.isdigit() for letter in string)]
-		# lineup = [x.strip() for x in " ".join(l[index[-1]+1:]).split(",")]
-		####
-		lineup = re.split(",|\),|\) ", event.find("h3").text)
+		lineup = re.split("\)", event.find("h3").text)
+		comedians = list()
+		for x in lineup: 
+			comedian = re.split("\(", x)[0].strip()
+			if comedian: comedians.append(comedian)
+		lineup = comedians
 
 		# Find tickets_link
 		tickets_link = event.find("a")["href"]
@@ -113,7 +113,7 @@ def parse():
 			tickets_link=tickets_link,
 			two_drink_min=True,
 			price="23",
-			venue="The Comic Strip (UES)"
+			venue="The Comic Strip"
 		)
 		shows.append(show)
 	return shows

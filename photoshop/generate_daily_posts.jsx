@@ -155,6 +155,8 @@ function generate_post(doc, pick, pick_num) {
     
     // Logo
     logo_layer = legend_group.layers.getByName("Logo");
+    // logo_layer = legend_group.layers.getByName("Logo_Thanksgiving"); // Holiday Logo
+    // logo_layer = legend_group.layers.getByName("Logo_Christmas"); // Holiday Logo
     logo_layer.visible = true;
     
     // Promo
