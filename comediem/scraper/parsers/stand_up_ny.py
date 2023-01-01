@@ -82,14 +82,17 @@ def parse_img_for_lineup(event, reader, name):
 # Grooms lineup found from easyocr (which is shaky at best)
 def groom(lineup):
 	# Removes unwanted strings from lineup list
-	unwanted_strings = ["ABC", 
-	"TBD",
-	"THE LATE LATE SHOW",
-	"ND",
-	"NY", 
-	"K", 
-	"NI",
-	"NBC"]
+	unwanted_strings = [
+		"ABC", 
+		"TBD",
+		"THE LATE LATE SHOW",
+		"ND",
+		"NY", 
+		"K", 
+		"NI",
+		"NBC",
+		"MTV"
+	]
 	lineup = [x for x in lineup if x not in unwanted_strings]
 	return lineup
 

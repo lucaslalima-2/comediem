@@ -4,6 +4,7 @@ Next:
     - Can't for many reasons; the first being that the weekly_shows.json doesn't have correct datetimes to parse from
 - Fix broadway_cc parser
 - Fix don't tell parser
+- Groom Gotham lineups and try to pair names, remove 'SUN'
 - parse stand up new york - parse friday house showcase, donat flyer
 - Update CONSTANTS in all parsers (ie. YEAR)
 
