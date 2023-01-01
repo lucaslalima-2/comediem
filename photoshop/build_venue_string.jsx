@@ -25,8 +25,10 @@ room_count = {
 };
 
 n_abbrs = {
+    "Astoria":"Astoria",
     "Bushwick":"Bshwk",
     "Brooklyn Heights":"Bklyn Hts.",
+    "Chelsea":"Chelsea",
     "Dumbo":"Dumbo",
     "East Williamsburg":"E. Wburg",
     "East Village":"E. Vil.",

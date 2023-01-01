@@ -169,7 +169,7 @@ def parse():
 			neighborhood="Williamsburg",
 			venue="BKLYN Comedy Club",
 			two_drink_min=twodrinkmin,
-			tickets_link=tickets_link,
+			tickets_link=tickets_link if link else None,
 			time=time,
 			price=price,
 		)

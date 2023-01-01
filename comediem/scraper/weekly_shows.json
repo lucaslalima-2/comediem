@@ -14,6 +14,7 @@
         ],
         "month_day": null,
         "name": "Sunday Sqool",
+        "neighborhood":"Lower East Side",
         "price": "20",
         "promo": null,
         "roast_battle": false,
@@ -21,7 +22,7 @@
         "time": "8:00 PM",
         "two_drink_min": false,
         "tickets_link": "https://www.eventbrite.com/e/sunday-sqool-comedy-tickets-163120191885",
-        "venue": "Sour Mouse (LES)"
+        "venue": "Sour Mouse"
     },
     {
         "album_recording": false,
@@ -38,6 +39,7 @@
         ],
         "month_day": null,
         "name": "Beauty Bar",
+        "neighborhood":"East Village",
         "price": "0",
         "promo": null,
         "roast_battle": false,
@@ -45,7 +47,7 @@
         "time": "9:00 PM",
         "two_drink_min": false,
         "tickets_link": "https://www.eventbrite.com/e/beauty-bar-comedy-tickets-405919645587",
-        "venue": "Beauty Bar (E. Vil.)"
+        "venue": "Beauty Bar"
     },
     {
         "album_recording": false,
@@ -62,6 +64,7 @@
         ],
         "month_day": null,
         "name": "Baby Shower",
+        "neighborhood":"Lower East Side",
         "price": "8",
         "promo": null,
         "roast_battle": false,
@@ -69,7 +72,7 @@
         "time": "7:00 PM",
         "two_drink_min": false,
         "tickets_link":"https://www.babyshowercomedy.com/live-shows",
-        "venue": "Canary Club (LES)"
+        "venue": "Canary Club"
     },
     {
         "album_recording": false,
@@ -88,6 +91,7 @@
         ],
         "month_day": null,
         "name": "Freestyle",
+        "neighborhood":"East Village",
         "price": "8",
         "promo": null,
         "roast_battle": false,
@@ -95,7 +99,7 @@
         "time": "7:00 PM",
         "two_drink_min": false,
         "tickets_link":"https://www.eventbrite.com/e/tuesdays-freestyle-comedy-w-free-pizza-8-frozen-margs-7pm-9pm-tickets-165580611065?aff=ebdssbdestsearch",
-        "venue": "Bowery Electric (E. Vil.)"
+        "venue": "Bowery Electric"
     },
     {
         "album_recording": false,
@@ -112,6 +116,7 @@
         ],
         "month_day": null,
         "name": "Momma's Boy",
+        "neighborhood":"East Village",
         "price": "15",
         "promo": null,
         "roast_battle": false,
@@ -119,7 +124,7 @@
         "time": "7:00 PM",
         "two_drink_min": false,
         "tickets_link":"https://www.eventbrite.com/e/mommas-boy-comedy-nycs-new-premier-underground-show-gama-lounge-tickets-302387317607",
-        "venue": "GAMA Lounge (E. Vil.)"
+        "venue": "GAMA Lounge"
     },
     {
         "album_recording": false,
@@ -137,6 +142,7 @@
         ],
         "month_day": null,
         "name": "Training Day",
+        "neighborhood":"Astoria Park",
         "price": "0",
         "promo": null,
         "roast_battle": false,
@@ -144,7 +150,7 @@
         "time": "7:00 PM",
         "two_drink_min": false,
         "tickets_link": "https://www.eventbrite.com/o/training-day-comedy-show-31829869263",
-        "venue": "19-24th Ave (Astoria Park)"
+        "venue": "19-24th Ave"
     },
     {
         "album_recording": false,
@@ -162,6 +168,7 @@
         ],
         "month_day": null,
         "name": "Training Day",
+        "neighborhood":"Astoria",
         "price": "0",
         "promo": null,
         "roast_battle": false,
@@ -169,7 +176,7 @@
         "time": "7:00 PM",
         "two_drink_min": false,
         "tickets_link": "https://www.eventbrite.com/o/training-day-comedy-show-31829869263",
-        "venue": "Katch Pub Astoria"
+        "venue": "Katch Pub"
     },
     {
         "album_recording": false,
@@ -187,6 +194,7 @@
         ],
         "month_day": null,
         "name": "Tell You What",
+        "neighborhood":"Bushwick",
         "price": "13",
         "promo": null,
         "roast_battle": false,
@@ -194,7 +202,7 @@
         "time": "10:00 PM",
         "two_drink_min": false,
         "tickets_link":"https://www.eventbrite.com/o/the-tiny-cupboard-18898315629",
-        "venue": "The Tiny Cupboard (Bshwk)"
+        "venue": "The Tiny Cupboard"
     },
     {
         "album_recording": false,
@@ -211,6 +219,7 @@
         ],
         "month_day": null,
         "name": "Sesh Comedy",
+        "neighborhood":"Lower East Side",
         "price": "13",
         "promo": null,
         "roast_battle": false,
@@ -218,7 +227,7 @@
         "time": "8:00 PM",
         "two_drink_min": false,
         "tickets_link":"https://www.eventbrite.com/e/sesh-comedy-les-byob-comedy-club-tickets-157342322121",
-        "venue": "140 Eldridge St (LES)"
+        "venue": "140 Eldridge St"
     },
     {
         "album_recording": false,
@@ -235,6 +244,7 @@
         ],
         "month_day": null,
         "name": "Sesh Comedy",
+        "neighborhood":"Lower East Side",
         "price": "13",
         "promo": null,
         "roast_battle": false,
@@ -242,7 +252,7 @@
         "time": "8:45 PM",
         "two_drink_min": false,
         "tickets_link":"https://www.eventbrite.com/e/sesh-comedy-les-byob-comedy-club-tickets-157342322121",
-        "venue": "140 Eldridge St (LES)"
+        "venue": "140 Eldridge St"
     },
     {
         "album_recording": false,
@@ -259,6 +269,7 @@
         ],
         "month_day": null,
         "name": "Sesh Comedy",
+        "neighborhood":"Lower East Side",
         "price": "13",
         "promo": null,
         "roast_battle": false,
@@ -266,7 +277,7 @@
         "time": "8:45 PM",
         "two_drink_min": false,
         "tickets_link":"https://www.eventbrite.com/e/sesh-comedy-les-byob-comedy-club-tickets-157342322121",
-        "venue": "140 Eldridge St (LES)"
+        "venue": "140 Eldridge St"
     },
     {
         "album_recording": false,
@@ -283,6 +294,7 @@
         ],
         "month_day": null,
         "name": "Comedy Commune",
+        "neighborhood":"Brooklyn Heights",
         "price": "0",
         "promo": null,
         "roast_battle": false,
@@ -290,7 +302,7 @@
         "time": "8:00 PM",
         "two_drink_min": false,
         "tickets_link": "https://www.eventbrite.com/e/comedy-commune-all-star-standup-comedy-show-every-sunday-at-8-pm-tickets-426448367547?aff=ebdssbdestsearch",
-        "venue": "151 Kent Ave, Apt 114 (Bk. Hts.)"
+        "venue": "151 Kent Ave, Apt 114"
     },
     {
         "album_recording": false,
@@ -307,6 +319,7 @@
         ],
         "month_day": null,
         "name": "Comedy Night",
+        "neighborhood":"Ridgewood",
         "price": "8",
         "promo": null,
         "roast_battle": false,
@@ -314,7 +327,7 @@
         "time": "8:30 PM",
         "two_drink_min": false,
         "tickets_link":"https://www.eventbrite.com/e/scorpion-records-stand-up-comedy-night-tickets-273762520067",
-        "venue": "Scorpion Records (Rwood.)"
+        "venue": "Scorpion Records"
     },
     {
         "album_recording": false,
@@ -332,6 +345,7 @@
         ],
         "month_day": null,
         "name": "Black AF",
+        "neighborhood":"Greenpoint",
         "price": "20",
         "promo": null,
         "roast_battle": false,

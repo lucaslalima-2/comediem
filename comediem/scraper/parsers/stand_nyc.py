@@ -100,6 +100,8 @@ def analyze(events):
 		if "MAIN" in room.upper(): room = "Main"
 		elif "UPSTAIRS" in room.upper(): room = "Upstairs"
 		else:
+			print(name)
+			print(room)
 			print("(E): stand_nyc.py - ROOM NOT FOUND.")
 
 		# Find tickets_link
