@@ -51,8 +51,6 @@ month_map = {
 	"12":"Dec."
 }
 
-year = 2022
-
 # Parse function
 def parse():
 	print("Entering grisly_pear.py")
@@ -61,6 +59,9 @@ def parse():
 	page = requests.get(url)
 	soup = BeautifulSoup(page.content, "html.parser")
 	events = soup.find_all("div", class_="row upcoming-container-list")
+
+	# Static year variable
+	year = 2023
 
 	# Return list
 	shows = list()
@@ -88,7 +89,7 @@ def parse():
 		day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
 
 		# Find month_day
-		month, day, yr = date.split("/")
+		month, day, year = date.split("/")
 		month_abr = month_map[month]
 		day = day.lstrip("0")
 		tag = day[-1]
@@ -106,7 +107,6 @@ def parse():
 		# Fix date
 		d = date.replace("/", "-")
 		date = d
-		# venue = all_text[1]
 
 		# Find venue
 		venue = event.find("li", class_="featured-event-address").text.strip()

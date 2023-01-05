@@ -25,7 +25,7 @@ def load(path:str):
             hosted_by = s["hosted_by"],
             lineup = s["lineup"], #lineup
             month_day = s["month_day"], #month_day
-            neighborhood=s["neighborhood"], #neighborhood
+            neighborhood= s["neighborhood"] if hasattr(s, "neighborhood") else None, #neighborhood
             name = s["name"], #name
             price = s["price"], #price
             promo = s["promo"],

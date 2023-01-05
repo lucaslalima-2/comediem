@@ -46,7 +46,7 @@ month_map = {
 	"December":"Dec."
 }
 
-yr = 2022
+year = 2023
 
 # Parse function
 def parse():
@@ -63,7 +63,7 @@ def parse():
 		# Find time & date
 		fields = event.find("p").text.split()
 		month, num, time = fields[1], fields[2], fields[4]
-		date = f"{calendar[month]}-{num}-{yr}"
+		date = f"{calendar[month]}-{num}-{year}"
 		# Fix time for json
 		t, pm = time[:-2], time[-2:]
 		time = t+" "+pm

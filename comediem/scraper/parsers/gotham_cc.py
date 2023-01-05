@@ -25,8 +25,6 @@ month_map = {
 	"12":"Dec."
 }
 
-yr = 2022
-
 # Grooms name
 def groom(name):
 	upper_name = name.upper()
@@ -83,7 +81,7 @@ def parse():
 		day_of_week = datetime_.strftime('%A') # Monday, Tuesday, etc.
 
 		# Find month_day
-		month, day, yr = date.split("-")[:]
+		month, day, year = date.split("-")[:]
 		month_abr = month_map[month]
 		tag = day[-1]
 		if tag == "1" and day != "11": tag = "st"

@@ -33,6 +33,7 @@ n_abbrs = {
     "East Williamsburg":"E. Wburg",
     "East Village":"E. Vil.",
     "Flatbush":"Fltbsh",
+    "Gramercy":"Gramercy",
     "Greenwich Village":"Green. Vil.",
     "Lower East Side":"LES",
     "Midtown":"Midtown",

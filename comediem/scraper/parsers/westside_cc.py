@@ -10,8 +10,6 @@ from comediem.classes.show import Show
 import pytz
 
 # Global Variables
-yr = 2022
-
 calendar = {
 	"Jan":"01",
 	"January":"01",

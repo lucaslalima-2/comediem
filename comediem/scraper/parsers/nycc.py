@@ -44,7 +44,7 @@ month_map = {
 	"Dec":"Dec."
 }
 
-yr = 2022
+year = 2023
 
 # Home URL
 home = "http://www.newyorkcomedyclub.com"
@@ -93,7 +93,7 @@ def analyze(events):
 		details = event.find("ul", class_="list-unstyled text-center event-date-ul").text.split()
 		day, month, num, time, = details[:]
 		number = "".join([char for char in num if char.isnumeric()])
-		date = f"{calendar[month]}-{number.zfill(2)}-{yr}"
+		date = f"{calendar[month]}-{number.zfill(2)}-{year}"
 
 		# Adjusts time
 		t0, t1 = time[:-2], time[-2:]

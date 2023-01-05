@@ -29,8 +29,6 @@ month_map = {
 	"12":"Dec."
 }
 
-yr = 2022
-
 # Parses Stand Up NY flyer for lineup
 def parse_img_for_lineup(event, reader, name):
 	targets = ["Showcase", "Donat", "in Times Square"]
@@ -171,7 +169,7 @@ def parse(target_date):
 			datetime_ = datetime.strptime(f"{date}-{time}", format_date)
 
 			# Find month_day
-			month, day, yr = date.split("-")[:]
+			month, day, year = date.split("-")[:]
 			month_abr = month_map[month]
 			tag = day[-1]
 			if tag == "1" and day != "11": tag = "st"

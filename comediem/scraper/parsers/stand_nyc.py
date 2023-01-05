@@ -38,7 +38,7 @@ month_map = {
 	"December":"Dec."
 }
 
-yr = 2022
+year = 2023
 
 # Analyze function
 def analyze(events):
@@ -70,7 +70,7 @@ def analyze(events):
 
 		# Find date
 		d = event.find_all("span", class_="show_date")[0].text
-		date = f"{calendar[d.split()[0]]}-{d.split()[1].zfill(2)}-{yr}"
+		date = f"{calendar[d.split()[0]]}-{d.split()[1].zfill(2)}-{year}"
 
 		# Find month_day
 		month_abr = month_map[d.split()[0]] # d = September 11

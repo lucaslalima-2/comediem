@@ -51,7 +51,7 @@ month_map = {
 	"12":"Dec."
 }
 
-yr = 2022
+year = 2023
 
 # Groom function
 def groom(name):
@@ -107,8 +107,7 @@ def parse():
 		for i in reversed(range(len(num))):
 			if not num[i].isdigit():
 				num = num[:-1]
-		# date = "{}-{}-{}".format(calendar[fields[1]], num.zfill(2), yr)
-		date = f"{calendar[month]}-{num.zfill(2)}-{yr}"
+		date = f"{calendar[month]}-{num.zfill(2)}-{year}"
 
 		# Find datetime
 		format_date = '%m-%d-%Y-%I:%M%p'

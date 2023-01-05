@@ -1,5 +1,6 @@
 Next:
 ======
+- Need to match all parsed json shows with intentions of database values
 - Move month_day parsing to Show() class page, rather than finding it each time
     - Can't for many reasons; the first being that the weekly_shows.json doesn't have correct datetimes to parse from
 - Fix broadway_cc parser

@@ -9,8 +9,6 @@ from bs4 import BeautifulSoup
 from comediem.classes.show import Show
 
 # Global Variables
-yr = 2022
-
 calendar = {
 	"Jan":"01",
 	"January":"01",

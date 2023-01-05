@@ -28,8 +28,6 @@ Comedy Cellar 7:30, 9:30, 11:30 Village Underground 8pm and 10pm, Fat Black Puss
 # Global Variables
 today = datetime.now().strftime("%m-%d-%Y") # Date is assumed for this website
 
-yr = 2022
-
 wd_price = {
 	"Monday":"14",
 	"Tuesday":"14",
