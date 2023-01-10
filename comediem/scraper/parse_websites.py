@@ -43,6 +43,6 @@ def parse(target_date):
     shows += westside_cc.parse()
     shows += cysk.parse()
     shows += greenwich_village_cc.parse()
-    #### shows += barbershop.parse() # website is down
-    #### shows += tribeca_cc.parse() # website is down
+    ### shows += barbershop.parse() # website is down
+    ### shows += tribeca_cc.parse() # website is down
     return shows

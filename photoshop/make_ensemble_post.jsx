@@ -50,6 +50,11 @@ var ensemble_two_line_title_loc_map = {
     6:[x_center_px, 187] // Six comedian ensemble 40 px from foreground box // Done
 }
 
+var ensemble_three_line_title_loc_map = {
+    3:[x_center_px, 190], // Three comedians ensemble 80 px from foreground box // Done
+}
+
+
 // Headshot background colors based on dow
 var headshot_background_color = {
     "Monday":"be3538",
@@ -169,6 +174,7 @@ function generate_ensemble_post(doc, pick){
         // Two-line name w/ smallest font
         var name_str = "";
         var line_str = "";
+        var line_count = 1;
         for(var i=0; i<pick.name.split(" ").length; i++){
             if(line_str.length + pick.name.split(" ")[i].length + 1 <= showname_map_ub){
                 if(line_str != ""){
@@ -177,14 +183,22 @@ function generate_ensemble_post(doc, pick){
                 line_str += pick.name.split(" ")[i];
             } else {
                 name_str += line_str + "\r";
+                line_count += 1
                 line_str = pick.name.split(" ")[i]; // Reset line_str with return-key
             }// if-else
         } // for
         name_str += line_str; // end-case
         name_layer.textItem.contents = name_str; 
-        name_layer.textItem.leading = showname_map[showname_map_ub];
-        name_layer.textItem.size = showname_map[showname_map_ub];
-        name_layer.textItem.position = ensemble_two_line_title_loc_map[effective_lineup_length];
+        if(line_count==2){
+            name_layer.textItem.position = ensemble_two_line_title_loc_map[effective_lineup_length];
+            name_layer.textItem.size = showname_map[showname_map_ub];
+            name_layer.textItem.leading = showname_map[showname_map_ub];
+        }
+        if(line_count==3){
+            name_layer.textItem.position = ensemble_three_line_title_loc_map[effective_lineup_length];
+            name_layer.textItem.size = showname_map[showname_map_ub] - 3; // quick fix for 3 liner showname
+            name_layer.textItem.leading = showname_map[showname_map_ub] - 3;
+        }
     } // if-else
 
     // Place comediens

@@ -28,7 +28,7 @@ month_map = {
 # Grooms name
 def groom(name):
 	upper_name = name.upper()
-	if "GOTHAM ALL-STARS" in upper_name: name = "Gotham's All-Stars"
+	if "THE GOTHAM ALL-STARS" in upper_name: name = "Gotham All-Stars"
 	return name
 
 # Parse function

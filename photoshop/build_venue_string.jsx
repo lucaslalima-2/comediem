@@ -26,6 +26,7 @@ room_count = {
 
 n_abbrs = {
     "Astoria":"Astoria",
+    "Boerum Hill": "Boe. Hill",
     "Bushwick":"Bshwk",
     "Brooklyn Heights":"Bklyn Hts.",
     "Chelsea":"Chelsea",
@@ -33,6 +34,7 @@ n_abbrs = {
     "East Williamsburg":"E. Wburg",
     "East Village":"E. Vil.",
     "Flatbush":"Fltbsh",
+    "Gowanus":"Gowanus",
     "Gramercy":"Gramercy",
     "Greenwich Village":"Green. Vil.",
     "Lower East Side":"LES",
@@ -43,7 +45,9 @@ n_abbrs = {
     "Williamsburg":"Wburg",
     "Upper West Side":"UWS",
     "Upper East Side":"UES",
-    "Williamsburg-Greenpoint":"Wburg-Grnpt."
+    "West Village":"W. Vil.",
+    "Williamsburg-Greenpoint":"Wburg-Grnpt.",
+    "Woodside":"Woodside"
 }
 
 // Read-in Json function

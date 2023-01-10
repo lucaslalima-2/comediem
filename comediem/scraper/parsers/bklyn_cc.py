@@ -125,9 +125,9 @@ def parse():
 				pass
 		
 		# Groom lineup
-		lineup = [x.lstrip("Host ") for x in lineup]
-		lineup = [x.lstrip("Featuring: ") for x in lineup]
-		lineup = [x.lstrip("and ") for x in lineup]
+		lineup = [x.replace("Host ", "") for x in lineup]
+		lineup = [x.replace("Featuring: ", "") for x in lineup]
+		lineup = [x.replace("and ","") for x in lineup]
 		lineup = list(filter(None, lineup))
 		
 		# Find price & tickets_link
@@ -155,7 +155,6 @@ def parse():
 			price = math.ceil(float(prices[0]))
 		else:
 			price = "Lookup"
-		# if prices[0] != "Lookup": price = math.ceil(float(prices[0]))
 
 		# Build show obj
 		show = Show(
@@ -163,13 +162,13 @@ def parse():
 			date=date,
 			datetime_=datetime_,
 			day_of_week=day_of_week,
-			lineup=lineup, # Removes empty ("") entries from list
+			lineup=lineup,
 			month_day=month_day,
 			name=name,
 			neighborhood="Williamsburg",
 			venue="BKLYN Comedy Club",
 			two_drink_min=twodrinkmin,
-			tickets_link=tickets_link if link else None,
+			tickets_link=tickets_link if link else "https://www.oldmanhustle.com/bkcomedyclub",
 			time=time,
 			price=price,
 		)

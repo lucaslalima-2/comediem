@@ -140,12 +140,12 @@ def parse(target_date):
 			if not name: continue
 
 			# Set promo
-			promo_shows = ["Arthouse Comedy", "House Showcase"]
-			if any(p in name for p in promo_shows):
-				promo = "COMEDIEM"
-				# print(f"PROMO CODE SET FOR: {namle}")
-			else:
-				promo = None
+			# promo_shows = ["Arthouse Comedy", "House Showcase"]
+			# if any(p in name for p in promo_shows):
+			# 	promo = "COMEDIEM"
+			# 	# print(f"PROMO CODE SET FOR: {namle}")
+			# else:
+			# 	promo = None
 
 			# Grooms name
 			if "Arthouse Comedy" in name:

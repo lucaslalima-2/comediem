@@ -110,7 +110,6 @@ def parse():
 
 		# Find venue
 		venue = event.find("li", class_="featured-event-address").text.strip()
-		#venue = "The Grisly Pear - Midtown" if "MIDTOWN" in venue.upper() else "The Grisly Pear - Gren. Vil."
 		neighborhood = "Midtown" if "Midtown" in venue else "Greenwich Village"
 		address = "243 W 54th St, New York, NY 10019" if neighborhood == "Midtown" else "107 MacDougal St, New York, NY 10012"
 

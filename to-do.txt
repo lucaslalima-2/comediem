@@ -12,6 +12,12 @@ Next:
 Broadway
 - Name groom
 
+Stand Up NY:
+- Find lowest price when parsing. Teh $400 ticket is sometimes listed first
+
+Eastville
+- Name groom for comedians in showname
+
 Comedy Shop:
 Prices need to be looked into
 

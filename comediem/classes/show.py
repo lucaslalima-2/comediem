@@ -109,12 +109,13 @@ class Show(object):
 		return(f"{self.name}|time:{self.time}|room:{self.room}|lineup:{self.lineup}")
 
 	def audit_show_data(self):
-		audit = "Name: {}\n\tDatetime: {}\n\tVenue: {}\n\tRoom: {}\n\tNeighborhood: {}\n\tPrice: {}\n\tComment: {}\n\tPromo: {}\n\tTickets Link: {}\n\tAlbum Rec: {}\n\tAnd More: {}\n\tSold Out: {}\n\tHeadliner: {}\n\tHosted By: {}\n\tFavorite Show: {}".format(
+		audit = "Name: {}\n\tDatetime: {}\n\tVenue: {}\n\tRoom: {}\n\tNeighborhood: {}\n\tLineup: {}\n\tPrice: {}\n\tComment: {}\n\tPromo: {}\n\tTickets Link: {}\n\tAlbum Rec: {}\n\tAnd More: {}\n\tSold Out: {}\n\tHeadliner: {}\n\tHosted By: {}\n\tFavorite Show: {}".format(
 			self.name,
 			self.datetime_,
 			self.venue,
 			self.room,
 			self.neighborhood,
+			self.lineup,
 			self.price,
 			self.comment,
 			self.promo,
