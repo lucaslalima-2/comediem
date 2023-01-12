@@ -33,7 +33,7 @@ def main(args):
 
 		# Filter for today's shows
 		shows = [show for show in shows if show.date == args.date]
-
+	
 		# Gathers Google Sheets by date
 		form_results = quickstart.retrieve(form="Form Responses 4") # Form response
 		manual_results = quickstart.retrieve(form="Form Responses 1") # Manual input

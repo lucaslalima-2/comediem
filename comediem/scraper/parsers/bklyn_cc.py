@@ -156,9 +156,13 @@ def parse():
 		else:
 			price = "Lookup"
 
+		# If Happy Hour show, there's a free beer/cocktail
+		if "Happy Hour" in name: comment = "Free Drink"
+
 		# Build show obj
 		show = Show(
 			address="308 Bedford Ave Rear, Brooklyn, NY 11249", 
+			comment=comment,
 			date=date,
 			datetime_=datetime_,
 			day_of_week=day_of_week,

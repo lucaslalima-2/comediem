@@ -1,20 +1,30 @@
-desc shows_table ;
-desc lineup_comedians_table  ;
+# Description Section
+DESC shows_table ;
+DESC lineup_comedians_table  ;
 DESC show_comedians_table;
 DESC venues_table ;
 
+# Count Section
+SELECT COUNT(*) FROM shows_table;
 SELECT COUNT(*) FROM venues_table WHERE name = 'BKLYN Comedy Club';
-SELECT COUNT(*) FROM venues_table WHERE name = 'BKLYN Comedy Club';
-SELECT COUNT(*) FROM comedians_table WHERE first_name = "Rusat" AND last_name = "Agayev";
+SELECT COUNT(*) FROM comedians_table;
 
+# Select Section
 SELECT * FROM shows_table;
 SELECT * FROM venues_table;
 SELECT * FROM comedians_table;
 SELECT * FROM show_comedians_table;
+SELECT * FROM venues_table WHERE name LIKE "%Ditty%";
+SELECT * FROM comedians_table WHERE last_name  LIKE "%jenk%";
+SELECT * FROM venues_table WHERE name LIKE "%the gutter%";
 
-DELETE FROM shows_table WHERE id = 442;
-DELETE FROM show_comedians_table WHERE s_id = 442;
+ SELECT * FROM venues_table WHERE name LIKE 'The Gutter';
 
+# Delete Section
+DELETE FROM show_comedians_table  WHERE id = 124;
+DELETE FROM shows_table WHERE id = 1476;
+
+# Join Section
 SELECT 
     shows_table.name,  venues_table.name, venues_table.neighborhood 
 FROM 
@@ -26,26 +36,16 @@ ON
 WHERE 
 	venues_table.name = 'The Grisly Pear';
 
-SELECT * FROM venues_table WHERE name LIKE "%Gaf%";
-
-SELECT * FROM comedians_table WHERE last_name  = 'Foley';
-
-INSERT INTO show_comedians_table  (s_id, c_id) VALUES (14, 62);
-
-UPDATE venues_table  
+# Update Section
+UPDATE shows_table  
 SET 
-    name  = 'The Juke Bar'
+    venue_id = 125
 WHERE
-    name = 'Juke Bar';
+    venue_id = 124;
     
 ALTER TABLE venues_table MODIFY latitude DECIMAL(10,8);
 
-UPDATE comedians_table  
-SET 
-	last_name = 'Mack'
-WHERE 
-	id = 240;
 
-SELECT * FROM comedians_table WHERE first_name LIKE '%Clyde%';
-SELECT * FROM venues_table WHERE name LIKE "%Mari%";
-
+# Insert Section
+INSERT INTO comedians_table (first_name, last_name) VALUES ('Towanda', 'Gona');
+INSERT INTO show_comedians_table (s_id, c_id) VALUES (1406,871);

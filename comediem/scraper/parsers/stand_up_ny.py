@@ -243,7 +243,7 @@ def parse(target_date):
 				name=name,
 				neighborhood=neighborhood,
 				price=price,
-				promo=promo,
+				# promo=promo
 				tickets_link=tickets_link,
 				time=time,
 				two_drink_min=two_drink_min,

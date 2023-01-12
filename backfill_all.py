@@ -6,7 +6,7 @@ The data is expected to be in json format and run from the top-most directory to
 load_json functions properly.
 
 Last coords handled: 
-40.74440350841461, -73.98805800626607
+40.723796987919656, -73.95070713022847
 """
 
 # Imported libraries
@@ -65,6 +65,7 @@ def groom(s):
     if any(x in s.venue for x in bklyn):
         s.venue = "BKLYN Comedy Club"
         s.neighborhood = "Williamsburg"
+        s.lineup = [x.replace("Host", "") for x in s.lineup]
     
     # Carolines On Broadway
     if "Carolines" in s.venue: s.neighborhood = "Theater District"
@@ -78,7 +79,8 @@ def groom(s):
             "FBPC Lounge": "Fat Black Pussycat Lounge",
             "FBPC Bar": "Fat Black Pussycat Bar",
             "Fat Black Pussycat Lounge": "Fat Black Pussycat Lounge",
-            "Fat Black Pussycat Bar": "Fat Black Pussycat Bar"
+            "Fat Black Pussycat Bar": "Fat Black Pussycat Bar",
+            "Fat Black Pussycat": "Fat Black Pussycat Lounge"
         }
         if s.name in rooms:
             s.room = rooms[s.name]
@@ -96,10 +98,15 @@ def groom(s):
         s.neighborhood = "Upper East Side"
 
     # Eastville
-
     if "Eastville" in s.venue: 
         s.venue = "Eastville Comedy Club"
         s.neighborhood = "Boerum Hill"
+
+    # Greenwich Village Comedy Club
+    gv = ["Greenwich Village CC", "Greenwich Vill. CC"]
+    if any(x in s.venue for x in gv):
+        s.venue = "Greenwich Village Comedy Club"
+        s.neighborhood = "Greenwich Village"
 
     # Gotham Comedy Club
     if "Gotham" in s.venue:
@@ -115,7 +122,9 @@ def groom(s):
         s.venue = "New York Comedy Club"
 
     # St. Marks CC
-    if "St. Marks Comedy Club" in s.venue: s.neighborhood = "East Village"
+    if re.search("ST.*MARK", s.venue.upper()): 
+        s.venue = "St. Marks Comedy Club"
+        s.neighborhood = "East Village"
 
     # Stand Up NY
     if "Stand Up NY" in s.venue: s.neighborhood = "Upper West Side"
@@ -131,6 +140,17 @@ def groom(s):
     if any(x in s.venue for x in ws): 
         s.venue = "West Side Comedy Club"
         s.neighborhood = "Upper West Side"
+
+    # Freelance show two-liners
+    if "QED" in s.venue.upper(): s.venue = "Q.E.D."; s.neighborhood = "Astoria"
+    if "Pete's Candy Store" in s.venue: s.neighborhood = "Williamsburg"
+    if "Penny Jo's" in s.venue: s.neighborhood = "Washington Heights"
+    if "Ferns" in s.venue: s.neighborhood = "East Village"
+    if "Three Diamond Door" in s.venue: s.neighborhood = "Bushwick"
+    if re.search("Juke.*Bar", s.venue): s.venue = "The Juke Bar"; s.neighborhood = "East Village"
+    if re.search("Friends.*Lovers", s.venue): s.venue = "Friends And Lovers"; s.neighborhood = "Prospect Heights"
+    if re.search("Halyard", s.venue): s.venue = "Halyards"; s.neighborhood = "Gowanus"
+    if re.search("Ten Degrees", s.venue): s.venue = "Ten Degrees Bar"
     
     # Grooms prices with value = "Lookup"
     if s.price is None: s.price = 0
@@ -138,7 +158,7 @@ def groom(s):
     elif isinstance(s.price, list): s.price = s.price[0]
     elif isinstance(s.price, str):
         s.price = s.price.lstrip("$")
-        if s.price == "Lookup" or s.price.upper() == "FREE":
+        if s.price == "Lookup" or s.price.upper() == "FREE" or s.price == "Donation":
             s.price = 0
     else: pass
 
@@ -149,19 +169,14 @@ def groom(s):
     final_lineup = list()
     for c in s.lineup:
         if "'" in c:
-            print(c)
             new_c = c.replace("'", "''")
             final_lineup.append(new_c)
         else: final_lineup.append(c)
     s.update("lineup", final_lineup)
 
-    # Grooms venue for apostrophes in venue (ie. Pete's Candy Store)
+    # Grooms venue for apostrophes in venue, name, neighborhood (ie. Pete's Candy Store)
     if "'" in s.venue: s.venue = s.venue.replace("'","''")
-
-    # Grooms name for apostrophes in name (ie. Momma's Boy)
     if "'" in s.name: s.name = s.name.replace("'","''")
-
-    # Grooms neighborhood for apostrophes
     if isinstance(s.neighborhood, str):
         if "'" in s.neighborhood: s.neighborhood = s.neighborhood.replace("'","''")
 
@@ -222,13 +237,21 @@ def add_to_venues_table(mycursor, db, s):
     while True:
         response = input("Do we want to add venue to the database [y/n]: ")
         if response == "n": 
-            response = int(input("Enter venue_id to use: "))
-            sql = f"SELECT * FROM venues_table WHERE id = {response};"
-            result = execute_fetchone(mycursor, sql)
-            s.venue = result[1].replace("'","''")
-            s.neighborhood = result[3].replace("'","''") # Updates show neighborhood
-            s.room = result[4] # Updates show room
-            return
+            response = input("Search venue-name to use, enter venue_id, or [ENTER] to skip: ")
+            if bool(response) == False: continue
+            elif response.isnumeric():
+                sql = f"SELECT * FROM venues_table WHERE id = {response};"
+                result = execute_fetchone(mycursor, sql)
+                s.venue = result[1].replace("'", "''")
+                s.neighborhood = result[3] # Updates show neighborhood
+                s.room = result[4] # Updates show room
+                return
+            elif all(x.isalpha() or x.isspace() or x.isnumeric() for x in response): # Search feature
+                sql = f"SELECT * FROM venues_table WHERE name LIKE '%{response}%' ;"
+                for x in execute_fetchall(mycursor, sql): print(x)
+            else: 
+                print("Unexpected input type.")
+                continue #catch-case
         if response == "y": break
     # User wants to add venue
     while True:
@@ -237,6 +260,7 @@ def add_to_venues_table(mycursor, db, s):
         if "update" in response.lower():
             parm, new_val = response.split()[1], " ".join(response.split()[2:])
             s.update(parm, new_val)
+            if parm == "venue": s.venue = s.venue.replace("'", "''")
         if not response: break
     # Build venue
     address = input("Enter venue address: ")
@@ -260,11 +284,11 @@ def add_to_shows_table(mycursor, db, s):
         if "update" in response.lower():
             parm, new_val = response.split()[1], " ".join(response.split()[2:])
             s.update(parm, new_val)
+            if parm == "lineup": s.lineup = [x.replace("'", "''") for x in s.lineup]
+            if parm == "venue": s.venue = s.venue.replace("'", "''")
         if not response: break # Simply hit ENTER
-    # Grooms show price so it can be added correctly
-    if s.price == None: s.price = 0
     # Fetches venue_id
-    sql = f"SELECT * FROM venues_table WHERE name = '{s.venue}' AND room = '{s.room}' and neighborhood = '{s.neighborhood}';"
+    sql = f"SELECT * FROM venues_table WHERE name LIKE '%{s.venue}%' AND room = '{s.room}' and neighborhood LIKE '%{s.neighborhood}%';"
     result_venue_id = execute_fetchone(mycursor, sql)[0]
     # Add to shows_table
     sql = f"INSERT INTO shows_table (name, dt, venue_id, price, comment, promo, tickets_link, two_drink_min, album_recording, and_more, sold_out, headliner, hosted_by, favorite_show) VALUES ('{s.name}', '{s.datetime_}', {result_venue_id}, {s.price}, '{s.comment}', '{s.promo}', '{s.tickets_link}', {s.two_drink_min}, {s.album_recording}, {s.and_more}, {s.sold_out}, {s.headliner}, {s.hosted_by}, {s.favorite_show});"
@@ -297,15 +321,15 @@ def add_to_comedians_table(mycursor, db, s):
         if result:
             for x in result: print(x)
             while True:
-                response = input(f"Is comedian {full_name} already in database [y/n]: ")
+                response = input(f"Is comedian {full_name} in the database [y/n/x to skip]: ")
                 if response == "y": 
                     response = input("Enter comedian_id to use ['n' to reanswer previous question]: ")
-                    if response == "n": continue
+                    if response == "n" or response.isalpha() or response == "" or response == None: continue
                     else: response = int(response)
                     sql = f"SELECT * FROM comedians_table WHERE id = {response};"
                     result = execute_fetchone(mycursor, sql)
                     if not result: continue # if result = None
-                    final_lineup.append(" ".join(result[1:]).replace("'", "''"))
+                    final_lineup.append(" ".join(result[1:]).replace("'","''"))
                     next_loop = True
                     break
                 if response == "n":
@@ -320,12 +344,14 @@ def add_to_comedians_table(mycursor, db, s):
             if response == "y": 
                 entered_name = input("Enter comedian name for database [ENTER to add proposed name]: ")
                 if entered_name: 
-                    # name_changes[full_name] = entered_name # For later, we update the s.lineup 
+                    # User typed in name
+                    # entered_name = entered_name.replace("'", "''")
                     final_lineup.append(entered_name)
                     break
                 else:
+                    # User hit [ENTER]
                     entered_name = full_name
-                    final_lineup.append(entered_name) # User hit [ENTER]
+                    final_lineup.append(entered_name)
                     break
             if response =="n": break
         if response == "n": continue
@@ -340,6 +366,8 @@ def add_to_comedians_table(mycursor, db, s):
             continue
         sql = f"INSERT INTO comedians_table (first_name, last_name) VALUES ('{first_name}', '{last_name}');"
         execute_commit(mycursor, db, sql)
+    # Uniqifies list quickly
+    final_lineup = list(set([x.strip() for x in final_lineup]))
     # Updating show's lineup with new comedian changes (ie. fixes misspellings)
     s.update("lineup", final_lineup)
     print(f"Updated lineup: {s.lineup}")
