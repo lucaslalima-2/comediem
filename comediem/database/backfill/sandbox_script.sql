@@ -15,14 +15,14 @@ SELECT * FROM venues_table;
 SELECT * FROM comedians_table;
 SELECT * FROM show_comedians_table;
 SELECT * FROM venues_table WHERE name LIKE "%Ditty%";
-SELECT * FROM comedians_table WHERE last_name  LIKE "%jenk%";
-SELECT * FROM venues_table WHERE name LIKE "%the gutter%";
+SELECT * FROM comedians_table WHERE last_name  REGEXP "w?ner";
+SELECT * FROM venues_table WHERE name REGEXP "stand";
 
- SELECT * FROM venues_table WHERE name LIKE 'The Gutter';
+SELECT * FROM venues_table WHERE name LIKE '%Greenpoint%' AND room = 'Main';
 
 # Delete Section
-DELETE FROM show_comedians_table  WHERE id = 124;
-DELETE FROM shows_table WHERE id = 1476;
+DELETE FROM show_comedians_table WHERE s_id = 1672;
+DELETE FROM shows_table WHERE id = 1672;
 
 # Join Section
 SELECT 
@@ -47,5 +47,5 @@ ALTER TABLE venues_table MODIFY latitude DECIMAL(10,8);
 
 
 # Insert Section
-INSERT INTO comedians_table (first_name, last_name) VALUES ('Towanda', 'Gona');
-INSERT INTO show_comedians_table (s_id, c_id) VALUES (1406,871);
+INSERT INTO comedians_table (first_name, last_name) VALUES ('Mackenzie', 'Jaquish');
+INSERT INTO show_comedians_table (s_id, c_id) VALUES (1755,1508);

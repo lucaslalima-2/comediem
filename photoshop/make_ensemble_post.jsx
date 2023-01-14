@@ -51,9 +51,9 @@ var ensemble_two_line_title_loc_map = {
 }
 
 var ensemble_three_line_title_loc_map = {
-    3:[x_center_px, 190], // Three comedians ensemble 80 px from foreground box // Done
+    3:[x_center_px, 190], // Three comedians
+    6:[x_center_px, 150] // Six comedians 
 }
-
 
 // Headshot background colors based on dow
 var headshot_background_color = {
@@ -80,7 +80,7 @@ var nameplate_map = {
     2:{10:15, 11:14, 12:13, 13:12, 14:11, 15:10, 16:10, 17:10, 18:10},
     3:{10:10, 11:10, 12:9.5, 13:9.5, 14:8.5, 15:8, 16:7.75, 17:7.5, 18:7},
     4:{10:9, 11:9, 12:8, 13:7.5, 14:7.25, 15:6.75, 16:6.5, 17:6, 18:5.5},
-    5:{10:9, 11:9, 12:8, 13:7.5, 14:7.25, 15:7, 16:6.5, 17:6, 18:5.5},
+    5:{10:9, 11:9, 12:8, 13:7.5, 14:7, 15:7, 16:6.5, 17:6, 18:5.5},
     6:{10:9, 11:9, 12:8, 13:7.25, 14:7.25, 15:6.75, 16:6.5, 17:6, 18:5.5}
 }
 
@@ -196,8 +196,8 @@ function generate_ensemble_post(doc, pick){
         }
         if(line_count==3){
             name_layer.textItem.position = ensemble_three_line_title_loc_map[effective_lineup_length];
-            name_layer.textItem.size = showname_map[showname_map_ub] - 3; // quick fix for 3 liner showname
-            name_layer.textItem.leading = showname_map[showname_map_ub] - 3;
+            name_layer.textItem.size = showname_map[showname_map_ub] - 7; // quick fix for 3 liner showname
+            name_layer.textItem.leading = showname_map[showname_map_ub] - 7;
         }
     } // if-else
 

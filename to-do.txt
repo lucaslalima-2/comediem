@@ -1,5 +1,6 @@
 Next:
 ======
+- Implement levenstein distance into comedian name parsing
 - Need to remove predicatble shows - they're not worth keeping
 - Need to compartmentalize the backfill_all script; introduce REGEXP with ' in names (ie. O'Connor)
 - Need to match all parsed json shows with intentions of database values

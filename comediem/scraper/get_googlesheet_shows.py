@@ -122,7 +122,7 @@ def get(input_date, result):
 		day_of_week=dow,
 		lineup = lineup,
 		month_day = month_day,
-		name = r["Show Name"],
+		name = r["Show Name"].strip(),
 		price = price,
 		promo = promo,
 		time = time,

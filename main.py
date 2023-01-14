@@ -54,7 +54,7 @@ def main(args):
 			output_list_to_json.write(list_=sorted_shows, path=j_all_path)
 
 	else:	# If json available
-		path = JSON_DIR_PATH + "All/" + args.date + ".json"
+		path = JSON_DIR_PATH + "all/" + args.date + ".json"
 		sorted_shows = load_json.load(path=path)
 		sorted_shows = sorted(sorted_shows, key=operator.attrgetter('datetime_'))
 
