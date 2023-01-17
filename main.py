@@ -24,9 +24,10 @@ def main(args):
 	if not args.load_json:
 		shows = list()
 
+		##### Not worth it
 		# Add weekley_shows to list
-		weekly_shows = load_json.load(path=WEEKLY_SHOWS_PATH)
-		shows += update_weekly_shows.update(args.date, weekly_shows)
+		# weekly_shows = load_json.load(path=WEEKLY_SHOWS_PATH)
+		# shows += update_weekly_shows.update(args.date, weekly_shows)
 
 		# Parse all websites
 		shows += parse_websites.parse(args.date)

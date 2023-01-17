@@ -6,7 +6,7 @@ The data is expected to be in json format and run from the top-most directory to
 load_json functions properly.
 
 Last coords handled: 
-40.717944671329754, -73.96083079733069
+40.714777534806935, -73.95207159687675
 """
 
 # Imported libraries

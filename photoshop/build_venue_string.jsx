@@ -26,6 +26,7 @@ room_count = {
 
 n_abbrs = {
     "Astoria":"Astoria",
+    "Bay Ridge":"Bay Ridge",
     "Boerum Hill": "Boe. Hill",
     "Bushwick":"Bshwk",
     "Brooklyn Heights":"Bklyn Hts.",
@@ -38,10 +39,12 @@ n_abbrs = {
     "Gramercy":"Gramercy",
     "Greenpoint":"Grnpt.",
     "Greenwich Village":"Green. Vil.",
+    "Harlem":"Harlem",
     "Kips Bay":"Kips Bay",
     "Lower East Side":"LES",
     "Midtown":"Midtown",
     "Park Slope": "Pk. Slp.",
+    "Prospect Heights":"Pspt. Hts.",
     "Times Square":"Times Sq.",
     "Union Square":"Union Sq.",
     "Williamsburg":"Wburg",

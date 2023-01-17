@@ -52,6 +52,7 @@ var ensemble_two_line_title_loc_map = {
 
 var ensemble_three_line_title_loc_map = {
     3:[x_center_px, 190], // Three comedians
+    4:[x_center_px, 150], // Four comedians
     6:[x_center_px, 150] // Six comedians 
 }
 
@@ -224,9 +225,13 @@ function generate_ensemble_post(doc, pick){
             nametag_group.layers[j].visible = true;
         }// for
 
+        // Edits name for apostrophes
+        var c_name = pick.lineup[i].replace("\u2019", "'");
+
         // Places headshot
         try{
-            var headshot_path = File(headshots_dir_path+pick.lineup[i].toUpperCase()+".png");
+            // var headshot_path = File(headshots_dir_path+pick.lineup[i].toUpperCase()+".png");
+            var headshot_path = File(headshots_dir_path+c_name.toUpperCase()+".png");
             place_file(headshot_path); // places headshot as artLayer
         } catch(e){
             var headshot_path = File(headshots_dir_path+"NOT FOUND.png");
@@ -260,7 +265,8 @@ function generate_ensemble_post(doc, pick){
         
         // Builds comedian name string
         if (pick.lineup[i].length < 18){
-            comedian_name.textItem.contents = pick.lineup[i];
+            // comedian_name.textItem.contents = pick.lineup[i];
+            comedian_name.textItem.contents = pick.lineup[i].replace("\u2019", "'");
         } else {
             var comedian_name_str = "";
             var first_last = pick.lineup[i].split(" ");
@@ -270,7 +276,8 @@ function generate_ensemble_post(doc, pick){
                 if(subname!=first_last.length){comedian_name_str+= " ";}
             } // for, adds surname
             two_line = true;
-            comedian_name.textItem.contents = comedian_name_str
+            // comedian_name.textItem.contents = comedian_name_str
+            comedian_name.textItem.contents = comedian_name_str.replace("\u2019","'")
         } // if else 
 
         // Resize comedian name

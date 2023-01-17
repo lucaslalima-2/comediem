@@ -154,10 +154,11 @@ def parse():
 		if prices:
 			price = math.ceil(float(prices[0]))
 		else:
-			price = "Lookup"
+			price = "19"
 
 		# If Happy Hour show, there's a free beer/cocktail
-		if "Happy Hour" in name: comment = "Free Drink"
+		# if "Happy Hour" in name: comment = "Free Drink"
+		comment = "Free Drink" if "Happy Hour" in name else None
 
 		# Build show obj
 		show = Show(

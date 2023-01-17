@@ -19,12 +19,21 @@ def add_to_show_comedians_table(mycursor, db, s):
     for c in s.lineup:
         # Fetch comedian_id
         full_name = c.title()
-        # first_name, last_name = full_name.split()[0].replace("'","''"), " ".join(full_name.split()[1:]).replace("'", "''")
-        # sql = f"SELECT * FROM comedians_table WHERE first_name = '{first_name}' AND last_name = '{last_name}';"
-        first_name, last_name = full_name.split()[0].replace("'","?"), " ".join(full_name.split()[1:]).replace("'", "?")
-        sql = f"SELECT * FROM comedians_table WHERE first_name REGEXP '{first_name}' AND last_name REGEXP '{last_name}';"
+        first_name, last_name = full_name.split()[0], " ".join(full_name.split()[1:])
+        sql_fn, sql_ln = first_name.replace("'","''"), last_name.replace("'", "''")
+        if sql_ln == "": # (ie. Godfrey, Trixx)
+            sql = f"SELECT * FROM comedians_table WHERE first_name REGEXP '{sql_fn}' AND last_name = '';"
+        else:
+            sql = f"SELECT * FROM comedians_table WHERE first_name REGEXP '{sql_fn}' AND last_name REGEXP '{sql_ln}';"
         target_comedian_id = execute_fetchone(mycursor, sql)[0]
-        # Add show_comedian pair
+
+        # Add show_comedian pair if not present
+        sql = f"SELECT COUNT(*) FROM show_comedians_table WHERE (s_id, c_id) = ({target_show_id},{target_comedian_id});"
+        count = execute_fetchone(mycursor, sql)[0]
+        if count == 1: 
+            print("(ATTN): Show-comedian pair already found. Continuing.")
+            continue
+        # New show-comedian pair
         sql = f"INSERT INTO show_comedians_table (s_id, c_id) VALUES ({target_show_id},{target_comedian_id});"
         execute_commit(mycursor, db, sql)
     return

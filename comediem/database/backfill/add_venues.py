@@ -32,7 +32,7 @@ def add_to_venues_table(mycursor, db, s):
                 s.neighborhood = result[3] # Updates show neighborhood
                 s.room = result[4] # Updates show room
                 return
-            elif all(x.isalpha() or x.isspace() or x.isnumeric() or x=="." for x in response): # Search feature
+            elif all(x.isalpha() or x.isspace() or x=="." for x in response): # Search feature
                 sql = f"SELECT * FROM venues_table WHERE name REGEXP '{response}' ;"
                 for x in execute_fetchall(mycursor, sql): print(x)
             else: 

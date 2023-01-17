@@ -38,6 +38,7 @@ def groom(s):
         s.venue = "BKLYN Comedy Club"
         s.neighborhood = "Williamsburg"
         s.lineup = [x.replace("Host", "") for x in s.lineup]
+        s.lineup = [x.replace("Featuring: ") for x in s.lineup]
     
     # Carolines On Broadway
     if "Carolines" in s.venue: s.neighborhood = "Theater District"
@@ -86,6 +87,11 @@ def groom(s):
         s.neighborhood = "Chelsea"
     if "Gotham's All-Stars" in s.name: s.name = "Gotham All-Stars"
 
+    if "Grisly Pear" in s.venue:
+        if "Midtown" in s.venue: s.neighborhood = "Midtown"
+        if "Greenwich Village" in s.venue: s.neighborhood = "Greenwich Village"
+        s.venue = "Grisly Pear"
+
     # NYCC
     if "NYCC" in s.venue: s.venue = "New York Comedy Club"
     if "New York Comedy Club" in s.venue:
@@ -132,12 +138,12 @@ def groom(s):
     if s.price is None: s.price = 0
     elif isinstance(s.price, float) or isinstance(s.price, int): s.price = str(int(s.price))
     elif isinstance(s.price, list): s.price = s.price[0]
+    elif len(s.price.split()) > 1: s.price = s.price[0]
     elif isinstance(s.price, str):
         s.price = s.price.lstrip("$")
-        if s.price == "Lookup" or s.price.upper() == "FREE" or s.price == "Donation":
-            s.price = 0
-        else:
-            s.price = str(int(float(s.price)))
+        if s.price == "Lookup" or s.price.upper() == "FREE" or s.price == "Donation": s.price = 0
+        elif s.price.isnumeric(): s.price = str(int(float(s.price)))
+        else: s.price = 0
     else: pass
 
     # Grooms venue for apostrophes in venue, name, neighborhood (ie. Pete's Candy Store)

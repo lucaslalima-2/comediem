@@ -11,7 +11,7 @@ def skip_show(mycursor, db, s):
     # If no lineup, else check to see if show is accounted for
     if len(s.lineup)==0: return True
     
-    # If lineup 
+    # If lineup
     sql = f"SELECT * FROM shows_table WHERE name = '{s.name}' AND dt = '{s.datetime_}';"
     result = execute_fetchone(mycursor, sql)
 
