@@ -117,9 +117,7 @@ def parse():
 				if "comics" in comedian: continue
 				if "HOSTED BY" in comedian.upper(): comedian = comedian.upper().split("HOSTED BY ")[-1].title()
 				lineup.append(comedian)
-			# elif "$" in p.text.upper() and price==None:
-			# 	price = p.text.split()[0]
-			elif "2 Drink Minimum" in p.text:
+			elif "2 Drink Minimum" in p.text.replace("\ufeff", ""):
 				twodrinkmin = True
 			else:
 				pass

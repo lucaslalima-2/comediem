@@ -26,14 +26,12 @@ Raises
 from comediem.database.backfill.execute_commands import *
 import Levenshtein 
 
-# Hard-coded threshold to be considered a match
-threshold = 3
-
-def levenshtein_lineup(mycursor, db, s):
+# Used in backfill_all.py
+def levenshtein_lineup(mycursor, db, s, threshold):
     print("Entering levenshtein_lineup()")
 
     # Return lineup
-    levenshtein_lineup = list()
+    leven_lineup = list()
 
     # Stores all db comedians in list
     sql = "SELECT * FROM comedians_table;"
@@ -52,10 +50,41 @@ def levenshtein_lineup(mycursor, db, s):
         # Appends to new lineup, Levenshtein.distance returns threshold+1 if no matches
         candidate, score = closest_matches[0][0], closest_matches[0][1]
         if score >= threshold+1:
-            levenshtein_lineup.append(c1) # Retrun submitted comedian spelling
+            leven_lineup.append(c1) # Retrun submitted comedian spelling
         else:
-            levenshtein_lineup.append(candidate) # If score is better than threshold, take Levenshtein suggestion
+            leven_lineup.append(candidate) # If score is better than threshold, take Levenshtein suggestion
+
+    # Returns leven_lineup
+    print(f"Returning levenshtein lineup: {leven_lineup}")
+    return leven_lineup
+
+# Used in skip_shows.py 
+def levenshtein_venue(mycursor, db, s, threshold):
+    print("Entering levenshtein_venue()")
+
+    # Return lineup
+    leven_venues = list()
+
+    # Stores all db comedians in list
+    sql = "SELECT * FROM venues_table;"
+    result = execute_fetchall(mycursor, sql)
+    db_venues_names = [ x[1] for x in result]
+
+    # Renames s.venue to closes thing in the database
+    closest_matches = list()
+    for v2 in db_venues_names:
+        closest_matches.append( (v2, Levenshtein.distance(s.venue, v2, score_cutoff=threshold) ))
+    closest_matches.sort(key = lambda x:x[1])
+    # Appends to new venue, Levenshtein.distance returns threshold+1 if no matches
+    candidate, score = closest_matches[0][0], closest_matches[0][1]
+    if score >= threshold+1:
+        leven_venues.append(s.venue) # Retrun submitted comedian spelling
+    else:
+        leven_venues.append(candidate) # If score is better than threshold, take Levenshtein suggestion
+
+    # Return venue
+    ans = leven_venues[0]
 
     # Returns levenshtein lineup
-    print(f"Returning levenshtein lineup: {levenshtein_lineup}")
-    return levenshtein_lineup
+    print(f"Returning levenshtein venue: {ans}")
+    return ans

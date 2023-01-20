@@ -6,7 +6,7 @@ The data is expected to be in json format and run from the top-most directory to
 load_json functions properly.
 
 Last coords handled: 
-40.714777534806935, -73.95207159687675
+40.705883669037426, -73.92678149239654
 """
 
 # Imported libraries
@@ -69,7 +69,7 @@ def main(dirpath):
                 if skip_show(mycursor, db, s): continue # skips if skip_show=True
                 add_to_venues_table(mycursor, db, s) # Add venue
                 add_to_shows_table(mycursor, db, s) # Add show
-                s.lineup = levenshtein_lineup(mycursor, db, s) # Levenshtein algorithm on lineup
+                s.lineup = levenshtein_lineup(mycursor, db, s, threshold=3) # Levenshtein algorithm on lineup
                 add_to_comedians_table(mycursor, db, s) # Adds comedians from show
                 add_to_show_comedians_table(mycursor, db, s) # Adds to show_comedians_table
 

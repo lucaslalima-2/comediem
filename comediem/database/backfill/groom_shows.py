@@ -38,7 +38,7 @@ def groom(s):
         s.venue = "BKLYN Comedy Club"
         s.neighborhood = "Williamsburg"
         s.lineup = [x.replace("Host", "") for x in s.lineup]
-        s.lineup = [x.replace("Featuring: ") for x in s.lineup]
+        s.lineup = [x.replace("Featuring: ", "") for x in s.lineup]
     
     # Carolines On Broadway
     if "Carolines" in s.venue: s.neighborhood = "Theater District"
@@ -147,10 +147,10 @@ def groom(s):
     else: pass
 
     # Grooms venue for apostrophes in venue, name, neighborhood (ie. Pete's Candy Store)
-    if "'" in s.venue: s.venue = s.venue.replace("'","''")
-    if "'" in s.name: s.name = s.name.replace("'","''")
-    if isinstance(s.neighborhood, str):
-        if "'" in s.neighborhood: s.neighborhood = s.neighborhood.replace("'","''")
+    #if "'" in s.venue: s.venue = s.venue.replace("'","''")
+    #if "'" in s.name: s.name = s.name.replace("'","''")
+    #if isinstance(s.neighborhood, str):
+    #    if "'" in s.neighborhood: s.neighborhood = s.neighborhood.replace("'","''")
 
     # Greps manually inputs shows' neighborhood
     if "(" in s.venue:

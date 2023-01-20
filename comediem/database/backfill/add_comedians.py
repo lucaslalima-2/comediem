@@ -4,6 +4,7 @@ Function adds comedians to table
 
 from comediem.database.backfill.execute_commands import *
 
+
 # Function
 #####
 def add_to_comedians_table(mycursor, db, s):

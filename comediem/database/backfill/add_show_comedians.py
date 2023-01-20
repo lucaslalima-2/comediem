@@ -8,11 +8,15 @@ def add_to_show_comedians_table(mycursor, db, s):
     print("Entering add_to_shows_comedians_table()")
     # Should have confidence that all will fetch correctly
     # Fetch venue_id (could have two shows at same time in clubs) 
-    sql = f"SELECT * FROM venues_table WHERE name LIKE '%{s.venue}%' AND neighborhood LIKE '%{s.neighborhood}%' AND room = '{s.room}';"
+    sql_name = s.name.replace("'", "''")
+    sql_venue = s.venue.replace("'", "''")
+    sql_neighborhood = s.neighborhood.replace("'", "''")
+
+    sql = f"SELECT * FROM venues_table WHERE name LIKE '%{sql_venue}%' AND neighborhood LIKE '%{sql_neighborhood}%' AND room = '{s.room}';"
     target_venue_id = execute_fetchone(mycursor, sql)[0]
 
     # Fetch show_id
-    sql = f"SELECT * FROM shows_table WHERE name LIKE '%{s.name}%' AND dt = '{s.datetime_}' and venue_id = {target_venue_id};"
+    sql = f"SELECT * FROM shows_table WHERE name LIKE '%{sql_name}%' AND dt = '{s.datetime_}' and venue_id = {target_venue_id};"
     target_show_id = execute_fetchone(mycursor, sql)[0]
 
     # Adds show_comedians entry

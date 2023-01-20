@@ -83,7 +83,7 @@ class Show(object):
 				if len(val)==0 or val == "None":
 					self.lineup = list()
 				else:
-					new_lu = [x.lstrip() for x in val.split(",")] 
+					new_lu = [x.lstrip() for x in val.split(",") if bool(x) is not None] 
 					self.lineup = new_lu
 			else:
 				self.lineup = val

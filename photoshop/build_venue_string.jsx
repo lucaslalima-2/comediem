@@ -43,6 +43,7 @@ n_abbrs = {
     "Kips Bay":"Kips Bay",
     "Lower East Side":"LES",
     "Midtown":"Midtown",
+    "Ocean Hill":"Ocn. Hill",
     "Park Slope": "Pk. Slp.",
     "Prospect Heights":"Pspt. Hts.",
     "Times Square":"Times Sq.",
