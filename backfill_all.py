@@ -6,7 +6,7 @@ The data is expected to be in json format and run from the top-most directory to
 load_json functions properly.
 
 Last coords handled: 
-40.705883669037426, -73.92678149239654
+40.70081437077159, -73.92976918807929
 """
 
 # Imported libraries
@@ -43,7 +43,7 @@ def main(dirpath):
     
     # Exemptions
     files_to_skip = set()
-    with open("backfill_completed.txt", "r") as bfc:
+    with open("backfill_all_completed.txt", "r") as bfc:
         for line in bfc:
             files_to_skip.add(line.strip())
     exemptions = {"DS_Store", "test"}
@@ -73,8 +73,8 @@ def main(dirpath):
                 add_to_comedians_table(mycursor, db, s) # Adds comedians from show
                 add_to_show_comedians_table(mycursor, db, s) # Adds to show_comedians_table
 
-        # Adds filename to backfill_completed.txt file
-        with open("backfill_completed.txt", "a") as myfile: myfile.write("\n"+filename)
+        # Adds filename to backfill_all_completed.txt file
+        with open("backfill_all_completed.txt", "a") as myfile: myfile.write("\n"+filename)
     return
 
 # Anchor

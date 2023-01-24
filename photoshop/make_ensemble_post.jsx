@@ -53,6 +53,7 @@ var ensemble_two_line_title_loc_map = {
 var ensemble_three_line_title_loc_map = {
     3:[x_center_px, 190], // Three comedians
     4:[x_center_px, 150], // Four comedians
+    5:[x_center_px, 150], // Five comedians
     6:[x_center_px, 150] // Six comedians 
 }
 

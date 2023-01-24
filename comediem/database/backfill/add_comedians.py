@@ -29,7 +29,7 @@ def add_to_comedians_table(mycursor, db, s):
 
         # Check if similiar name in database, not caught by levenshtein algorithm threshold
         if sql_ln == "":
-            sql = f"SELECT * FROM comedians_table WHERE first_name REGEXP '{sql_fn}' AND last_name = '';"
+            sql = f"SELECT * FROM comedians_table WHERE first_name REGEXP '{sql_fn}';"
         else:
             sql = f"SELECT * FROM comedians_table WHERE first_name REGEXP '{sql_fn}' AND last_name REGEXP '{sql_ln}';"
         result = execute_fetchall(mycursor, sql)

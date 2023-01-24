@@ -25,7 +25,7 @@ def skip_show(mycursor, db, s):
         return True
 
     # Check if show at that venue at that time
-    s.venue = levenshtein_venue(mycursor, db, s, threshold=10)
+    s.venue = levenshtein_venue(mycursor, db, s, threshold=3)
     venue_id = f"SELECT * FROM venues_table WHERE name = '{s.venue}' and room = '{s.room}';"
     returned_venue_id = execute_fetchone(mycursor, sql)
     print(f"Selecting venue_id: {returned_venue_id}")

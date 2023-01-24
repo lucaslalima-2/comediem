@@ -118,7 +118,7 @@ def groom(s):
     if "Tiny Cupboard" in s.venue: s.neighborhood = "Bushwick"
 
     # Westside CC
-    ws = ["Westside"]
+    ws = ["Westside", "West Side"]
     if any(x in s.venue for x in ws): 
         s.venue = "West Side Comedy Club"
         s.neighborhood = "Upper West Side"

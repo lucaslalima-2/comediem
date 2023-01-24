@@ -103,7 +103,7 @@ class Show(object):
 		return
 
 	def __str__(self):
-		return(f"{self.name} {self.time} {self.venue} {self.room} {self.lineup} {self.sold_out}")
+		return(f"{self.name} {self.time} {self.venue} {self.room} {self.lineup}")
 
 	def __repr__(self):
 		return(f"{self.name}|time:{self.time}|room:{self.room}|lineup:{self.lineup}")
