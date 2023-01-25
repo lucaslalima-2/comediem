@@ -10,8 +10,11 @@ def pick_enumerated(sorted_shows: list()):
     print("Entering pick_shows.py: pick_enumerated()")
     picks, rejects = list(), list()
 
+    # Removes sold_out shows
+    available_shows = [x for x in sorted_shows if x.sold_out == False]
+
     # Print all options to console, enumerated
-    for number, show in enumerate(sorted_shows, start=1):
+    for number, show in enumerate(available_shows, start=1):
         print(f"[{number}] {show}")
 
     # Pick shows
@@ -19,10 +22,10 @@ def pick_enumerated(sorted_shows: list()):
         entry = input("Pick shows via number (ie. 3 4 7 etc.): ")
         nums = [int(x.strip()) for x in entry.split()]
         for n in nums: # nums = [4, 6, 12, 13, 14, ... ]
-            if sorted_shows[n-1].sold_out == True:
+            if available_shows[n-1].sold_out == True:
                 print("Waring: Show sold out. Please pick another show.")
                 continue
-            picks.append(sorted_shows[n-1]) # Correct indexing
+            picks.append(available_shows[n-1]) # Correct indexing
         
     sorted_picks = sorted(picks, key=operator.attrgetter('datetime_'))
 

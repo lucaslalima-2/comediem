@@ -50,6 +50,13 @@ var ensemble_two_line_title_loc_map = {
     6:[x_center_px, 187] // Six comedian ensemble 40 px from foreground box // Done
 }
 
+var ensemble_three_line_title_loc_map = {
+    3:[x_center_px, 190], // Three comedians
+    4:[x_center_px, 150], // Four comedians
+    5:[x_center_px, 150], // Five comedians
+    6:[x_center_px, 150] // Six comedians 
+}
+
 // Headshot background colors based on dow
 var headshot_background_color = {
     "Monday":"be3538",
@@ -75,7 +82,7 @@ var nameplate_map = {
     2:{10:15, 11:14, 12:13, 13:12, 14:11, 15:10, 16:10, 17:10, 18:10},
     3:{10:10, 11:10, 12:9.5, 13:9.5, 14:8.5, 15:8, 16:7.75, 17:7.5, 18:7},
     4:{10:9, 11:9, 12:8, 13:7.5, 14:7.25, 15:6.75, 16:6.5, 17:6, 18:5.5},
-    5:{10:9, 11:9, 12:8, 13:7.5, 14:7.25, 15:7, 16:6.5, 17:6, 18:5.5},
+    5:{10:9, 11:9, 12:8, 13:7.5, 14:7, 15:7, 16:6.5, 17:6, 18:5.5},
     6:{10:9, 11:9, 12:8, 13:7.25, 14:7.25, 15:6.75, 16:6.5, 17:6, 18:5.5}
 }
 
@@ -96,10 +103,10 @@ function find_nameplate_coords(ensemble_length, index, name_length, two_line) {
     // Lenght to delta map
     var nameplate_y_delta = { // text placement comes from origin 0,0 (increasing value moves text south)
         2:{10:5, 11:4, 12:1, 13:0, 14:-0.5, 15:-2, 16:-2, 17:-2, 18:-2},
-        3:{10:-4, 11:-5, 12:-5, 13:-4, 14:-7, 15:-7.5, 16:-7, 17:-7.5, 18:-7.5},
-        4:{10:-4, 11:-5, 12:-6.5, 13:-7, 14:-8, 15:-7.5, 16:-9, 17:-9, 18:-7.5}, // Done
-        5:{10:-5, 11:-5, 12:-7, 13:-7, 14:-8, 15:-7.5, 16:-9, 17:-8.5, 18:-7.5}, // Done
-        6:{10:-4, 11:-5, 12:-6.5, 13:-7, 14:-8, 15:-7.5, 16:-9, 17:-8.5, 18:-7.5} // Done
+        3:{10:-4.5, 11:-5, 12:-5, 13:-4, 14:-7, 15:-7.5, 16:-7, 17:-7.5, 18:-7.5},
+        4:{10:-4.5, 11:-5, 12:-7, 13:-6.75, 14:-8, 15:-7.5, 16:-9, 17:-9, 18:-7.5}, // Done
+        5:{10:-5, 11:-5, 12:-7, 13:-7, 14:-8, 15:-7.5, 16:-9, 17:-8.75, 18:-7.5}, // Done
+        6:{10:-4, 11:-5, 12:-6.5, 13:-7, 14:-8, 15:-7.5, 16:-9, 17:-8.75, 18:-7.5} // Done
     }
     
     var coords = nameplate_loc_map[ensemble_length][index];
@@ -169,6 +176,7 @@ function generate_ensemble_post(doc, pick){
         // Two-line name w/ smallest font
         var name_str = "";
         var line_str = "";
+        var line_count = 1;
         for(var i=0; i<pick.name.split(" ").length; i++){
             if(line_str.length + pick.name.split(" ")[i].length + 1 <= showname_map_ub){
                 if(line_str != ""){
@@ -177,14 +185,22 @@ function generate_ensemble_post(doc, pick){
                 line_str += pick.name.split(" ")[i];
             } else {
                 name_str += line_str + "\r";
+                line_count += 1
                 line_str = pick.name.split(" ")[i]; // Reset line_str with return-key
             }// if-else
         } // for
         name_str += line_str; // end-case
         name_layer.textItem.contents = name_str; 
-        name_layer.textItem.leading = showname_map[showname_map_ub];
-        name_layer.textItem.size = showname_map[showname_map_ub];
-        name_layer.textItem.position = ensemble_two_line_title_loc_map[effective_lineup_length];
+        if(line_count==2){
+            name_layer.textItem.position = ensemble_two_line_title_loc_map[effective_lineup_length];
+            name_layer.textItem.size = showname_map[showname_map_ub];
+            name_layer.textItem.leading = showname_map[showname_map_ub];
+        }
+        if(line_count==3){
+            name_layer.textItem.position = ensemble_three_line_title_loc_map[effective_lineup_length];
+            name_layer.textItem.size = showname_map[showname_map_ub] - 7; // quick fix for 3 liner showname
+            name_layer.textItem.leading = showname_map[showname_map_ub] - 7;
+        }
     } // if-else
 
     // Place comediens
@@ -210,9 +226,13 @@ function generate_ensemble_post(doc, pick){
             nametag_group.layers[j].visible = true;
         }// for
 
+        // Edits name for apostrophes
+        var c_name = pick.lineup[i].replace("\u2019", "'");
+
         // Places headshot
         try{
-            var headshot_path = File(headshots_dir_path+pick.lineup[i].toUpperCase()+".png");
+            // var headshot_path = File(headshots_dir_path+pick.lineup[i].toUpperCase()+".png");
+            var headshot_path = File(headshots_dir_path+c_name.toUpperCase()+".png");
             place_file(headshot_path); // places headshot as artLayer
         } catch(e){
             var headshot_path = File(headshots_dir_path+"NOT FOUND.png");
@@ -246,7 +266,8 @@ function generate_ensemble_post(doc, pick){
         
         // Builds comedian name string
         if (pick.lineup[i].length < 18){
-            comedian_name.textItem.contents = pick.lineup[i];
+            // comedian_name.textItem.contents = pick.lineup[i];
+            comedian_name.textItem.contents = pick.lineup[i].replace("\u2019", "'");
         } else {
             var comedian_name_str = "";
             var first_last = pick.lineup[i].split(" ");
@@ -256,7 +277,8 @@ function generate_ensemble_post(doc, pick){
                 if(subname!=first_last.length){comedian_name_str+= " ";}
             } // for, adds surname
             two_line = true;
-            comedian_name.textItem.contents = comedian_name_str
+            // comedian_name.textItem.contents = comedian_name_str
+            comedian_name.textItem.contents = comedian_name_str.replace("\u2019","'")
         } // if else 
 
         // Resize comedian name

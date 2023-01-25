@@ -50,7 +50,7 @@ month_map = {
 	"12":"Dec."
 }
 
-yr = 2022
+year = 2023
 
 # Removes comedians from name
 def groom(name, lineup):
@@ -80,7 +80,7 @@ def parse():
 		fields = details.strip().split()
 		dow, month, num, time = fields[:]
 		number = "".join([x for x in num if x.isnumeric()])
-		date = "{}-{}-{}".format(calendar[month], number.zfill(2), yr)
+		date = "{}-{}-{}".format(calendar[month], number.zfill(2), year)
 		
 		# Find datetime
 		format_date = '%m-%d-%Y-%I:%M%p'

@@ -26,7 +26,7 @@ month_map = {
 	"12":"Dec."
 }
 
-yr = 2022
+year = 2023
 
 # Parse function
 def parse():
@@ -70,7 +70,7 @@ def parse():
 			else: tag = "th"
 			month_day = f"{month_abr} {day}{tag}"
 
-			date = f"{month.zfill(2)}-{day.zfill(2)}-{yr}"
+			date = f"{month.zfill(2)}-{day.zfill(2)}-{year}"
 			headline = True
 		else:
 			headline = False
@@ -109,6 +109,7 @@ def parse():
 
 		# Mistake date by website person
 		if date == "11-31-2022": date = "12-01-2022"
+		if not time.strip(): continue
 		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
 
 		# Find DOW

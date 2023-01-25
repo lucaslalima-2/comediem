@@ -1,5 +1,9 @@
 Next:
 ======
+- Implement levenstein distance into comedian name parsing
+- Need to remove predicatble shows - they're not worth keeping
+- Need to compartmentalize the backfill_all script; introduce REGEXP with ' in names (ie. O'Connor)
+- Need to match all parsed json shows with intentions of database values
 - Move month_day parsing to Show() class page, rather than finding it each time
     - Can't for many reasons; the first being that the weekly_shows.json doesn't have correct datetimes to parse from
 - Fix broadway_cc parser
@@ -10,6 +14,12 @@ Next:
 
 Broadway
 - Name groom
+
+Stand Up NY:
+- Find lowest price when parsing. Teh $400 ticket is sometimes listed first
+
+Eastville
+- Name groom for comedians in showname
 
 Comedy Shop:
 Prices need to be looked into
@@ -30,3 +40,50 @@ Things we've looked into but can't do:
     - They have a widget that cannot be parsed by BeautifulSoup
 - Carolines pricing
     - They use ticketweb that can't be parsed
+
+Ideas for Wrapped
+==================
+1) Post dedicated to clubs and productions:
+    - How many shows the Stand, NYCC, the Comedy Cellar, Stand UP NY, Gotham have thrown
+    - How many comedians each club has seen
+
+2) Most occurred performers at the top clubs -- top 5 
+
+3) Post dedicated to the freelance shows
+    - Number of shows, number of unique comedians at those shows
+
+4) Shoutout Comediem NYC favorite comedians
+    - Rosebud Baker
+    - Ian Lara
+    - Emma Willmann
+    - Mike Cannon
+    - Daphnique Spings
+    - Moses Storm
+    - Jared Waters
+    - Caitlin Peluffo
+    - Matthew Brossard
+    - Jay Jurden
+
+5) Shoutout best hosts we've seen
+    - Ashley Austin Morris
+    - Laura Sogar
+    - Cipha Sounds
+    - Rachel Williams
+    - Jc Mendoza
+    - Britt Migs
+    - Neko White
+    - James Mattern
+    - Katie Boyle
+    - Cab Washington
+
+6) Shoutout Comics worth every dollar
+    - Alex Kumin
+    - Matt Pavich
+    - Amy Cardinale
+    - Gracie Canaan
+    - Stef Dagz
+    - Max Spinelli
+    - Max Manticof
+    - Maddie Wiener
+    - Sam Evans
+    - Carmen Lagala

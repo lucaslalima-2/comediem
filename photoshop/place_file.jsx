@@ -1,5 +1,5 @@
 /* 
-Given absolute path to file, places file on new artLayer in PS session.
+Given absolute path to file, places file/image on new artLayer in PS session.
 */
 
 // Places file at path function

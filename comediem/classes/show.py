@@ -59,11 +59,7 @@ class Show(object):
 		self.two_drink_min = two_drink_min
 		self.venue = venue
 
-	def update(self,
-		parm,
-		val,
-		):
-
+	def update(self, parm, val,):
 		if parm == "append":
 			if isinstance(val, str):
 				if len(val)==0 or val == "None":
@@ -87,7 +83,7 @@ class Show(object):
 				if len(val)==0 or val == "None":
 					self.lineup = list()
 				else:
-					new_lu = [x.lstrip() for x in val.split(",")] 
+					new_lu = [x.lstrip() for x in val.split(",") if bool(x) is not None] 
 					self.lineup = new_lu
 			else:
 				self.lineup = val
@@ -107,7 +103,37 @@ class Show(object):
 		return
 
 	def __str__(self):
-		return(f"{self.name} {self.time} {self.venue} {self.room} {self.lineup} {self.sold_out}")
+		return(f"{self.name} {self.time} {self.venue} {self.room} {self.lineup}")
 
 	def __repr__(self):
 		return(f"{self.name}|time:{self.time}|room:{self.room}|lineup:{self.lineup}")
+
+	def audit_show_data(self):
+		audit = "Name: {}\n\tDatetime: {}\n\tVenue: {}\n\tRoom: {}\n\tNeighborhood: {}\n\tLineup: {}\n\tPrice: {}\n\tComment: {}\n\tPromo: {}\n\tTickets Link: {}\n\tAlbum Rec: {}\n\tAnd More: {}\n\tSold Out: {}\n\tHeadliner: {}\n\tHosted By: {}\n\tFavorite Show: {}".format(
+			self.name,
+			self.datetime_,
+			self.venue,
+			self.room,
+			self.neighborhood,
+			self.lineup,
+			self.price,
+			self.comment,
+			self.promo,
+			self.tickets_link,
+			self.album_recording,
+			self.and_more,
+			self.sold_out,
+			self.headliner,
+			self.hosted_by,
+			self.favorite_show
+		)
+		return audit
+
+	def audit_venue_data(self):
+		audit = "Show Name: {}\n\tVenue: {}\n\tNeighborhood: {}\n\tRoom: {}".format(
+			self.name,
+			self.venue,
+			self.neighborhood,
+			self.room
+		)
+		return(audit)

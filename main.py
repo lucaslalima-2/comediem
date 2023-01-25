@@ -24,16 +24,17 @@ def main(args):
 	if not args.load_json:
 		shows = list()
 
+		##### Not worth it
 		# Add weekley_shows to list
-		weekly_shows = load_json.load(path=WEEKLY_SHOWS_PATH)
-		shows += update_weekly_shows.update(args.date, weekly_shows)
+		# weekly_shows = load_json.load(path=WEEKLY_SHOWS_PATH)
+		# shows += update_weekly_shows.update(args.date, weekly_shows)
 
 		# Parse all websites
 		shows += parse_websites.parse(args.date)
 
 		# Filter for today's shows
 		shows = [show for show in shows if show.date == args.date]
-
+	
 		# Gathers Google Sheets by date
 		form_results = quickstart.retrieve(form="Form Responses 4") # Form response
 		manual_results = quickstart.retrieve(form="Form Responses 1") # Manual input
@@ -54,7 +55,7 @@ def main(args):
 			output_list_to_json.write(list_=sorted_shows, path=j_all_path)
 
 	else:	# If json available
-		path = JSON_DIR_PATH + "All/" + args.date + ".json"
+		path = JSON_DIR_PATH + "all/" + args.date + ".json"
 		sorted_shows = load_json.load(path=path)
 		sorted_shows = sorted(sorted_shows, key=operator.attrgetter('datetime_'))
 

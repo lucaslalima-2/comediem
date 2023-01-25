@@ -26,6 +26,8 @@ room_count = {
 
 n_abbrs = {
     "Astoria":"Astoria",
+    "Bay Ridge":"Bay Ridge",
+    "Boerum Hill": "Boe. Hill",
     "Bushwick":"Bshwk",
     "Brooklyn Heights":"Bklyn Hts.",
     "Chelsea":"Chelsea",
@@ -33,16 +35,26 @@ n_abbrs = {
     "East Williamsburg":"E. Wburg",
     "East Village":"E. Vil.",
     "Flatbush":"Fltbsh",
+    "Gowanus":"Gowanus",
+    "Gramercy":"Gramercy",
+    "Greenpoint":"Grnpt.",
     "Greenwich Village":"Green. Vil.",
+    "Harlem":"Harlem",
+    "Kips Bay":"Kips Bay",
     "Lower East Side":"LES",
     "Midtown":"Midtown",
+    "Ocean Hill":"Ocn. Hill",
     "Park Slope": "Pk. Slp.",
+    "Prospect Heights":"Pspt. Hts.",
+    "Ridgewood":"Ridgewood",
     "Times Square":"Times Sq.",
     "Union Square":"Union Sq.",
     "Williamsburg":"Wburg",
     "Upper West Side":"UWS",
     "Upper East Side":"UES",
-    "Williamsburg-Greenpoint":"Wburg-Grnpt."
+    "West Village":"W. Vil.",
+    "Williamsburg-Greenpoint":"Wburg-Grnpt.",
+    "Woodside":"Woodside"
 }
 
 // Read-in Json function

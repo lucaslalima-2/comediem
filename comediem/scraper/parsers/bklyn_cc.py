@@ -117,17 +117,15 @@ def parse():
 				if "comics" in comedian: continue
 				if "HOSTED BY" in comedian.upper(): comedian = comedian.upper().split("HOSTED BY ")[-1].title()
 				lineup.append(comedian)
-			# elif "$" in p.text.upper() and price==None:
-			# 	price = p.text.split()[0]
-			elif "2 Drink Minimum" in p.text:
+			elif "2 Drink Minimum" in p.text.replace("\ufeff", ""):
 				twodrinkmin = True
 			else:
 				pass
 		
 		# Groom lineup
-		lineup = [x.lstrip("Host ") for x in lineup]
-		lineup = [x.lstrip("Featuring: ") for x in lineup]
-		lineup = [x.lstrip("and ") for x in lineup]
+		lineup = [x.replace("Host ", "") for x in lineup]
+		lineup = [x.replace("Featuring: ", "") for x in lineup]
+		lineup = [x.replace("and ","") for x in lineup]
 		lineup = list(filter(None, lineup))
 		
 		# Find price & tickets_link
@@ -154,22 +152,26 @@ def parse():
 		if prices:
 			price = math.ceil(float(prices[0]))
 		else:
-			price = "Lookup"
-		# if prices[0] != "Lookup": price = math.ceil(float(prices[0]))
+			price = "19"
+
+		# If Happy Hour show, there's a free beer/cocktail
+		# if "Happy Hour" in name: comment = "Free Drink"
+		comment = "Free Drink" if "Happy Hour" in name else None
 
 		# Build show obj
 		show = Show(
 			address="308 Bedford Ave Rear, Brooklyn, NY 11249", 
+			comment=comment,
 			date=date,
 			datetime_=datetime_,
 			day_of_week=day_of_week,
-			lineup=lineup, # Removes empty ("") entries from list
+			lineup=lineup,
 			month_day=month_day,
 			name=name,
 			neighborhood="Williamsburg",
 			venue="BKLYN Comedy Club",
 			two_drink_min=twodrinkmin,
-			tickets_link=tickets_link if link else None,
+			tickets_link=tickets_link if link else "https://www.oldmanhustle.com/bkcomedyclub",
 			time=time,
 			price=price,
 		)

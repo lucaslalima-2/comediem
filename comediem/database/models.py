@@ -38,8 +38,6 @@ class ComedianModel(Base):
     first_name = Column(String(100), nullable=False)
     last_name = Column(String(100), nullable=True)
 
-
-
 # ShowModel
 class ShowModel(Base):
     __tablename__ = "shows_table" # maps to table name in database
@@ -48,7 +46,7 @@ class ShowModel(Base):
     dt = Column(DateTime, nullable=False)
     venue_id = Column(Integer, ForeignKey("venues_table.id"))
     venue = relationship("VenueModel")
-    lineup_id = Column(Integer, nullable=False, index=True)
+    # lineup_id = Column(Integer, nullable=False, index=True)
     comedians = relationship("ComedianModel", secondary="lineup_comedians_table")
     price = Column(Numeric(5,2))
     comment = Column(Text)
@@ -61,26 +59,15 @@ class ShowModel(Base):
     headliner = Column(Boolean)
     hosted_by = Column(Boolean)
     favorite_show = Column(Boolean)
-    # __table_args__ = (UniqueConstraint("lineup_id", name="idx_lineup_id"),)
-    # UniqueConstraint("lineup_id")
     Index("idx_lineup_id", "lineup_id", unique=True)
-# Index("idx_lineup_id", shows_table.c.lineup_id)
 
-# Association Table - Lineups to Comedians
-# lineup_comedians_table = Table(
-#     "lineup_comedians_table", #map to table name in database
-#     Base.metadata,
-#     Column("lineup_id", ForeignKey("shows_table.lineup_id")),
-#     Column("comedian_id", ForeignKey("comedians_table.id")),
-#     UniqueConstraint("lineup_id", "comedian_id")
-# )
-class LineupComediansModel(Base):
-    __tablename__ = "lineup_comedians_table"
-    l_id = Column(Integer, primary_key=True, nullable=False)
+class ShowComediansModel(Base):
+    __tablename__ = "show_comedians_table"
+    s_id = Column(Integer, primary_key=True, nullable=False)
     c_id = Column(Integer, ForeignKey(ComedianModel.id), primary_key=True)
     __table_args__ = (
         ForeignKeyConstraint(
-            ["l_id"],
-            ["shows_table.lineup_id"],
+            ["s_id"],
+            ["shows_table.id"],
         ),
     )

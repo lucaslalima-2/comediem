@@ -26,6 +26,7 @@ from comediem.scraper.parsers import barbershop
 # Parsed websites
 def parse(target_date):
     shows = list()
+    year = 2023
     shows += stand_nyc.parse()
     shows += nycc.parse()
     shows += carolines.parse()
@@ -41,8 +42,8 @@ def parse(target_date):
     shows += grisly_pear.parse()
     shows += comic_strip.parse()
     shows += westside_cc.parse()
-    shows += cysk.parse()
+    shows += cysk.parse(year)
     shows += greenwich_village_cc.parse()
-    #### shows += barbershop.parse() # website is down
-    #### shows += tribeca_cc.parse() # website is down
+    ## shows += barbershop.parse() # website is down
+    ## shows += tribeca_cc.parse() # website is down
     return shows

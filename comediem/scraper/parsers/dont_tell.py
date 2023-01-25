@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 from comediem.classes.show import Show
 
 # Global Variables
-yr = 2022
+year = 2023
 
 calendar = {
 	"Jan.":"01",
@@ -66,7 +66,7 @@ def parse():
 		
 		# Find date
 		d = event.find("div", class_="venue-information--day text-brand-primary mb-4").text
-		date = "{}-{}-{}".format(calendar[d.split()[1]].zfill(2), d.split()[-1].zfill(2), yr)
+		date = "{}-{}-{}".format(calendar[d.split()[1]].zfill(2), d.split()[-1].zfill(2), year)
 
 		# Find month_day
 		month, day = date.split("-")[:2]

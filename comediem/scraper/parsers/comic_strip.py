@@ -9,8 +9,6 @@ from bs4 import BeautifulSoup
 from comediem.classes.show import Show
 
 # Global Variables
-yr = 2022
-
 calendar = {
 	"Jan":"01",
 	"January":"01",
@@ -67,7 +65,7 @@ def parse():
 	for event in events:
 		details = event.find("h4", class_="date-time").text.split()
 		dow, month, d, time = details[0], details[2], details[3].split("/"), " ".join(details[4:]).upper()
-		date_ = f"{d[0]}-{d[1].zfill(2)}-20{d[2]}"
+		date_ = f"{d[0].zfill(2)}-{d[1].zfill(2)}-20{d[2]}"
 
 		# Find datetime
 		format_date = '%m-%d-%Y-%I:%M %p'

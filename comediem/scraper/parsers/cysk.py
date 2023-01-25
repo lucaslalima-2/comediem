@@ -52,10 +52,8 @@ abbr = {
     "DECEMBER":"Dec."
 }
 
-year = 2022
-
 # Parse function
-def parse():
+def parse(year):
     print("Entering cysk.py")
     url = "https://www.cysknyc.com/tickets"
     page = requests.get(url)

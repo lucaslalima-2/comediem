@@ -24,8 +24,6 @@ month_map = {
 	"12":"Dec."
 }
 
-yr = 2022
-
 # Function
 def parse():
 	print("Entering comedy_shop.py")

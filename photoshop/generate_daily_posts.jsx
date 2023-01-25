@@ -51,7 +51,8 @@ var num_to_alpha ={
     6:"G",
     7:"H",
     8:"I",
-    9:"J"
+    9:"J",
+    10:"K"
 };
 
 // Generates PNG for picked show
