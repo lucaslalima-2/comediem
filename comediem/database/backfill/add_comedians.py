@@ -17,7 +17,7 @@ def add_to_comedians_table(mycursor, db, s):
         #c = c.replace("'", "''")
         full_name = c.title()
         first_name, last_name = c.title().split()[0], " ".join(c.title().split()[1:])
-        sql_fn, sql_ln = first_name.replace("'","''"), last_name.replace("'","''")
+        sql_fn, sql_ln = first_name.replace("'", "''").replace(" ", ".*"), last_name.replace("'","''").replace(" ", ".*")
         
         # Checks if in database
         sql = f"SELECT * FROM comedians_table WHERE first_name = '{sql_fn}' AND last_name = '{sql_ln}';"

@@ -119,7 +119,7 @@ def groom(s):
 
     # Westside CC
     ws = ["Westside", "West Side"]
-    if any(x in s.venue for x in ws): 
+    if any(x.upper() in s.venue.upper() for x in ws): 
         s.venue = "West Side Comedy Club"
         s.neighborhood = "Upper West Side"
 
@@ -133,6 +133,8 @@ def groom(s):
     if re.search("Friends.*Lovers", s.venue): s.venue = "Friends And Lovers"; s.neighborhood = "Prospect Heights"
     if re.search("Halyard", s.venue): s.venue = "Halyards"; s.neighborhood = "Gowanus"
     if re.search("Ten Degrees", s.venue): s.venue = "Ten Degrees Bar"; s.neighborhood="East Village"
+    if re.search("Grove 34", s.venue): s.neighborhood="Astoria"
+    if re.search("O'Keefe's", s.venue): s.neighborhood="Brooklyn Heights"
     
     # Grooms prices with value = "Lookup"
     if s.price is None: s.price = 0
