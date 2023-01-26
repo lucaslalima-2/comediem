@@ -52,7 +52,11 @@ var num_to_alpha ={
     7:"H",
     8:"I",
     9:"J",
-    10:"K"
+    10:"K",
+    11:"L",
+    12:"M",
+    13:"N",
+    14:"0"
 };
 
 // Generates PNG for picked show
@@ -199,6 +203,9 @@ function generate_post(doc, pick, pick_num) {
     var target_path = picks_dir_path+input_date+".json";
     var daily_picks = load_json(target_path);
 
+    // Alert user of how many slides will be genereated
+    alert("You've picked "+daily_picks.length.toString()+" shows.");
+
     // Store open document
     var doc = app.activeDocument;
 
@@ -213,6 +220,7 @@ function generate_post(doc, pick, pick_num) {
 
     // Generates PS PNGs
     for (var i = 0; i < daily_picks.length; i++){
+
         var pick = daily_picks[i];
 
         // Generate pick

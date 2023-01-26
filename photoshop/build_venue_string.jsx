@@ -31,6 +31,7 @@ n_abbrs = {
     "Bushwick":"Bshwk",
     "Brooklyn Heights":"Bklyn Hts.",
     "Chelsea":"Chelsea",
+    "Crown Heights":"Crwn. Hts.",
     "Dumbo":"Dumbo",
     "East Williamsburg":"E. Wburg",
     "East Village":"E. Vil.",
