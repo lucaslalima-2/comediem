@@ -66,7 +66,7 @@ def main(args):
 			send_stmp.send(txt_output_path)
 
 	if args.json or args.load_json: # Export picks to json
-		picks = pick_shows.pick_enumerated(sorted_shows)
+		picks = pick_shows.pick_enumerated(sorted_shows, args.override)
 		json_output_path = JSON_DIR_PATH + "picks/" + args.date + ".json"
 		output_list_to_json.write(list_ = picks, path = json_output_path)
 
@@ -78,5 +78,6 @@ if __name__ == "__main__":
 	parser.add_argument("-txt", help="Generates <date>.txt with all parsed shows.", action="store_true")
 	parser.add_argument("-json", help="Generates <date>.json & begins pick process.", action="store_true")
 	parser.add_argument("-load_json", help="Skips parsing & loads json file for input_date.json", action="store_true")
+	parser.add_argument("-override", help="Allows you to pick more than 10 shows", action="store_true")
 	args = parser.parse_args()
 	main(args)
