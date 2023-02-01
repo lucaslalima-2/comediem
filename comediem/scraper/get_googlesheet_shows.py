@@ -29,7 +29,7 @@ month_map = {
 	"12":"Dec."
 }
 
-def get(input_date, result):
+def get(input_date, result, flush):
 	# Rearrange date as column header
 	# target_date = input_date.replace("-","/")
 	# if target_date[0]=="0": target_date=target_date[1:]
@@ -56,31 +56,39 @@ def get(input_date, result):
 		df.loc[len(df)] = r
 
 	# Parse df for input_date
-	sheet_date_format = "/".join([x.lstrip("0") for x in input_date.split("-")])
-
-	df0 = df.loc[df["Date"] == input_date]
-	df1 = df.loc[df["Date"] == sheet_date_format]
-	filtered_df = pd.concat([df0, df1])
+	if not flush:
+		sheet_date_format = "/".join([x.lstrip("0") for x in input_date.split("-")])
+		df0 = df.loc[df["Date"] == input_date]
+		df1 = df.loc[df["Date"] == sheet_date_format]
+		filtered_df = pd.concat([df0, df1])
+	else:
+		sheet_date_format = "/".join([x.lstrip("0") for x in flush.split("-")]) # puts into m/d/y form
+		df['Date'] = pd.to_datetime(df['Date'],  errors='coerce', format='%m/%d/%Y') # Make datetime to filter
+		filtered_df = df.loc[(df['Date'] >= sheet_date_format)]
+		filtered_df['Date'] = filtered_df['Date'].astype(str)
 
 	# Make Show Objects from filtered_df rows
 	shows = list()
 	for i, r in filtered_df.iterrows():
 		# Get date & time
 		d = r["Date"]
-		month, day, year = re.split("/|-", d)[0], re.split("/|-", d)[1], re.split("/|-",d)[2]
+		if not flush:
+			month, day, year = re.split("/|-", d)[0], re.split("/|-", d)[1], re.split("/|-",d)[2]
+		else:
+			year, month, day = re.split("/|-", d)[0], re.split("/|-", d)[1], re.split("/|-",d)[2]
 		date = f"{month.zfill(2)}-{day.zfill(2)}-{year}"
 		time = r["Time"]
 
 		# Build datetime
-		format_date = '%m/%d/%Y-%I:%M:%S %p'
-		datetime_ = datetime.strptime(f"{d}-{time}", format_date)
+		format_date = '%m-%d-%Y-%I:%M:%S %p'
+		datetime_ = datetime.strptime(f"{date}-{time}", format_date)
 		time = datetime_.strftime("%-I:%M %p")
 
 		# Build Day Of Week
 		dow = datetime_.strftime('%A') # Monday, Tuesday, etc.
 
 		# Build Month_Day
-		month_abr = month_map[month]
+		month_abr = month_map[month.lstrip("0")]
 		tag = day[-1]
 		if tag == "1" and day != "11": tag = "st"
 		elif tag == "2" and day != "12": tag = "nd"
@@ -89,7 +97,6 @@ def get(input_date, result):
 		month_day = f"{month_abr} {day}{tag}"
 
 		# Build lineups
-		# lineup = [x.strip() for x in re.split(r'[`=~!@#$%^&*()_+\[\]{};\\:"|<,./<>?]', r["Lineup"])]
 		lineup = [x.strip() for x in re.split(r'[,]', r["Lineup"])]
 
 		# Format two_drink_minium

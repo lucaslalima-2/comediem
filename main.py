@@ -29,18 +29,19 @@ def main(args):
 		# weekly_shows = load_json.load(path=WEEKLY_SHOWS_PATH)
 		# shows += update_weekly_shows.update(args.date, weekly_shows)
 
-		# Parse all websites
-		shows += parse_websites.parse(args.date)
-
 		# Filter for today's shows
-		shows = [show for show in shows if show.date == args.date]
+		if not args.flush:
+			# Parse all websites
+			shows += parse_websites.parse(args.date)
+			shows = [show for show in shows if show.date == args.date]
+		else: pass
 	
 		# Gathers Google Sheets by date
 		form_results = quickstart.retrieve(form="Form Responses 4") # Form response
 		manual_results = quickstart.retrieve(form="Form Responses 1") # Manual input
 		# combo_results = {**form_results, **manual_results} # Approach doesn't work; doing separately instead
-		form_shows = get_googlesheet_shows.get(args.date, form_results)
-		manual_shows = get_googlesheet_shows.get(args.date, manual_results)
+		form_shows = get_googlesheet_shows.get(args.date, form_results, args.flush)
+		manual_shows = get_googlesheet_shows.get(args.date, manual_results, args.flush)
 		sheet_shows = form_shows + manual_shows
 
 		# Combine parsed and sheet shows
@@ -79,5 +80,6 @@ if __name__ == "__main__":
 	parser.add_argument("-json", help="Generates <date>.json & begins pick process.", action="store_true")
 	parser.add_argument("-load_json", help="Skips parsing & loads json file for input_date.json", action="store_true")
 	parser.add_argument("-override", help="Allows you to pick more than 10 shows", action="store_true")
+	parser.add_argument("-flush", help="Returns all shows from either google sheet greater than this date: {mm}-{dd}-{yyyy}", default=False)
 	args = parser.parse_args()
 	main(args)
