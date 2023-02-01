@@ -66,6 +66,7 @@ def main(args):
             WHERE shows_table.dt > '{args.d1}' AND shows_table.dt < '{args.d2}';"
         result = execute_fetchone(mycursor, sql)[0]
         print(f"Unique venues encountered between {args.d1} & {args.d2}: {result}")
+        return
 
     # Returns venues most frequent performers
     if args.venues_top_performers:
@@ -85,20 +86,22 @@ def main(args):
             occ DESC;"
         result = execute_fetchall(mycursor, sql) # Returns every performer for every venue, tallied
         
-        # Need to parse per venue
+        # Tallies comeidans at venues, doesn't take room into account
         venues = dict()
         for r in result:
             if r[1] in venues:
                 venues[r[1]].append((r[-3], r[-2], r[-1])) # ('Sergio', 'Chicon', 10)
             else:
                 venues[r[1]] = [ (r[-3], r[-2], r[-1]) ]
+        
         # Print top performers
-        number_of_comedians_to_see = 10
+        number_of_comedians_to_see = 15
         for v,p in venues.items():
             print(v)
-            for count in range(0,number_of_comedians_to_see):
+            for count in range(0, min(len(p),number_of_comedians_to_see)):
                 print(p[count])
             print("")
+        return
 
     # Returns comedians who spent the most time in green rooms together
     if args.duos:
@@ -115,6 +118,7 @@ def main(args):
             else: lineups[r[0]] = [ " ".join(r[1:])]
         top_duos = get_top(gen_duos(lineups), 5)
         for k in top_duos: print(k)
+        return
         
     # Returns top comedians perfroming at different times in the night
     if args.birds:
@@ -153,11 +157,16 @@ def main(args):
         sorted_early = sorted(e_count.items(), key=lambda kv: kv[1], reverse=True)
         sorted_primetime = sorted(p_count.items(), key=lambda kv: kv[1], reverse=True)
         sorted_night_owl = sorted(n_count.items(), key=lambda kv: kv[1], reverse=True)
-        print(sorted_early[:number_of_comedians_to_see])
+        
+        for i in range(0, number_of_comedians_to_see):
+            print(sorted_early[i])
         print("")
-        print(sorted_primetime[:number_of_comedians_to_see])
+        for i in range(0, number_of_comedians_to_see):
+            print(sorted_primetime[i])
         print("")
-        print(sorted_night_owl[:number_of_comedians_to_see])
+        for i in range(0, number_of_comedians_to_see):
+            print(sorted_night_owl[i])
+        return
     return
 
 # Anchor

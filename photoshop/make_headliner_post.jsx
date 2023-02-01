@@ -65,6 +65,7 @@ function generate_headliner_post(doc, pick){
     } else {
         name_str = "";
         line_str = "";
+        line_count = 1 
         for(var i=0; i<pick.name.split(" ").length; i++){
             if(line_str.length + pick.name.split(" ")[i].length + 1 <= showname_map_ub){
                 if(line_str != ""){ line_str += " ";} // if
@@ -72,6 +73,7 @@ function generate_headliner_post(doc, pick){
             } else {
                 name_str += line_str + "\r";
                 line_str = pick.name.split(" ")[i]; // Reset line_str with return-key
+                line_count += 1
             }// if-else
         }// for
         name_str += line_str; // end-case
@@ -79,6 +81,11 @@ function generate_headliner_post(doc, pick){
         name_layer.textItem.leading = showname_map[showname_map_ub];
         name_layer.textItem.size = showname_map[showname_map_ub];
         name_layer.textItem.position = headliner_two_line_title_loc_map;
+        if(line_count==3){
+            name_layer.textItem.leading = 16;
+            name_layer.textItem.size = 16;
+            name_layer.textItem.position = [x_center_px ,150];
+        }// if
     } // if-else
     
     // Updates body

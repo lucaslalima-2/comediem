@@ -30,6 +30,7 @@ month_map = {
 	"Jan":"Jan.",
 	"January":"Jan.",
 	"February":"Feb.",
+	"Feb":"Feb.",
 	"March":"Mar.",
 	"April":"Apr.",
 	"May":"May",
