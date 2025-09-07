@@ -49,6 +49,7 @@ n_abbrs = {
     "Park Slope": "Pk. Slp.",
     "Prospect Heights":"Pspt. Hts.",
     "Ridgewood":"Ridgewood",
+    "Sugar Hill":"Sugar Hill",
     "Times Square":"Times Sq.",
     "Union Square":"Union Sq.",
     "Williamsburg":"Wburg",

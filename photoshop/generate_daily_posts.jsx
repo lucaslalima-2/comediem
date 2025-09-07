@@ -56,7 +56,27 @@ var num_to_alpha ={
     11:"L",
     12:"M",
     13:"N",
-    14:"0"
+    14:"0",
+    15:"P",
+    16:"Q",
+    17:"R",
+    18:"S",
+    19:"T",
+    20:"U",
+    21:"V",
+    22:"W",
+    23:"X",
+    24:"Y",
+    25:"Z",
+    26:"AA",
+    27:"AB",
+    28:"AC",
+    29:"AD",
+    30:"AE",
+    31:"AF",
+    32:"AG",
+    33:"AH",
+    34:"AI"
 };
 
 // Generates PNG for picked show
@@ -179,7 +199,8 @@ function generate_post(doc, pick, pick_num) {
     // Backgrounds
     var background_group = doc.layerSets.getByName("Backgrounds");
     background_group.visible = true;
-    target_background_group = background_group.layerSets.getByName(pick.day_of_week);
+    // target_background_group = background_group.layerSets.getByName(pick.day_of_week); // override for final post
+    target_background_group = background_group.layerSets.getByName("Black")
     target_background_group.visible=true;
     for(var i=0;i<target_background_group.layers.length;i++){
         target_background_group.layers[i].visible = true;

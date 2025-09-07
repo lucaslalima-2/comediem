@@ -1,4 +1,6 @@
-"# Comediem head 2" 
+* Code from 2023
+* Effort to automate promotional effort for NYC comedy
+* Result: instagram @comediemnyc
 
 # Alembic Tutorials
 https://www.youtube.com/watch?v=nt5sSr1A_qw

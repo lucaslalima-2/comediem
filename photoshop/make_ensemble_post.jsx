@@ -103,7 +103,7 @@ function find_nameplate_coords(ensemble_length, index, name_length, two_line) {
     // Lenght to delta map
     var nameplate_y_delta = { // text placement comes from origin 0,0 (increasing value moves text south)
         2:{10:5, 11:4, 12:1, 13:0, 14:-0.5, 15:-2, 16:-2, 17:-2, 18:-2},
-        3:{10:-4.5, 11:-5, 12:-5, 13:-4, 14:-7, 15:-7.5, 16:-7, 17:-7.5, 18:-7.5},
+        3:{10:-5, 11:-5, 12:-5, 13:-4, 14:-7, 15:-7.5, 16:-7, 17:-7.5, 18:-7.5},
         4:{10:-4.5, 11:-5, 12:-7, 13:-6.75, 14:-8, 15:-7.5, 16:-9, 17:-9, 18:-7.5}, // Done
         5:{10:-5, 11:-5, 12:-7, 13:-7, 14:-8, 15:-7.25, 16:-9, 17:-8.75, 18:-7.5}, // Done
         6:{10:-4, 11:-5, 12:-6.5, 13:-7, 14:-8, 15:-7.5, 16:-9, 17:-8.75, 18:-7.5} // Done
@@ -257,8 +257,8 @@ function generate_ensemble_post(doc, pick){
         hs_background = hs_background_group.layers.getByName("Fill");
         doc.activeLayer = hs_background;
         var sColor =  new SolidColor;
-        sColor.rgb.hexValue = headshot_background_color[pick.day_of_week];
-        set_fill(sColor);
+        // sColor.rgb.hexValue = headshot_background_color[pick.day_of_week]; // changed for final post
+        // set_fill(sColor);
         
         // Update comedian name
         var comedian_name = nametag_group.layers.getByName("Name");
